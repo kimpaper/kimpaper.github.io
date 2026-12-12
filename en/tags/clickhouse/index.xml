@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Clickhouse on paper.archive</title>
+    <link>https://paper.kim/en/tags/clickhouse/</link>
+    <description>Recent content in Clickhouse on paper.archive</description>
+    <image>
+      <title>paper.archive</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Sat, 12 Dec 2026 21:30:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/en/tags/clickhouse/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ClickHouse 26.11 — Latest Release</title>
+      <link>https://paper.kim/en/posts/opensource/2026-12-12-clickhouse-26-11-release/</link>
+      <pubDate>Sat, 12 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/opensource/2026-12-12-clickhouse-26-11-release/</guid>
+      <description>ClickHouse 26.11 from the official announcement: static binary, Vortex, INSERT RETURNING, join optimizer, and stable versus LTS.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Aws on 기록 저장소</title>
+    <link>https://paper.kim/categories/aws/</link>
+    <description>Recent content in Aws on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 12 Dec 2026 21:25:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/categories/aws/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>EKS EBS — SaaS 볼륨 고르기</title>
+      <link>https://paper.kim/posts/aws/2026-12-12-eks-ebs-recommendation/</link>
+      <pubDate>Sat, 12 Dec 2026 21:25:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-12-eks-ebs-recommendation/</guid>
+      <description>EKS에서 상태 저장 워크로드 볼륨으로 gp3와 io2를 비교하고 EBS CSI StorageClass, StatefulSet, AZ 제약, 스냅샷, 확장을 공식 문서 기준으로 정리함</description>
+    </item>
+    <item>
+      <title>S3 — SaaS 파일 저장소</title>
+      <link>https://paper.kim/posts/aws/2026-12-12-aws-s3-saas-storage/</link>
+      <pubDate>Sat, 12 Dec 2026 21:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-12-aws-s3-saas-storage/</guid>
+      <description>SaaS 파일 저장소로 S3를 쓸 때 테넌트 분리, presigned URL, 버킷 정책, 수명주기, CloudFront 연동, 가격 축을 공식 문서 기준으로 정리함</description>
+    </item>
+    <item>
+      <title>RDS — SaaS 데이터베이스 고르기</title>
+      <link>https://paper.kim/posts/aws/2026-12-12-aws-rds-saas/</link>
+      <pubDate>Sat, 12 Dec 2026 21:15:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-12-aws-rds-saas/</guid>
+      <description>SaaS 데이터베이스로 RDS를 볼 때 엔진, 멀티테넌시 방식, Multi-AZ와 백업, 연결 수, 비용 축을 공식 문서로 정리한 메모.</description>
+    </item>
+    <item>
+      <title>ALB — SaaS 트래픽 분배</title>
+      <link>https://paper.kim/posts/aws/2026-12-12-aws-alb-saas/</link>
+      <pubDate>Sat, 12 Dec 2026 21:05:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-12-aws-alb-saas/</guid>
+      <description>SaaS 만들 때 보려고 ALB 리스너 규칙, 대상 그룹, EKS 연동, LCU 비용 축을 공식 문서로 정리한 메모</description>
+    </item>
+    <item>
+      <title>CloudFront — SaaS 콘텐츠 배포</title>
+      <link>https://paper.kim/posts/aws/2026-12-12-aws-cloudfront-saas/</link>
+      <pubDate>Sat, 12 Dec 2026 21:00:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-12-aws-cloudfront-saas/</guid>
+      <description>SaaS 만들 때 보려고 CloudFront 캐싱, 오리진 분리, 테넌트 도메인, 비용 축을 공식 문서로 정리한 메모</description>
+    </item>
+    <item>
+      <title>SaaS 서비스를 위한 Harness AWS 권한 최소화 계정 구성</title>
+      <link>https://paper.kim/2026/07/20/harness-aws-limited-account/</link>
+      <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>https://paper.kim/2026/07/20/harness-aws-limited-account/</guid>
+      <description>SaaS 서비스를 AWS 위에 올리고 Harness로 CI/CD를 붙이려면 제일 먼저 고민되는게 AWS 계정을 어떻게 연결할지다.</description>
+    </item>
+  </channel>
+</rss>

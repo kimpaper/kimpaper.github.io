@@ -1,0 +1,93 @@
+<!doctype html><html lang=ko dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CloudFront — SaaS 콘텐츠 배포 · 기록 저장소</title><meta name=description content="SaaS 만들 때 보려고 CloudFront 캐싱, 오리진 분리, 테넌트 도메인, 비용 축을 공식 문서로 정리한 메모"><meta name=keywords content="cloudfront,cdn,saas,s3,alb"><meta name=author content="페이퍼"><meta name=robots content="index, follow, max-image-preview:large"><link rel=canonical href=https://paper.kim/posts/aws/2026-12-12-aws-cloudfront-saas/><link rel=alternate hreflang=ko-KR href=https://paper.kim/posts/aws/2026-12-12-aws-cloudfront-saas/><link rel=alternate hreflang=en-US href=https://paper.kim/en/posts/aws/2026-12-12-aws-cloudfront-saas/><link rel=alternate hreflang=x-default href=https://paper.kim/en/posts/aws/2026-12-12-aws-cloudfront-saas/><meta name=google-site-verification content="y1M38dn7tn_g66ZU4sW9oodCBS79uDleUIpnFABhR_I"><meta name=naver-site-verification content="d4c08a44984bf4ebeb4b26f639fedfb26163b6e3"><meta property="og:site_name" content="기록 저장소"><meta property="og:type" content="article"><meta property="og:title" content="CloudFront — SaaS 콘텐츠 배포"><meta property="og:description" content="SaaS 만들 때 보려고 CloudFront 캐싱, 오리진 분리, 테넌트 도메인, 비용 축을 공식 문서로 정리한 메모"><meta property="og:url" content="https://paper.kim/posts/aws/2026-12-12-aws-cloudfront-saas/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://paper.kim/images/2026-12-12-aws-cloudfront-saas-1.jpg"><meta property="og:image:alt" content="CloudFront — SaaS 콘텐츠 배포"><meta property="article:published_time" content="2026-12-12T21:00:00+09:00"><meta property="article:modified_time" content="2026-12-12T21:00:00+09:00"><meta property="article:tag" content="cloudfront"><meta property="article:tag" content="cdn"><meta property="article:tag" content="saas"><meta property="article:tag" content="s3"><meta property="article:tag" content="alb"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="CloudFront — SaaS 콘텐츠 배포"><meta name=twitter:description content="SaaS 만들 때 보려고 CloudFront 캐싱, 오리진 분리, 테넌트 도메인, 비용 축을 공식 문서로 정리한 메모"><meta name=twitter:domain content="paper.kim"><meta name=twitter:image content="https://paper.kim/images/2026-12-12-aws-cloudfront-saas-1.jpg"><script>(function(){try{var e=localStorage.getItem("theme");e&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css onload='this.onload=null,this.rel="stylesheet"'><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript><link rel=stylesheet href=/css/site.min.3e47dad21148beffe267c282946345e4a1b530a1d5869fa0e2485e3a58d9762c.css integrity="sha256-Pkfa0hFIvv/iZ8KClGNF5KG1MKHVhp+g4kheOljZdiw="><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5eE77iPPC90ZXh0Pjwvc3ZnPg=="><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECTTT48V9Y"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-ECTTT48V9Y")</script><meta name=google-adsense-account content="ca-pub-8048816011496920"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8048816011496920" crossorigin=anonymous></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"페이퍼","url":"https://paper.kim/"},"dateModified":"2026-12-12T21:00:00+09:00","datePublished":"2026-12-12T21:00:00+09:00","description":"SaaS 만들 때 보려고 CloudFront 캐싱, 오리진 분리, 테넌트 도메인, 비용 축을 공식 문서로 정리한 메모","headline":"CloudFront — SaaS 콘텐츠 배포","image":["https://paper.kim/images/2026-12-12-aws-cloudfront-saas-1.jpg"],"inLanguage":"ko-KR","keywords":"cloudfront, cdn, saas, s3, alb","mainEntityOfPage":{"@id":"https://paper.kim/posts/aws/2026-12-12-aws-cloudfront-saas/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://paper.kim/images/site-logo.png"},"name":"기록 저장소"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paper.kim/","name":"기록 저장소","position":1},{"@type":"ListItem","item":"https://paper.kim/categories/aws/","name":"Aws","position":2},{"@type":"ListItem","item":"https://paper.kim/posts/aws/2026-12-12-aws-cloudfront-saas/","name":"CloudFront — SaaS 콘텐츠 배포","position":3}]}</script></head><body><div class=scrim id=scrim></div><div class=shell><aside class=index id=sidebar><div class=masthead><a href=/ class=wordmark>기록<b>.</b>저장소</a><div class=sub>a developer’s archive</div><div class="range num">2015 — 2026 · 68 entries</div></div><nav class=toc aria-label=categories><details class=grp open><summary><span class=idx>I</span> 기술 블로그 <span class=chev></span></summary><div class=sub-list><a href=/categories/ai/>AI · LLM <span class="c num">11</span></a><a href=/categories/aws/>AWS · 클라우드 <span class="c num">6</span></a><a href=/categories/spring/>Spring · JPA <span class="c num">2</span></a><a href=/categories/golang/>Golang <span class="c num">1</span></a><a href=/categories/kubernetes/>Kubernetes · 인프라 <span class="c num">3</span></a><a href=/categories/python/>Python <span class="c num">1</span></a><a href=/categories/opensource/>오픈소스 · 데이터 <span class="c num">5</span></a><a href=/categories/linux/>CentOS · 리눅스 <span class="c num">9</span></a><a href=/categories/dotnet/>.NET <span class="c num">1</span></a></div></details><details class=grp><summary><span class=idx>II</span> 일상 <span class=chev></span></summary><div class=sub-list><a href=/categories/diary/>일기 · 소소한 기록 <span class="c num">16</span></a><a href=/categories/festival/>이달의 축제 · 지역 정보 <span class="c num">6</span></a></div></details><details class=grp><summary><span class=idx>III</span> 기타 잡지식 <span class=chev></span></summary><div class=sub-list><a href=/categories/etc/>팁 · 트러블슈팅 <span class="c num">6</span></a><a href=/categories/mac/>Mac · 기타 <span class="c num">1</span></a></div></details><div class=toc-flat><a href=/archives/><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> 전체 아카이브
+</a><a href=/tags/><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="2"/></svg> 태그
+</a><a href=/about/><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> 소개
+</a><a href=/en/posts/aws/2026-12-12-aws-cloudfront-saas/ id=lang-toggle data-lang=en title="Read in English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+English</a></div></nav><div class=index-foot><button class=icon-btn id=theme title=theme aria-label=theme>
+<svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<a class=icon-btn href=https://github.com/kimpaper title=GitHub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2.0C7 4.9 5.9 5.2 5.9 5.2a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004.5 11.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V23"/></svg></a>
+<a class=icon-btn href=/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+<span class=spacer></span>
+<span class=copy>© 페이퍼</span></div></aside><div class=main><header class=topbar><button class="icon-btn hamburger" id=burger aria-label=menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class=crumb><a href=/>기록 저장소</a><span class=sep>/</span><b>Aws</b></div><span class=spacer></span>
+<label class=search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id=q type=search placeholder="이 목록에서 검색…" aria-label=search></label></header><main class=content id=content><article class=post><header class=post-head><a class=cat-tag href=/categories/aws/>Aws</a><h1 class=post-title>CloudFront — SaaS 콘텐츠 배포</h1><div class="post-meta num"><span>2026 · 12 · 12</span>
+<span>6 min read</span>
+<span>페이퍼</span></div></header><details class=toc-box open><summary>목차</summary><nav><nav id=TableOfContents><ul><li><a href=#cdn이-하는-일>CDN이 하는 일</a></li><li><a href=#오리진-구성>오리진 구성</a></li><li><a href=#캐시-정책과-헤더>캐시 정책과 헤더</a></li><li><a href=#테넌트별-도메인과-인증서>테넌트별 도메인과 인증서</a></li><li><a href=#무효화>무효화</a></li><li><a href=#보안>보안</a></li><li><a href=#비용>비용</a></li><li><a href=#saas에서-걸리는-지점>SaaS에서 걸리는 지점</a></li></ul></nav></nav></details><div class=prose><p>SaaS 만들 때 콘텐츠 배포를 어떻게 나눌지 보려고 공식 문서로 정리함.
+직접 운영해본 기록이 아니라 설계 전에 보는 메모임.</p><p><img alt="CloudFront 구조" loading=lazy src=/images/2026-12-12-aws-cloudfront-saas-1.jpg></p><h2 id=cdn이-하는-일>CDN이 하는 일</h2><p>CloudFront는 엣지 로케이션에 콘텐츠를 캐싱함.
+요청이 오면 가까운 엣지가 먼저 봄.
+캐시에 있으면 오리진까지 안 감.
+없거나 만료됐으면 오리진에서 가져와서 저장하고 응답함.</p><p>효과는 두 가지로 나뉨.
+사용자 쪽 지연이 줄어듦.
+오리진 요청 수가 줄어듦.</p><p>동적 API도 앞에 둘 수 있음.
+캐싱을 안 해도 TLS 종료, WAF, 압축, 연결 재사용 같은 앞단 처리를 맡길 수 있음.
+다만 캐싱 안 되는 요청은 결국 오리진까지 감.
+이 차이를 안 나누면 비용과 지연을 잘못 읽게 됨.</p><h2 id=오리진-구성>오리진 구성</h2><p>SaaS에서는 오리진을 보통 둘로 나눔.</p><ul><li>S3: 정적 자산, 업로드 파일, 이미지</li><li>ALB: 동적 페이지, API</li></ul><p>경로 패턴으로 cache behavior를 나눔.
+예를 들면 아래처럼 잡음.</p><table><thead><tr><th>경로</th><th>오리진</th><th>캐시</th></tr></thead><tbody><tr><td><code>/static/*</code></td><td>S3</td><td>길게</td></tr><tr><td><code>/images/*</code></td><td>S3</td><td>길게 또는 중간</td></tr><tr><td><code>/api/*</code></td><td>ALB</td><td>안 함 또는 짧게</td></tr><tr><td>그 외</td><td>ALB 또는 S3</td><td>성격에 따라</td></tr></tbody></table><p>공식 문서의 예시도 같은 방향임.
+정적 자산은 S3, 동적 콘텐츠와 API는 ALB로 보내고 behavior마다 TTL을 다르게 둠.</p><p>S3는 공개 버킷으로 열지 않는 쪽이 기본임.
+Origin Access Control을 붙이면 CloudFront가 서명해서 가져감.
+버킷 정책에서 해당 배포만 허용하면 직접 접근을 막을 수 있음.</p><p>ALB 오리진은 CloudFront만 받게 제한할 방법이 필요함.
+안 그러면 ALB 주소로 직접 들어와서 WAF와 캐시를 우회할 수 있음.
+보안 그룹, 커스텀 헤더 검사, WAF 규칙 중 무엇으로 막을지 설계 때 정해야 함.</p><h2 id=캐시-정책과-헤더>캐시 정책과 헤더</h2><p>캐시 정책은 두 가지를 정함.
+무엇을 캐시 키로 볼지, 얼마나 오래 둘지임.</p><p>캐시 키에 헤더, 쿠키, 쿼리스트링을 많이 넣을수록 캐시가 잘게 쪼개짐.
+같은 파일인데 테넌트 쿠키가 다르다는 이유로 따로 저장됨.
+히트율이 떨어짐.</p><p>그래서 정책이 둘로 나뉨.</p><ul><li>Cache policy: 캐시 키와 TTL을 정함</li><li>Origin request policy: 오리진에 보낼 헤더, 쿠키, 쿼리를 정함</li></ul><p>오리진에는 보내야 하지만 캐시는 나누면 안 되는 값이 있음.
+인증 헤더가 대표적임.
+이런 값은 origin request policy 쪽에 두고 캐시 키에서는 빼는 식으로 나눔.
+단, 사용자마다 응답이 다르면 캐싱 자체를 끄거나 키에 구분자를 넣어야 함.
+안 그러면 다른 테넌트 응답이 나가는 사고가 됨.</p><p>관리형 정책부터 보면 됨.</p><ul><li><code>CachingOptimized</code>: 정적 자산용</li><li><code>CachingDisabled</code>: API용, 캐싱 안 함</li></ul><p>오리진 응답 헤더도 같이 봐야 함.
+<code>Cache-Control</code>의 <code>max-age</code>, <code>s-maxage</code>, <code>private</code>, <code>no-store</code>가 실제 동작을 바꿈.
+개인정보가 든 응답에 <code>private</code>이나 <code>no-store</code>를 안 붙이면 공유 캐시에 남을 수 있음.
+SaaS에서는 이 부분이 제일 위험함.</p><p>정적 파일은 파일명에 해시를 붙이는 쪽이 편함.
+<code>app.a1b2c3.js</code>처럼 바꾸면 TTL을 길게 둬도 됨.
+배포 때 새 파일이 새 주소로 나감.
+HTML처럼 주소가 고정된 파일은 TTL을 짧게 둠.</p><h2 id=테넌트별-도메인과-인증서>테넌트별 도메인과 인증서</h2><p>테넌트 도메인은 두 갈래임.</p><ul><li><code>tenant-a.example.com</code> 같은 서브도메인</li><li>고객이 가져오는 자기 도메인</li></ul><p>둘 다 alternate domain name으로 배포에 등록함.
+그 도메인을 덮는 TLS 인증서가 필요함.
+ACM 인증서는 CloudFront용으로 <code>us-east-1</code>에 있어야 함.
+서울 리전에 만든 인증서를 그대로 못 붙임.
+여기서 한 번씩 걸림.</p><p>와일드카드 인증서면 서브도메인 테넌트를 한 장으로 덮을 수 있음.
+고객 도메인은 테넌트마다 발급과 검증이 따로 감.
+DNS 검증 레코드를 고객이 넣어야 해서 온보딩 단계가 늘어남.
+자동화 없으면 테넌트 수가 늘 때 운영이 막힘.</p><p>배포를 테넌트마다 따로 만들지, 하나에 도메인을 몰지 정해야 함.
+하나에 몰면 관리가 쉬움.
+대신 설정 변경과 무효화가 전체에 닿음.
+따로 만들면 격리는 좋음.
+대신 배포 수와 인증서 수가 같이 늘어남.</p><p>호스트 헤더로 테넌트를 구분하는 앱이면 오리진까지 호스트가 가야 함.
+캐시 키에 호스트를 넣을지도 같이 정해야 함.
+테넌트마다 같은 경로에 다른 내용이 있으면 키에 호스트가 필요함.</p><h2 id=무효화>무효화</h2><p>TTL이 끝나기 전에 캐시를 지우는 게 무효화임.
+경로 단위로 요청함.
+와일드카드도 됨.</p><p>자주 쓰면 안 되는 쪽임.
+파일명에 버전을 붙이면 무효화 없이 배포가 됨.
+무효화는 잘못 나간 파일을 급히 내릴 때 쓰는 수단으로 둠.</p><p>가격은 공식 페이지에서 확인함.
+월 1,000개 경로까지는 추가 요금이 없음.
+그 뒤로는 경로당 $0.005임.</p><h2 id=보안>보안</h2><p>앞단에서 막을 수 있는 게 몇 가지 있음.</p><ul><li>AWS WAF: 규칙으로 요청을 차단함</li><li>서명 URL, 서명 쿠키: 만료와 조건을 붙여 파일 접근을 제한함</li><li>Origin Access Control: S3 직접 접근을 막음</li><li>HTTPS 리다이렉트: HTTP로 들어온 요청을 돌림</li></ul><p>유료 파일, 테넌트 전용 첨부파일은 서명 URL 쪽이 맞음.
+링크를 아는 사람만 받는 구조가 아니라 만료 시간이 붙음.
+목록 페이지에서 링크를 발급하고 파일 자체는 CloudFront가 내줌.
+앱 서버가 파일 바이트를 직접 나르지 않아도 됨.</p><p>서명 URL을 써도 캐시 키 설계는 따로 봐야 함.
+서명 쿼리스트링이 키에 들어가면 같은 파일이 링크마다 따로 캐싱됨.</p><h2 id=비용>비용</h2><p>가격 기준을 먼저 적음.
+CloudFront는 오리진 리전이 아니라 엣지 위치 기준으로 과금됨.
+그래서 서울 리전 <code>ap-northeast-2</code> 단가라고 적으면 틀림.
+한국 사용자는 한국이 포함된 엣지 지역 그룹 단가를 봄.
+정확한 GB당, 요청당 단가는 가격 페이지 표에서 그 그룹을 봐야 함.
+여기서는 표에서 직접 확인한 숫자만 적음.</p><p>사용량 기반 과금 축은 아래임.</p><ul><li>데이터 전송: 뷰어에게 나간 GB 기준, 지역과 월 사용량 구간에 따라 단가가 바뀜</li><li>요청 수: HTTP와 HTTPS를 나눠서 셈</li><li>무효화: 월 1,000개 경로까지 무료, 이후 경로당 $0.005</li><li>오리진 전송: AWS 오리진에서 엣지로 가져오는 전송은 무료로 안내됨</li><li>추가 기능: WAF, 로그, 함수 같은 항목은 따로 붙음</li></ul><p>무료 구간도 있음.
+사용량 기반 요금제에서는 월 1TB 데이터 전송과 1,000만 건 HTTP/HTTPS 요청이 상시 무료로 안내됨.
+작은 SaaS 초반에는 이 구간 안에 들어갈 수 있음.
+다만 무료 구간이 있다고 설계를 대충 하면 안 됨.
+트래픽이 늘면 전송량과 요청 수가 같이 늘어남.</p><p>정액 요금제도 생김.
+공식 가격 페이지 기준 월 $0, $15, $200, $1,000 구간이 있음.
+초과 요금이 없는 대신 배포당 사용량 한도가 정해져 있음.
+테넌트 도메인을 한 배포에 모는 구조와 맞는지, 한도를 넘으면 어떻게 되는지 먼저 봐야 함.
+사용량 기반과 정액을 배포마다 섞을 수도 있음.</p><p>비용을 줄이는 방향은 단순함.
+캐시 히트율을 올림.
+정적 파일을 압축하고 해시 파일명으로 길게 캐싱함.
+이미지는 크기를 줄여서 올림.
+API 응답을 캐싱할 수 있는 것과 없는 것으로 나눔.</p><h2 id=saas에서-걸리는-지점>SaaS에서 걸리는 지점</h2><p>테넌트 데이터가 캐시에 섞이는 게 제일 큰 위험임.
+캐시 키, 쿠키, <code>Cache-Control</code>을 같이 봐야 함.
+개인 응답은 기본적으로 캐싱 안 하는 쪽에서 시작함.</p><p>고객 도메인 온보딩도 설계에 넣어야 함.
+인증서 발급, DNS 검증, 배포 반영까지 시간이 걸림.
+테넌트가 도메인을 연결하는 화면에 상태 표시가 필요함.</p><p>로그도 미리 정함.
+어떤 테넌트가 전송량을 많이 쓰는지 보려면 로그를 나눠서 집계할 방법이 필요함.
+요금제를 테넌트 사용량으로 나누려면 이 데이터가 있어야 함.</p><p>참고)</p><ul><li><a href=https://aws.amazon.com/cloudfront/pricing>https://aws.amazon.com/cloudfront/pricing</a></li><li><a href=https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/>https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/</a></li><li><a href=https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CreatingCNAME.html>https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CreatingCNAME.html</a></li><li><a href=https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ecommerce-marketplace-distribution.html>https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ecommerce-marketplace-distribution.html</a></li><li><a href=https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/template-preconfigured-origin-settings.html>https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/template-preconfigured-origin-settings.html</a></li></ul></div><footer class=post-foot><div class=tags><a href=/tags/cloudfront/>#cloudfront</a><a href=/tags/cdn/>#cdn</a><a href=/tags/saas/>#saas</a><a href=/tags/s3/>#s3</a><a href=/tags/alb/>#alb</a></div><section class=related><h2>관련 글</h2><ul><li><a href=/posts/aws/2026-12-12-aws-s3-saas-storage/><span class=t>S3 — SaaS 파일 저장소</span>
+<span class="d num">2026 · 12 · 12</span></a></li><li><a href=/posts/aws/2026-12-12-aws-alb-saas/><span class=t>ALB — SaaS 트래픽 분배</span>
+<span class="d num">2026 · 12 · 12</span></a></li><li><a href=/posts/aws/2026-12-12-eks-ebs-recommendation/><span class=t>EKS EBS — SaaS 볼륨 고르기</span>
+<span class="d num">2026 · 12 · 12</span></a></li><li><a href=/posts/aws/2026-12-12-aws-rds-saas/><span class=t>RDS — SaaS 데이터베이스 고르기</span>
+<span class="d num">2026 · 12 · 12</span></a></li></ul></section><nav class=post-nav><a class=prev href=/posts/centos/2026-12-12-ssh-config/><span class=lbl>이전 글</span><span class=t>ssh config — 호스트별 설정 나누기</span></a><a class=next href=/posts/aws/2026-12-12-aws-alb-saas/><span class=lbl>다음 글</span><span class=t>ALB — SaaS 트래픽 분배</span></a></nav></footer></article></main></div></div><script>(function(){var t,n,s,o,i,a,l,e=document.documentElement,d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5",u="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z";function r(){var t=e.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}function c(){var e=document.getElementById("theme-ic");e&&e.setAttribute("d",r()?d:u)}s=document.getElementById("theme"),s&&s.addEventListener("click",function(){var t=r()?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}c()}),c(),t=document.getElementById("lang-toggle"),t&&t.addEventListener("click",function(){try{localStorage.setItem("lang",t.getAttribute("data-lang"))}catch{}}),o=document.getElementById("burger"),i=document.getElementById("scrim"),o&&o.addEventListener("click",function(){e.setAttribute("data-nav","open")}),i&&i.addEventListener("click",function(){e.removeAttribute("data-nav")}),n=document.getElementById("q"),n&&(l=[].slice.call(document.querySelectorAll(".row")),a=document.getElementById("empty"),n.addEventListener("input",function(){var t=n.value.trim().toLowerCase(),e=0;l.forEach(function(n){var s=n.textContent.toLowerCase().indexOf(t)!==-1;n.style.display=s?"":"none",s&&e++}),a&&(a.style.display=e?"none":"block")}))})()</script></body></html>

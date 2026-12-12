@@ -1,0 +1,95 @@
+<!doctype html><html lang=ko dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ALB — SaaS 트래픽 분배 · 기록 저장소</title><meta name=description content="SaaS 만들 때 보려고 ALB 리스너 규칙, 대상 그룹, EKS 연동, LCU 비용 축을 공식 문서로 정리한 메모"><meta name=keywords content="alb,eks,saas,load-balancer,aws"><meta name=author content="페이퍼"><meta name=robots content="index, follow, max-image-preview:large"><link rel=canonical href=https://paper.kim/posts/aws/2026-12-12-aws-alb-saas/><link rel=alternate hreflang=ko-KR href=https://paper.kim/posts/aws/2026-12-12-aws-alb-saas/><link rel=alternate hreflang=en-US href=https://paper.kim/en/posts/aws/2026-12-12-aws-alb-saas/><link rel=alternate hreflang=x-default href=https://paper.kim/en/posts/aws/2026-12-12-aws-alb-saas/><meta name=google-site-verification content="y1M38dn7tn_g66ZU4sW9oodCBS79uDleUIpnFABhR_I"><meta name=naver-site-verification content="d4c08a44984bf4ebeb4b26f639fedfb26163b6e3"><meta property="og:site_name" content="기록 저장소"><meta property="og:type" content="article"><meta property="og:title" content="ALB — SaaS 트래픽 분배"><meta property="og:description" content="SaaS 만들 때 보려고 ALB 리스너 규칙, 대상 그룹, EKS 연동, LCU 비용 축을 공식 문서로 정리한 메모"><meta property="og:url" content="https://paper.kim/posts/aws/2026-12-12-aws-alb-saas/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://paper.kim/images/2026-12-12-aws-alb-saas-1.jpg"><meta property="og:image:alt" content="ALB — SaaS 트래픽 분배"><meta property="article:published_time" content="2026-12-12T21:05:00+09:00"><meta property="article:modified_time" content="2026-12-12T21:05:00+09:00"><meta property="article:tag" content="alb"><meta property="article:tag" content="eks"><meta property="article:tag" content="saas"><meta property="article:tag" content="load-balancer"><meta property="article:tag" content="aws"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="ALB — SaaS 트래픽 분배"><meta name=twitter:description content="SaaS 만들 때 보려고 ALB 리스너 규칙, 대상 그룹, EKS 연동, LCU 비용 축을 공식 문서로 정리한 메모"><meta name=twitter:domain content="paper.kim"><meta name=twitter:image content="https://paper.kim/images/2026-12-12-aws-alb-saas-1.jpg"><script>(function(){try{var e=localStorage.getItem("theme");e&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css onload='this.onload=null,this.rel="stylesheet"'><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript><link rel=stylesheet href=/css/site.min.3e47dad21148beffe267c282946345e4a1b530a1d5869fa0e2485e3a58d9762c.css integrity="sha256-Pkfa0hFIvv/iZ8KClGNF5KG1MKHVhp+g4kheOljZdiw="><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5eE77iPPC90ZXh0Pjwvc3ZnPg=="><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECTTT48V9Y"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-ECTTT48V9Y")</script><meta name=google-adsense-account content="ca-pub-8048816011496920"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8048816011496920" crossorigin=anonymous></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"페이퍼","url":"https://paper.kim/"},"dateModified":"2026-12-12T21:05:00+09:00","datePublished":"2026-12-12T21:05:00+09:00","description":"SaaS 만들 때 보려고 ALB 리스너 규칙, 대상 그룹, EKS 연동, LCU 비용 축을 공식 문서로 정리한 메모","headline":"ALB — SaaS 트래픽 분배","image":["https://paper.kim/images/2026-12-12-aws-alb-saas-1.jpg"],"inLanguage":"ko-KR","keywords":"alb, eks, saas, load-balancer, aws","mainEntityOfPage":{"@id":"https://paper.kim/posts/aws/2026-12-12-aws-alb-saas/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://paper.kim/images/site-logo.png"},"name":"기록 저장소"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paper.kim/","name":"기록 저장소","position":1},{"@type":"ListItem","item":"https://paper.kim/categories/aws/","name":"Aws","position":2},{"@type":"ListItem","item":"https://paper.kim/posts/aws/2026-12-12-aws-alb-saas/","name":"ALB — SaaS 트래픽 분배","position":3}]}</script></head><body><div class=scrim id=scrim></div><div class=shell><aside class=index id=sidebar><div class=masthead><a href=/ class=wordmark>기록<b>.</b>저장소</a><div class=sub>a developer’s archive</div><div class="range num">2015 — 2026 · 68 entries</div></div><nav class=toc aria-label=categories><details class=grp open><summary><span class=idx>I</span> 기술 블로그 <span class=chev></span></summary><div class=sub-list><a href=/categories/ai/>AI · LLM <span class="c num">11</span></a><a href=/categories/aws/>AWS · 클라우드 <span class="c num">6</span></a><a href=/categories/spring/>Spring · JPA <span class="c num">2</span></a><a href=/categories/golang/>Golang <span class="c num">1</span></a><a href=/categories/kubernetes/>Kubernetes · 인프라 <span class="c num">3</span></a><a href=/categories/python/>Python <span class="c num">1</span></a><a href=/categories/opensource/>오픈소스 · 데이터 <span class="c num">5</span></a><a href=/categories/linux/>CentOS · 리눅스 <span class="c num">9</span></a><a href=/categories/dotnet/>.NET <span class="c num">1</span></a></div></details><details class=grp><summary><span class=idx>II</span> 일상 <span class=chev></span></summary><div class=sub-list><a href=/categories/diary/>일기 · 소소한 기록 <span class="c num">16</span></a><a href=/categories/festival/>이달의 축제 · 지역 정보 <span class="c num">6</span></a></div></details><details class=grp><summary><span class=idx>III</span> 기타 잡지식 <span class=chev></span></summary><div class=sub-list><a href=/categories/etc/>팁 · 트러블슈팅 <span class="c num">6</span></a><a href=/categories/mac/>Mac · 기타 <span class="c num">1</span></a></div></details><div class=toc-flat><a href=/archives/><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> 전체 아카이브
+</a><a href=/tags/><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="2"/></svg> 태그
+</a><a href=/about/><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> 소개
+</a><a href=/en/posts/aws/2026-12-12-aws-alb-saas/ id=lang-toggle data-lang=en title="Read in English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+English</a></div></nav><div class=index-foot><button class=icon-btn id=theme title=theme aria-label=theme>
+<svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<a class=icon-btn href=https://github.com/kimpaper title=GitHub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2.0C7 4.9 5.9 5.2 5.9 5.2a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004.5 11.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V23"/></svg></a>
+<a class=icon-btn href=/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+<span class=spacer></span>
+<span class=copy>© 페이퍼</span></div></aside><div class=main><header class=topbar><button class="icon-btn hamburger" id=burger aria-label=menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class=crumb><a href=/>기록 저장소</a><span class=sep>/</span><b>Aws</b></div><span class=spacer></span>
+<label class=search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id=q type=search placeholder="이 목록에서 검색…" aria-label=search></label></header><main class=content id=content><article class=post><header class=post-head><a class=cat-tag href=/categories/aws/>Aws</a><h1 class=post-title>ALB — SaaS 트래픽 분배</h1><div class="post-meta num"><span>2026 · 12 · 12</span>
+<span>6 min read</span>
+<span>페이퍼</span></div></header><details class=toc-box open><summary>목차</summary><nav><nav id=TableOfContents><ul><li><a href=#l7-라우팅>L7 라우팅</a></li><li><a href=#리스너와-규칙-우선순위>리스너와 규칙 우선순위</a></li><li><a href=#호스트와-경로로-나누기>호스트와 경로로 나누기</a></li><li><a href=#대상-그룹과-헬스체크>대상 그룹과 헬스체크</a></li><li><a href=#eks-연동>EKS 연동</a></li><li><a href=#tls-종료와-인증서>TLS 종료와 인증서</a></li><li><a href=#고정-세션-주의>고정 세션 주의</a></li><li><a href=#비용>비용</a></li><li><a href=#운영에서-걸리는-지점>운영에서 걸리는 지점</a></li></ul></nav></nav></details><div class=prose><p>SaaS 트래픽을 서비스와 테넌트로 나누는 방법을 보려고 공식 문서로 정리함.
+직접 운영해본 기록이 아니라 설계 전에 보는 메모임.</p><p><img alt="ALB 구조" loading=lazy src=/images/2026-12-12-aws-alb-saas-1.jpg></p><h2 id=l7-라우팅>L7 라우팅</h2><p>ALB는 애플리케이션 계층에서 동작함.
+HTTP 요청 내용을 읽고 어디로 보낼지 정함.
+호스트, 경로, 헤더, 쿼리스트링, 메서드가 조건이 됨.</p><p>TCP 연결만 보고 나누는 방식과 다름.
+같은 도메인 아래 <code>/api/*</code>와 <code>/admin/*</code>를 다른 서비스로 보낼 수 있음.
+테넌트 서브도메인을 다른 대상 그룹으로 보내는 것도 됨.</p><p>구성은 세 덩어리임.</p><ul><li>리스너: 포트와 프로토콜을 받음</li><li>규칙: 조건과 액션을 가짐</li><li>대상 그룹: 실제 서버 묶음과 헬스체크를 가짐</li></ul><h2 id=리스너와-규칙-우선순위>리스너와 규칙 우선순위</h2><p>리스너마다 기본 규칙이 있음.
+조건에 맞는 규칙이 없으면 기본 규칙이 동작함.
+추가 규칙은 우선순위 숫자 순서로 평가됨.
+숫자가 작을수록 먼저 봄.</p><p>그래서 구체적인 규칙을 앞에 둠.
+넓은 경로 규칙이 앞에 있으면 뒤 규칙에 닿지 않음.
+예를 들면 <code>/api/admin/*</code>를 <code>/api/*</code>보다 앞에 둬야 함.</p><p>규칙 액션은 전달만 있는 게 아님.
+리다이렉트, 고정 응답도 됨.
+HTTP 리스너에서 HTTPS로 돌리는 구성이 흔함.
+점검 중 페이지 같은 고정 응답도 여기서 낼 수 있음.</p><p>규칙이 늘면 관리가 어려워짐.
+테넌트마다 규칙을 하나씩 만들면 금방 수백 개가 됨.
+테넌트 구분은 앱에서 하고, ALB 규칙은 서비스 단위로 나누는 쪽이 보통 단순함.
+격리가 필요한 큰 테넌트만 따로 빼는 식으로 봄.</p><h2 id=호스트와-경로로-나누기>호스트와 경로로 나누기</h2><p>나누는 축은 두 가지가 중심임.</p><ul><li>호스트: <code>api.example.com</code>, <code>admin.example.com</code>, 테넌트 서브도메인</li><li>경로: <code>/api/*</code>, <code>/web/*</code>, <code>/admin/*</code></li></ul><p>서비스가 적으면 경로 하나로 충분함.
+도메인을 나누면 인증서와 쿠키 범위가 같이 나뉨.
+쿠키를 테넌트 서브도메인끼리 공유할지 여기서 결정됨.</p><p>테넌트별 대상 그룹은 신중하게 봄.
+테넌트마다 별도 배포가 필요하거나 격리 요구가 있을 때 씀.
+일반 테넌트는 같은 대상 그룹에서 앱이 테넌트 ID로 나눔.
+ALB가 테넌트 격리를 대신해주지는 않음.
+요청이 맞는 테넌트 데이터에 닿는지는 앱이 보장해야 함.</p><h2 id=대상-그룹과-헬스체크>대상 그룹과 헬스체크</h2><p>대상 그룹은 프로토콜, 포트, 대상 종류를 정함.
+대상은 EC2 인스턴스, 컨테이너, IP 주소, Lambda가 됨.
+헬스체크는 대상 그룹마다 따로 설정함.
+정상인 대상에만 트래픽이 감.</p><p>헬스체크 경로는 가볍게 둠.
+DB까지 확인하는 깊은 체크는 DB 장애 때 전체 대상이 빠지는 결과를 만들 수 있음.
+프로세스가 살아 있는지만 볼지, 의존성까지 볼지 정해야 함.</p><p>배포 때는 등록 해제 지연도 봄.
+대상이 빠질 때 진행 중인 요청을 얼마나 기다릴지 정하는 값임.
+짧으면 배포 중 요청이 끊기고, 길면 배포가 느려짐.</p><p>대상 그룹마다 라우팅 알고리즘도 고를 수 있음.
+기본은 라운드 로빈임.
+요청 처리 시간이 들쭉날쭉하면 least outstanding requests 쪽을 봄.</p><h2 id=eks-연동>EKS 연동</h2><p>EKS에서는 AWS Load Balancer Controller가 Ingress를 보고 ALB를 만듦.
+리스너, 규칙, 대상 그룹을 컨트롤러가 관리함.
+콘솔에서 손으로 고치면 컨트롤러가 되돌리거나 충돌할 수 있음.
+설정은 Ingress 애너테이션 쪽에 둠.</p><p>대상 종류가 두 가지임.</p><ul><li><code>instance</code>: 노드를 대상으로 등록함. 트래픽이 NodePort를 거쳐 파드로 감</li><li><code>ip</code>: 파드 IP를 직접 등록함. ALB에서 파드로 바로 감</li></ul><p><code>ip</code> 방식은 <code>alb.ingress.kubernetes.io/target-type: ip</code> 애너테이션으로 지정함.
+Fargate 파드는 이 방식이 필요함.
+홉이 하나 줄어드는 것도 장점임.</p><p>Ingress를 서비스마다 따로 만들면 ALB도 따로 생길 수 있음.
+ALB가 늘면 시간당 요금이 같이 늘어남.
+Ingress Group으로 묶으면 하나의 ALB를 공유함.
+대신 규칙 우선순위와 변경 영향 범위를 같이 관리해야 함.</p><p>기존 대상 그룹에 파드를 붙이는 TargetGroupBinding도 있음.
+ALB를 따로 관리하고 EKS는 대상 등록만 맡기는 구성이 됨.
+인프라와 앱 배포의 경계를 어디에 둘지 정할 때 봄.</p><h2 id=tls-종료와-인증서>TLS 종료와 인증서</h2><p>HTTPS 리스너에서 TLS가 종료됨.
+인증서는 ACM에서 가져다 붙임.
+ALB와 같은 리전의 인증서를 씀.
+CloudFront 인증서가 <code>us-east-1</code>이어야 하는 것과 다름.
+서울 리전 ALB면 서울 리전 ACM 인증서임.</p><p>테넌트 도메인이 많으면 인증서 목록도 늘어남.
+리스너에 인증서를 여러 장 붙이고 SNI로 고르게 할 수 있음.
+와일드카드로 덮이는 서브도메인은 한 장으로 끝남.
+고객 도메인은 테넌트마다 발급과 갱신 상태 관리가 필요함.</p><p>ALB 뒤 구간은 HTTP로 보내는 구성이 흔함.
+VPC 안 통신이라 그렇게 두는 경우가 많음.
+요구사항이 있으면 대상까지 HTTPS로 다시 암호화함.
+대상이 인증서를 갖고 있어야 해서 관리 지점이 늘어남.</p><p>원본 프로토콜과 클라이언트 IP는 헤더로 넘어옴.
+<code>X-Forwarded-For</code>, <code>X-Forwarded-Proto</code>를 앱이 읽어야 함.
+CloudFront까지 앞에 있으면 헤더 체인이 길어짐.
+신뢰할 프록시 범위를 앱에서 정하지 않으면 IP 위조에 열림.</p><h2 id=고정-세션-주의>고정 세션 주의</h2><p>고정 세션은 같은 클라이언트를 같은 대상으로 보냄.
+쿠키 기반으로 동작함.
+세션을 서버 메모리에 두는 앱에서 임시로 씀.</p><p>문제는 부하가 한쪽으로 쏠리는 것임.
+배포나 스케일 인 때 세션이 같이 사라짐.
+테넌트 트래픽이 큰 고객이 한 대상에 붙으면 그 대상만 뜨거워짐.</p><p>처음부터 세션을 외부 저장소에 두는 쪽이 나음.
+고정 세션은 레거시 앱을 옮길 때의 완충으로 봄.</p><h2 id=비용>비용</h2><p>가격 기준을 먼저 적음.
+ALB는 리전 단위 서비스라 서울 리전 <code>ap-northeast-2</code> 단가가 따로 있음.
+가격 페이지 표는 리전을 선택해서 봐야 함.
+여기서는 공식 가격 페이지 예시에서 직접 확인한 숫자만 적고, 그 예시는 <code>us-east-1</code> 기준임.
+서울 단가로 읽으면 안 됨.</p><p>과금 축은 두 개임.</p><ul><li>ALB 시간당 요금: 트래픽이 없어도 붙음</li><li>LCU 요금: 처리량에 따라 붙음</li></ul><p>공식 예시 기준 <code>us-east-1</code>에서는 시간당 $0.0225, LCU당 시간당 $0.008로 계산함.
+ALB를 여러 개 만들면 시간당 요금이 개수만큼 늘어남.
+서비스마다 ALB를 따로 두는 구성이 비싸지는 이유임.</p><p>LCU는 네 가지 차원 중 가장 큰 값으로 셈함.</p><ul><li>새 연결: 초당 25개가 1 LCU</li><li>활성 연결: 분당 3,000개가 1 LCU</li><li>처리 바이트: 시간당 1GB가 1 LCU. Lambda 대상은 0.4GB</li><li>규칙 평가: 초당 1,000회가 1 LCU. 처음 10개 규칙은 제외됨</li></ul><p>합산이 아니라 최대값임.
+연결이 많은 서비스와 응답이 큰 서비스는 걸리는 차원이 다름.
+규칙이 10개를 넘으면 규칙 평가도 비용에 들어옴.
+테넌트마다 규칙을 만드는 구성이 비용으로도 불리한 이유임.</p><p>데이터 전송 요금은 별도로 붙을 수 있음.
+CloudFront 뒤에 ALB를 두면 전송 경로가 달라짐.
+어디서 어디로 나가는 바이트인지 나눠서 봐야 함.</p><h2 id=운영에서-걸리는-지점>운영에서 걸리는 지점</h2><p>규칙 우선순위를 코드로 관리함.
+콘솔에서 손으로 바꾸면 누가 왜 바꿨는지 안 남음.
+EKS면 Ingress, 아니면 IaC 쪽에 둠.</p><p>헬스체크 실패 원인을 볼 수 있어야 함.
+대상 그룹 상태와 ALB 로그를 같이 봄.
+앱 로그만 보면 ALB가 왜 대상을 뺐는지 모름.</p><p>ALB 개수를 세는 습관도 필요함.
+테스트용으로 만든 ALB가 남아 있으면 시간당 요금이 계속 붙음.
+태그를 붙여서 소유자와 용도를 남김.</p><p>참고)</p><ul><li><a href=https://aws.amazon.com/elasticloadbalancing/pricing/>https://aws.amazon.com/elasticloadbalancing/pricing/</a></li><li><a href=https://docs.aws.amazon.com/elasticloadbalancing/latest/application/>https://docs.aws.amazon.com/elasticloadbalancing/latest/application/</a></li><li><a href=https://docs.aws.amazon.com/eks/latest/best-practices/load-balancing.html>https://docs.aws.amazon.com/eks/latest/best-practices/load-balancing.html</a></li><li><a href=https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/guide/targetgroupbinding/targetgroupbinding/>https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/guide/targetgroupbinding/targetgroupbinding/</a></li></ul></div><footer class=post-foot><div class=tags><a href=/tags/alb/>#alb</a><a href=/tags/eks/>#eks</a><a href=/tags/saas/>#saas</a><a href=/tags/load-balancer/>#load-balancer</a><a href=/tags/aws/>#aws</a></div><section class=related><h2>관련 글</h2><ul><li><a href=/posts/aws/2026-12-12-eks-ebs-recommendation/><span class=t>EKS EBS — SaaS 볼륨 고르기</span>
+<span class="d num">2026 · 12 · 12</span></a></li><li><a href=/posts/aws/2026-12-12-aws-s3-saas-storage/><span class=t>S3 — SaaS 파일 저장소</span>
+<span class="d num">2026 · 12 · 12</span></a></li><li><a href=/posts/aws/2026-12-12-aws-rds-saas/><span class=t>RDS — SaaS 데이터베이스 고르기</span>
+<span class="d num">2026 · 12 · 12</span></a></li><li><a href=/posts/aws/2026-12-12-aws-cloudfront-saas/><span class=t>CloudFront — SaaS 콘텐츠 배포</span>
+<span class="d num">2026 · 12 · 12</span></a></li></ul></section><nav class=post-nav><a class=prev href=/posts/aws/2026-12-12-aws-cloudfront-saas/><span class=lbl>이전 글</span><span class=t>CloudFront — SaaS 콘텐츠 배포</span></a><a class=next href=/posts/etc/2026-12-12-cloudflare-dns-security/><span class=lbl>다음 글</span><span class=t>Cloudflare — DNS와 앞단 보안</span></a></nav></footer></article></main></div></div><script>(function(){var t,n,s,o,i,a,l,e=document.documentElement,d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5",u="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z";function r(){var t=e.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}function c(){var e=document.getElementById("theme-ic");e&&e.setAttribute("d",r()?d:u)}s=document.getElementById("theme"),s&&s.addEventListener("click",function(){var t=r()?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}c()}),c(),t=document.getElementById("lang-toggle"),t&&t.addEventListener("click",function(){try{localStorage.setItem("lang",t.getAttribute("data-lang"))}catch{}}),o=document.getElementById("burger"),i=document.getElementById("scrim"),o&&o.addEventListener("click",function(){e.setAttribute("data-nav","open")}),i&&i.addEventListener("click",function(){e.removeAttribute("data-nav")}),n=document.getElementById("q"),n&&(l=[].slice.call(document.querySelectorAll(".row")),a=document.getElementById("empty"),n.addEventListener("input",function(){var t=n.value.trim().toLowerCase(),e=0;l.forEach(function(n){var s=n.textContent.toLowerCase().indexOf(t)!==-1;n.style.display=s?"":"none",s&&e++}),a&&(a.style.display=e?"none":"block")}))})()</script></body></html>

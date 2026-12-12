@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Linux on paper.archive</title>
+    <link>https://paper.kim/en/tags/linux/</link>
+    <description>Recent content in Linux on paper.archive</description>
+    <image>
+      <title>paper.archive</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Sat, 12 Dec 2026 19:20:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/en/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ssh config — Per-Host Settings</title>
+      <link>https://paper.kim/en/posts/centos/2026-12-12-ssh-config/</link>
+      <pubDate>Sat, 12 Dec 2026 19:20:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/centos/2026-12-12-ssh-config/</guid>
+      <description>Put ssh options per host in ~/.ssh/config and connect by name. Checking the result with ssh -G.</description>
+    </item>
+    <item>
+      <title>curl — Checking Headers and Status Codes Basics</title>
+      <link>https://paper.kim/en/posts/centos/2026-12-11-curl-basics/</link>
+      <pubDate>Fri, 11 Dec 2026 22:00:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/centos/2026-12-11-curl-basics/</guid>
+      <description>Basic curl 8.5.0 usage: fetching headers, checking status codes and response time, verified by running the commands.</description>
+    </item>
+    <item>
+      <title>jq — Working with JSON Basics</title>
+      <link>https://paper.kim/en/posts/centos/2026-12-11-jq-basics/</link>
+      <pubDate>Fri, 11 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/centos/2026-12-11-jq-basics/</guid>
+      <description>Basic jq 1.7 usage: extracting values, iterating arrays, filtering by condition, verified by running the commands.</description>
+    </item>
+    <item>
+      <title>ripgrep — Searching Like grep, Only Faster</title>
+      <link>https://paper.kim/en/posts/centos/2026-12-11-ripgrep-basics/</link>
+      <pubDate>Fri, 11 Dec 2026 21:00:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/centos/2026-12-11-ripgrep-basics/</guid>
+      <description>Basic ripgrep 14.1.0 usage: searching, listing files, counting matches, verified by running the commands.</description>
+    </item>
+    <item>
+      <title>tmux — Sessions, Windows, and Panes</title>
+      <link>https://paper.kim/en/posts/centos/2026-12-11-tmux-basics/</link>
+      <pubDate>Fri, 11 Dec 2026 12:30:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/centos/2026-12-11-tmux-basics/</guid>
+      <description>tmux 3.4 basics, tried out: creating a session, splitting panes, adding a window, and listing sessions.</description>
+    </item>
+    <item>
+      <title>NixOS — Notes for First-Timers</title>
+      <link>https://paper.kim/en/posts/centos/2026-10-21-nixos-intro/</link>
+      <pubDate>Wed, 21 Oct 2026 23:50:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/centos/2026-10-21-nixos-intro/</guid>
+      <description>What NixOS is and how it differs from Ubuntu-style Linux. Tested by installing Nix on Ubuntu: multiple versions side by side, rollback, and building a NixOS configuration. Based on 26.05.</description>
+    </item>
+  </channel>
+</rss>

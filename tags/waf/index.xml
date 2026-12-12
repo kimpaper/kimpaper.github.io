@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Waf on 기록 저장소</title>
+    <link>https://paper.kim/tags/waf/</link>
+    <description>Recent content in Waf on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 12 Dec 2026 21:10:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/waf/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cloudflare — DNS와 앞단 보안</title>
+      <link>https://paper.kim/posts/etc/2026-12-12-cloudflare-dns-security/</link>
+      <pubDate>Sat, 12 Dec 2026 21:10:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/etc/2026-12-12-cloudflare-dns-security/</guid>
+      <description>SaaS 앞단에 Cloudflare를 둘 때 DNS 프록시, WAF, 오리진 보호, 테넌트 도메인을 공식 문서로 정리한 메모.</description>
+    </item>
+  </channel>
+</rss>
