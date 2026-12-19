@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Dev-Tools on paper.archive</title>
+    <link>https://paper.kim/en/tags/dev-tools/</link>
+    <description>Recent content in Dev-Tools on paper.archive</description>
+    <image>
+      <title>paper.archive</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Sun, 20 Dec 2026 02:12:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/en/tags/dev-tools/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Essential macOS Programs</title>
+      <link>https://paper.kim/en/posts/mac/2026-12-20-macos-apps/</link>
+      <pubDate>Sun, 20 Dec 2026 02:12:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/mac/2026-12-20-macos-apps/</guid>
+      <description>macOS Homebrew, mise, IntelliJ IDEA, VS Code, Ghostty, OrbStack, Bruno, DBeaver, TablePlus, Fork, Raycast, Obsidian, 1Password, Shottr</description>
+    </item>
+    <item>
+      <title>Zed and VS Code</title>
+      <link>https://paper.kim/en/posts/etc/2026-12-20-zed-vscode/</link>
+      <pubDate>Sun, 20 Dec 2026 02:10:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/etc/2026-12-20-zed-vscode/</guid>
+      <description>Zed and VS Code structure, extensions, language support, debugging, remote development, collaboration, AI, settings migration, selection criteria</description>
+    </item>
+    <item>
+      <title>Orca — An Agent Development Environment for Running Agents in Parallel</title>
+      <link>https://paper.kim/en/posts/ai/2026-09-16-orca-ade/</link>
+      <pubDate>Wed, 16 Sep 2026 21:00:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/ai/2026-09-16-orca-ade/</guid>
+      <description>An open-source ADE that isolates CLI coding agents like Claude Code and Codex into separate git worktrees so they can run at once. Install, the worktree dependency problem, the Orca CLI, and where it gets uncomfortable on cost and security.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Crontab on 기록 저장소</title>
+    <link>https://paper.kim/tags/crontab/</link>
+    <description>Recent content in Crontab on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Wed, 16 Dec 2026 21:20:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/crontab/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>cron</title>
+      <link>https://paper.kim/posts/centos/2026-12-16-cron/</link>
+      <pubDate>Wed, 16 Dec 2026 21:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/centos/2026-12-16-cron/</guid>
+      <description>crontab 등록, 시간 필드, 자주 쓰는 표기, 로그 확인</description>
+    </item>
+  </channel>
+</rss>

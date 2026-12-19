@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Github on paper.archive</title>
+    <link>https://paper.kim/en/tags/github/</link>
+    <description>Recent content in Github on paper.archive</description>
+    <image>
+      <title>paper.archive</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Sat, 12 Dec 2026 19:10:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/en/tags/github/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>GitHub CLI — Listing PRs and Issues</title>
+      <link>https://paper.kim/en/posts/etc/2026-12-12-gh-cli-basics/</link>
+      <pubDate>Sat, 12 Dec 2026 19:10:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/etc/2026-12-12-gh-cli-basics/</guid>
+      <description>Basic gh commands for listing pull requests, viewing a PR, and listing issues. Login required.</description>
+    </item>
+  </channel>
+</rss>

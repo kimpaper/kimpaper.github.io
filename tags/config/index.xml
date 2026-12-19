@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Config on 기록 저장소</title>
+    <link>https://paper.kim/tags/config/</link>
+    <description>Recent content in Config on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 12 Dec 2026 19:20:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/config/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ssh config — 호스트별 설정 나누기</title>
+      <link>https://paper.kim/posts/centos/2026-12-12-ssh-config/</link>
+      <pubDate>Sat, 12 Dec 2026 19:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/centos/2026-12-12-ssh-config/</guid>
+      <description>ssh 접속 옵션을 ~/.ssh/config에 호스트별로 적어두고 이름만으로 접속하는 방법. ssh -G로 적용 결과 확인까지.</description>
+    </item>
+  </channel>
+</rss>

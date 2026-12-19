@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>남원골 on 기록 저장소</title>
+    <link>https://paper.kim/tags/%EB%82%A8%EC%9B%90%EA%B3%A8/</link>
+    <description>Recent content in 남원골 on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 19 Dec 2026 12:49:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/%EB%82%A8%EC%9B%90%EA%B3%A8/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>추어탕</title>
+      <link>https://paper.kim/posts/diary/2026-12-19-chueotang/</link>
+      <pubDate>Sat, 19 Dec 2026 12:49:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/diary/2026-12-19-chueotang/</guid>
+      <description>개봉역 남원골 추어탕에서 점심. 돌솥밥에 겉절이 김치, 누룽지까지.</description>
+    </item>
+  </channel>
+</rss>

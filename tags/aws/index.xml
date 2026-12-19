@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Aws on 기록 저장소</title>
+    <link>https://paper.kim/tags/aws/</link>
+    <description>Recent content in Aws on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Tue, 15 Dec 2026 21:30:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/aws/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AWS Backup</title>
+      <link>https://paper.kim/posts/aws/2026-12-15-aws-backup/</link>
+      <pubDate>Tue, 15 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-15-aws-backup/</guid>
+      <description>AWS Backup으로 볼트와 백업 계획을 만들어 백업하는 기본 사용법입니다</description>
+    </item>
+    <item>
+      <title>WAF</title>
+      <link>https://paper.kim/posts/aws/2026-12-15-waf/</link>
+      <pubDate>Tue, 15 Dec 2026 21:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-15-waf/</guid>
+      <description>AWS WAF 웹 ACL을 만들고 ALB나 CloudFront에 붙이는 기본 사용법입니다</description>
+    </item>
+    <item>
+      <title>Secrets Manager</title>
+      <link>https://paper.kim/posts/aws/2026-12-15-secrets-manager/</link>
+      <pubDate>Tue, 15 Dec 2026 21:10:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-15-secrets-manager/</guid>
+      <description>AWS Secrets Manager에 비밀값을 넣고 읽는 기본 사용법입니다</description>
+    </item>
+    <item>
+      <title>EKS EBS — SaaS 볼륨 고르기</title>
+      <link>https://paper.kim/posts/aws/2026-12-12-eks-ebs-recommendation/</link>
+      <pubDate>Sat, 12 Dec 2026 21:25:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-12-eks-ebs-recommendation/</guid>
+      <description>EKS 상태 저장 워크로드 볼륨 gp3와 io2 비교, EBS CSI StorageClass, StatefulSet, AZ 제약, 스냅샷, 확장</description>
+    </item>
+    <item>
+      <title>S3 — SaaS 파일 저장소</title>
+      <link>https://paper.kim/posts/aws/2026-12-12-aws-s3-saas-storage/</link>
+      <pubDate>Sat, 12 Dec 2026 21:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-12-aws-s3-saas-storage/</guid>
+      <description>S3 테넌트 분리, presigned URL, 버킷 정책, 수명주기, CloudFront 연동, 가격</description>
+    </item>
+    <item>
+      <title>RDS — SaaS 데이터베이스 고르기</title>
+      <link>https://paper.kim/posts/aws/2026-12-12-aws-rds-saas/</link>
+      <pubDate>Sat, 12 Dec 2026 21:15:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-12-aws-rds-saas/</guid>
+      <description>RDS 엔진, 멀티테넌시 방식, Multi-AZ와 백업, 연결 수, 비용</description>
+    </item>
+    <item>
+      <title>ALB — SaaS 트래픽 분배</title>
+      <link>https://paper.kim/posts/aws/2026-12-12-aws-alb-saas/</link>
+      <pubDate>Sat, 12 Dec 2026 21:05:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-12-aws-alb-saas/</guid>
+      <description>ALB 리스너 규칙, 대상 그룹, EKS 연동, LCU 비용</description>
+    </item>
+    <item>
+      <title>SaaS 서비스를 위한 Harness AWS 권한 최소화 계정 구성</title>
+      <link>https://paper.kim/2026/07/20/harness-aws-limited-account/</link>
+      <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
+      <guid>https://paper.kim/2026/07/20/harness-aws-limited-account/</guid>
+      <description>SaaS 서비스를 AWS 위에 올리고 Harness로 CI/CD를 붙이려면 제일 먼저 고민되는게 AWS 계정을 어떻게 연결할지다.</description>
+    </item>
+  </channel>
+</rss>

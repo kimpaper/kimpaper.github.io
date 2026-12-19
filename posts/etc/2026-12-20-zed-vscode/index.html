@@ -1,0 +1,99 @@
+<!doctype html><html lang=ko dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Zed와 VS Code · 기록 저장소</title><meta name=description content="Zed와 VS Code 구조, 확장, 언어 지원, 디버깅, 원격 개발, 협업, AI, 설정 이전, 선택 기준입니다"><meta name=keywords content="zed,vscode,에디터,개발도구"><meta name=author content="페이퍼"><meta name=robots content="index, follow, max-image-preview:large"><link rel=canonical href=https://paper.kim/posts/etc/2026-12-20-zed-vscode/><link rel=alternate hreflang=ko-KR href=https://paper.kim/posts/etc/2026-12-20-zed-vscode/><link rel=alternate hreflang=en-US href=https://paper.kim/en/posts/etc/2026-12-20-zed-vscode/><link rel=alternate hreflang=x-default href=https://paper.kim/en/posts/etc/2026-12-20-zed-vscode/><meta name=google-site-verification content="y1M38dn7tn_g66ZU4sW9oodCBS79uDleUIpnFABhR_I"><meta name=naver-site-verification content="d4c08a44984bf4ebeb4b26f639fedfb26163b6e3"><meta property="og:site_name" content="기록 저장소"><meta property="og:type" content="article"><meta property="og:title" content="Zed와 VS Code"><meta property="og:description" content="Zed와 VS Code 구조, 확장, 언어 지원, 디버깅, 원격 개발, 협업, AI, 설정 이전, 선택 기준입니다"><meta property="og:url" content="https://paper.kim/posts/etc/2026-12-20-zed-vscode/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://paper.kim/images/2026-12-20-zed-vscode-1.jpg"><meta property="og:image:alt" content="Zed와 VS Code"><meta property="article:published_time" content="2026-12-20T02:10:00+09:00"><meta property="article:modified_time" content="2026-12-20T02:10:00+09:00"><meta property="article:tag" content="zed"><meta property="article:tag" content="vscode"><meta property="article:tag" content="에디터"><meta property="article:tag" content="개발도구"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="Zed와 VS Code"><meta name=twitter:description content="Zed와 VS Code 구조, 확장, 언어 지원, 디버깅, 원격 개발, 협업, AI, 설정 이전, 선택 기준입니다"><meta name=twitter:domain content="paper.kim"><meta name=twitter:image content="https://paper.kim/images/2026-12-20-zed-vscode-1.jpg"><script>(function(){try{var e=localStorage.getItem("theme");e&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css onload='this.onload=null,this.rel="stylesheet"'><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript><link rel=stylesheet href=/css/site.min.3e47dad21148beffe267c282946345e4a1b530a1d5869fa0e2485e3a58d9762c.css integrity="sha256-Pkfa0hFIvv/iZ8KClGNF5KG1MKHVhp+g4kheOljZdiw="><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5eE77iPPC90ZXh0Pjwvc3ZnPg=="><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECTTT48V9Y"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-ECTTT48V9Y")</script><meta name=google-adsense-account content="ca-pub-8048816011496920"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8048816011496920" crossorigin=anonymous></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"페이퍼","url":"https://paper.kim/"},"dateModified":"2026-12-20T02:10:00+09:00","datePublished":"2026-12-20T02:10:00+09:00","description":"Zed와 VS Code 구조, 확장, 언어 지원, 디버깅, 원격 개발, 협업, AI, 설정 이전, 선택 기준입니다","headline":"Zed와 VS Code","image":["https://paper.kim/images/2026-12-20-zed-vscode-1.jpg"],"inLanguage":"ko-KR","keywords":"zed, vscode, 에디터, 개발도구","mainEntityOfPage":{"@id":"https://paper.kim/posts/etc/2026-12-20-zed-vscode/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://paper.kim/images/site-logo.png"},"name":"기록 저장소"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paper.kim/","name":"기록 저장소","position":1},{"@type":"ListItem","item":"https://paper.kim/categories/etc/","name":"Etc","position":2},{"@type":"ListItem","item":"https://paper.kim/posts/etc/2026-12-20-zed-vscode/","name":"Zed와 VS Code","position":3}]}</script></head><body><div class=scrim id=scrim></div><div class=shell><aside class=index id=sidebar><div class=masthead><a href=/ class=wordmark>기록<b>.</b>저장소</a><div class=sub>a developer’s archive</div><div class="range num">2015 — 2026 · 91 entries</div></div><nav class=toc aria-label=categories><details class=grp open><summary><span class=idx>I</span> 기술 블로그 <span class=chev></span></summary><div class=sub-list><a href=/categories/ai/>AI · LLM <span class="c num">13</span></a><a href=/categories/aws/>AWS · 클라우드 <span class="c num">12</span></a><a href=/categories/spring/>Spring · JPA <span class="c num">2</span></a><a href=/categories/golang/>Golang <span class="c num">1</span></a><a href=/categories/kubernetes/>Kubernetes · 인프라 <span class="c num">3</span></a><a href=/categories/python/>Python <span class="c num">2</span></a><a href=/categories/opensource/>오픈소스 · 데이터 <span class="c num">5</span></a><a href=/categories/linux/>CentOS · 리눅스 <span class="c num">14</span></a><a href=/categories/dotnet/>.NET <span class="c num">1</span></a></div></details><details class=grp><summary><span class=idx>II</span> 일상 <span class=chev></span></summary><div class=sub-list><a href=/categories/diary/>일기 · 소소한 기록 <span class="c num">17</span></a><a href=/categories/festival/>이달의 축제 · 지역 정보 <span class="c num">6</span></a></div></details><details class=grp><summary><span class=idx>III</span> 기타 잡지식 <span class=chev></span></summary><div class=sub-list><a href=/categories/etc/>팁 · 트러블슈팅 <span class="c num">13</span></a><a href=/categories/mac/>Mac · 기타 <span class="c num">2</span></a></div></details><div class=toc-flat><a href=/archives/><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> 전체 아카이브
+</a><a href=/tags/><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="2"/></svg> 태그
+</a><a href=/about/><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> 소개
+</a><a href=/en/posts/etc/2026-12-20-zed-vscode/ id=lang-toggle data-lang=en title="Read in English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+English</a></div></nav><div class=index-foot><button class=icon-btn id=theme title=theme aria-label=theme>
+<svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<a class=icon-btn href=https://github.com/kimpaper title=GitHub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2.0C7 4.9 5.9 5.2 5.9 5.2a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004.5 11.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V23"/></svg></a>
+<a class=icon-btn href=/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+<span class=spacer></span>
+<span class=copy>© 페이퍼</span></div></aside><div class=main><header class=topbar><button class="icon-btn hamburger" id=burger aria-label=menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class=crumb><a href=/>기록 저장소</a><span class=sep>/</span><b>Etc</b></div><span class=spacer></span>
+<label class=search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id=q type=search placeholder="이 목록에서 검색…" aria-label=search></label></header><main class=content id=content><article class=post><header class=post-head><a class=cat-tag href=/categories/etc/>Etc</a><h1 class=post-title>Zed와 VS Code</h1><div class="post-meta num"><span>2026 · 12 · 20</span>
+<span>7 min read</span>
+<span>페이퍼</span></div></header><details class=toc-box open><summary>목차</summary><nav><nav id=TableOfContents><ul><li><a href=#핵심>핵심</a></li><li><a href=#구조>구조</a></li><li><a href=#확장>확장</a></li><li><a href=#언어-지원>언어 지원</a></li><li><a href=#디버깅과-git>디버깅과 Git</a></li><li><a href=#원격-개발>원격 개발</a></li><li><a href=#협업>협업</a></li><li><a href=#ai>AI</a></li><li><a href=#설정-이전>설정 이전</a></li><li><a href=#선택-기준>선택 기준</a></li><li><a href=#전환-점검>전환 점검</a></li><li><a href=#주의점>주의점</a></li><li><a href=#관찰-포인트>관찰 포인트</a></li></ul></nav></nav></details><div class=prose><p>둘 다 무료로 쓰는 코드 에디터입니다.
+차이는 기능 목록보다 구조와 확장 생태계에서 갈립니다.
+Zed는 네이티브 앱으로 가볍게 가는 쪽이고, VS Code는 확장으로 넓히는 쪽입니다.</p><p><img alt="Zed와 VS Code 비교" loading=lazy src=/images/2026-12-20-zed-vscode-1.jpg></p><h2 id=핵심>핵심</h2><table><thead><tr><th>항목</th><th>Zed</th><th>VS Code</th></tr></thead><tbody><tr><td>구조</td><td>Rust, GPUI, GPU 렌더링</td><td>Electron, Monaco 에디터</td></tr><tr><td>확장</td><td>수백 개, 언어와 테마 중심</td><td>Marketplace 10만 개 이상</td></tr><tr><td>협업</td><td>실시간 공동 편집 내장</td><td>Live Share 확장</td></tr><tr><td>AI</td><td>Agent Panel, 외부 에이전트 연결</td><td>Copilot, agent mode</td></tr><tr><td>원격</td><td>SSH, WSL, Dev Container</td><td>SSH, WSL, Dev Container, Tunnel</td></tr><tr><td>플랫폼</td><td>macOS, Windows, Linux</td><td>macOS, Windows, Linux, 웹</td></tr></tbody></table><p>속도 숫자로 우열을 정하기는 어렵습니다.
+프로젝트 크기, 언어 서버, 켜 둔 확장에 따라 체감이 달라집니다.
+대신 어디서 차이가 나는지를 보면 선택이 쉬워집니다.</p><h2 id=구조>구조</h2><p>Zed는 Rust로 만들었고 화면을 GPU로 그립니다.
+Atom을 만들던 사람들이 시작한 프로젝트입니다.
+앱 자체가 가볍고, 파일 열기와 스크롤 반응이 빠른 편입니다.</p><p>VS Code는 Electron 위에서 돕니다.
+화면은 웹 기술로 그리고, 에디터 부분은 Monaco입니다.
+그만큼 무겁다는 말을 듣지만, 확장이 별도 프로세스에서 돌아서
+확장 하나가 멈춰도 에디터 전체가 같이 멈추지는 않습니다.</p><p>체감이 갈리는 지점은 대체로 세 곳입니다.</p><table><thead><tr><th>지점</th><th>갈리는 이유</th></tr></thead><tbody><tr><td>첫 실행</td><td>앱 구조와 켜 둔 확장 수</td></tr><tr><td>큰 파일과 긴 줄</td><td>렌더링 방식과 언어 서버 부하</td></tr><tr><td>프로젝트 열기</td><td>파일 색인과 언어 서버 초기화</td></tr></tbody></table><p>큰 저장소를 열면 어느 쪽이든 언어 서버 색인이 시간을 잡아먹습니다.
+에디터 속도만으로 전체 작업 속도가 정해지지는 않습니다.</p><h2 id=확장>확장</h2><p>가장 큰 차이입니다.</p><p>VS Code Marketplace에는 확장이 10만 개 넘게 있습니다.
+언어 지원부터 DB 클라이언트, Kubernetes, 테스트 러너, API 도구까지
+거의 모든 도구가 확장으로 붙습니다.
+팀이 쓰는 도구가 정해져 있으면 그 확장이 있을 가능성이 높습니다.</p><p>Zed 확장은 수백 개 수준입니다.
+언어 지원, 테마, 스니펫, 디버그 어댑터, MCP 서버가 중심입니다.
+VS Code 확장을 그대로 설치할 수는 없습니다.
+확장 체계 자체가 다릅니다.</p><p>그래서 전환 여부는 이렇게 정해집니다.
+지금 쓰는 VS Code 확장 목록을 놓고,
+Zed에 대체재가 있는지 하나씩 확인하는 것입니다.
+언어 확장은 대부분 있지만, 업무 도구 확장은 없을 수 있습니다.</p><h2 id=언어-지원>언어 지원</h2><p>Java, Go, Vue 기준으로 보면 아래와 같습니다.</p><table><thead><tr><th>언어</th><th>Zed</th><th>VS Code</th></tr></thead><tbody><tr><td>Go</td><td>내장 지원, gopls 사용</td><td>Go 확장</td></tr><tr><td>Vue</td><td>Vue 확장 (Zed Industries)</td><td>Vue Official 확장</td></tr><tr><td>Java</td><td>Java 확장, Eclipse JDT LS 사용</td><td>Extension Pack for Java</td></tr><tr><td>TypeScript</td><td>내장 지원</td><td>내장 지원</td></tr></tbody></table><p>Go와 Vue는 양쪽 다 무리 없이 쓸 수 있습니다.
+완성, 정의 이동, 이름 바꾸기 같은 기본 기능은 언어 서버가 담당하므로
+에디터가 달라도 결과는 비슷합니다.</p><p>Java는 양쪽 다 확장이 필요하고, 둘 다 Eclipse JDT LS를 씁니다.
+Spring 설정 탐색, 리팩터링 깊이, 테스트 실행 편의는
+IntelliJ IDEA 쪽이 아직 앞섭니다.
+Java가 주력이고 Vue와 Go를 같이 본다면,
+Java는 IntelliJ, 나머지는 Zed나 VS Code로 나누는 구성도 흔합니다.</p><h2 id=디버깅과-git>디버깅과 Git</h2><p>디버깅은 양쪽 다 Debug Adapter Protocol을 씁니다.</p><p>Zed는 Go, JavaScript, TypeScript, Python, Rust 등의
+디버그 어댑터가 내장돼 있습니다.
+Java는 확장을 통해 붙습니다.
+중단점, 변수 확인, 콜 스택 같은 기본 화면은 갖춰져 있습니다.</p><p>VS Code는 JavaScript와 TypeScript 디버거가 내장이고,
+나머지 언어는 확장이 붙입니다.
+<code>launch.json</code> 설정 사례가 많고, 테스트 탐색 화면과 붙는 확장도 많습니다.
+디버깅 설정을 검색해서 복사해 쓰는 일이 잦다면 VS Code가 편합니다.</p><p>Git은 양쪽 다 기본 패널이 있습니다.
+스테이징, 커밋, 브랜치 전환, diff 확인까지는 내장 기능으로 됩니다.
+Zed는 줄 단위 blame 표시가 내장입니다.
+VS Code는 GitLens 같은 확장으로 이력을 깊게 파는 쪽이 강합니다.
+병합 충돌 화면도 VS Code 쪽 사례가 많습니다.</p><h2 id=원격-개발>원격 개발</h2><p>Zed는 SSH로 원격 개발을 합니다.
+화면은 로컬에서 그리고, 언어 서버와 터미널, 작업은 원격에서 돕니다.
+WSL 폴더를 여는 것도 되고, Dev Container도 지원합니다.
+<code>devcontainer.json</code>을 읽어서 컨테이너 안에서 프로젝트를 엽니다.</p><p>다만 Dev Container의 <code>customizations</code>에 적힌
+VS Code 확장 목록은 Zed로 넘어오지 않습니다.
+팀 환경이 Dev Container로 고정돼 있고 확장 목록까지 맞춰 둔 경우,
+Zed에서는 그 부분을 따로 챙겨야 합니다.</p><p>VS Code는 Remote SSH, WSL, Dev Containers, Remote Tunnels,
+GitHub Codespaces까지 선택지가 넓습니다.
+확장이 원격 쪽에서 도는 구조라, 원격에서도 로컬과 같은 확장을 씁니다.
+원격 개발이 일상이라면 VS Code 쪽이 검증된 사례가 많습니다.</p><h2 id=협업>협업</h2><p>Zed는 실시간 공동 편집이 내장입니다.
+채널을 만들어 프로젝트를 공유하면
+상대 커서와 편집이 그대로 보이고, 음성 대화도 됩니다.
+로그인이 필요합니다.</p><p>주의할 점이 있습니다.
+프로젝트를 공유하면 상대가 그 프로젝트 안 파일에 접근할 수 있습니다.
+믿을 수 있는 사람하고만 공유하는 것이 좋습니다.</p><p>VS Code는 Live Share 확장으로 비슷한 일을 합니다.
+내장이 아니라 확장이라 설치와 로그인이 따로 필요합니다.
+대신 이미 쓰는 팀이 많아서, 상대가 VS Code 사용자면 맞추기 쉽습니다.</p><h2 id=ai>AI</h2><p>Zed는 Agent Panel이 내장입니다.
+자체 에이전트를 쓰거나, Claude Code, Codex, Gemini CLI 같은
+외부 에이전트를 연결해서 쓸 수 있습니다.
+자기 API 키를 넣는 방식도 되고, AI 기능을 끄는 것도 됩니다.</p><p>VS Code는 Copilot이 중심입니다.
+채팅, 인라인 제안, agent mode가 한 흐름으로 붙어 있습니다.
+자기 키를 쓰는 방식과 다른 에이전트 확장도 있습니다.</p><p>이미 Claude Code나 Codex를 터미널에서 쓰고 있다면
+에디터 AI는 선택 기준에서 비중이 작아집니다.
+에디터 안에서 에이전트 화면을 보고 싶다면
+Zed의 외부 에이전트 연결 방식이 단순합니다.</p><h2 id=설정-이전>설정 이전</h2><p>Zed는 VS Code 설정을 가져오는 기능이 있습니다.
+글꼴, 글자 크기, 탭 크기, 줄바꿈, 파일 연결 같은
+기본 편집 설정이 옮겨집니다.</p><p>옮겨지지 않는 것도 있습니다.</p><table><thead><tr><th>항목</th><th>이전 여부</th></tr></thead><tbody><tr><td>글꼴, 탭, 줄바꿈</td><td>가져오기 가능</td></tr><tr><td>키 바인딩</td><td>가져오지 않음, VS Code 키맵 프리셋 사용</td></tr><tr><td>확장</td><td>가져오지 않음</td></tr><tr><td>프로젝트 설정</td><td><code>.zed/settings.json</code>으로 따로 작성</td></tr></tbody></table><p>키맵은 VS Code 프리셋을 고르면 대부분 익숙한 단축키가 됩니다.
+자주 쓰는 단축키 몇 개만 손으로 맞추면 되는 수준입니다.
+작업(task) 설정과 디버그 설정은 형식이 달라서 다시 써야 합니다.</p><h2 id=선택-기준>선택 기준</h2><table><thead><tr><th>상황</th><th>맞는 쪽</th></tr></thead><tbody><tr><td>팀 도구 확장이 정해져 있음</td><td>VS Code</td></tr><tr><td>Dev Container로 환경을 통일함</td><td>VS Code</td></tr><tr><td>원격 서버에서 주로 개발함</td><td>VS Code</td></tr><tr><td>가볍고 빠른 에디터가 우선</td><td>Zed</td></tr><tr><td>실시간 공동 편집을 자주 함</td><td>Zed</td></tr><tr><td>외부 AI 에이전트를 에디터에 붙임</td><td>Zed</td></tr><tr><td>Java 주력, Spring 중심</td><td>IntelliJ IDEA 병행</td></tr></tbody></table><p>둘을 같이 쓰는 것도 방법입니다.
+빠르게 파일 열고 고치는 일은 Zed,
+확장이 필요한 작업은 VS Code로 나누면 됩니다.
+설정 파일이 저장소 안에 있는 프로젝트라면
+<code>.vscode</code>와 <code>.zed</code> 폴더를 둘 다 두는 팀도 있습니다.</p><h2 id=전환-점검>전환 점검</h2><p>VS Code에서 Zed로 옮기기 전에 아래를 확인합니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>code --list-extensions
+</span></span></code></pre></td></tr></table></div></div><ol><li>확장 목록을 뽑아서 Zed에 대체재가 있는지 봅니다.</li><li>제일 큰 저장소를 열어 색인과 검색 속도를 봅니다.</li><li>Java, Go, Vue 프로젝트에서 완성, 정의 이동, 이름 바꾸기를 해봅니다.</li><li>디버거를 붙여 중단점에서 멈추는지 확인합니다.</li><li>포맷터와 린터가 저장 시점에 도는지 확인합니다.</li><li>원격 서버나 Dev Container를 쓴다면 그 환경으로 열어 봅니다.</li><li>자주 쓰는 단축키 열 개를 눌러 보고, 안 맞는 것만 키맵에 적습니다.</li></ol><p>여기서 막히는 항목이 업무에 매일 걸리면 VS Code에 남는 편이 낫습니다.
+막히는 항목이 가끔 쓰는 도구면 Zed로 옮겨도 됩니다.</p><h2 id=주의점>주의점</h2><p>Zed는 Windows 지원이 macOS와 Linux보다 늦게 왔습니다.
+GPU가 약한 가상 환경에서는 화면이 느릴 수 있습니다.
+팀원이 Windows와 가상 환경을 섞어 쓰면 확인이 필요합니다.</p><p>VS Code는 확장을 많이 켤수록 무거워집니다.
+느리다고 느껴지면 확장부터 줄여 보는 것이 순서입니다.
+사용하지 않는 언어 확장이 색인을 돌리는 경우가 많습니다.</p><p>양쪽 다 설정 파일이 JSON입니다.
+설정을 저장소에 넣어 두면 팀원끼리 같은 환경을 맞추기 쉽습니다.
+개인 설정과 프로젝트 설정을 섞지 않는 것이 좋습니다.</p><h2 id=관찰-포인트>관찰 포인트</h2><p>에디터 선택에서 실제로 시간을 쓰는 곳은 편집 속도가 아닙니다.
+확장이 없어서 우회하는 시간, 원격 환경 설정 시간,
+디버깅 설정을 찾는 시간이 더 큽니다.</p><p>일주일 정도 실제 프로젝트로 써 보고,
+막힌 횟수를 세어 보면 답이 나옵니다.
+빠른 느낌보다 막힌 횟수가 적은 쪽이 오래 씁니다.</p></div><footer class=post-foot><div class=tags><a href=/tags/zed/>#zed</a><a href=/tags/vscode/>#vscode</a><a href=/tags/%EC%97%90%EB%94%94%ED%84%B0/>#에디터</a><a href=/tags/%EA%B0%9C%EB%B0%9C%EB%8F%84%EA%B5%AC/>#개발도구</a></div><section class=related><h2>관련 글</h2><ul><li><a href=/posts/etc/2015-12-18-unity-with-visualstudio-code/><span class=t>맥에서 Unity3D 기본 에디터로 VisualStudio Code 사용하기</span>
+<span class="d num">2015 · 12 · 18</span></a></li><li><a href=/posts/mac/2026-12-20-macos-apps/><span class=t>macOS 필수 프로그램</span>
+<span class="d num">2026 · 12 · 20</span></a></li><li><a href=/posts/ai/2026-09-16-orca-ade/><span class=t>Orca — 에이전트를 병렬로 굴리는 개발 환경(ADE)</span>
+<span class="d num">2026 · 09 · 16</span></a></li><li><a href=/posts/etc/2026-12-19-playwright/><span class=t>Playwright</span>
+<span class="d num">2026 · 12 · 19</span></a></li></ul></section><nav class=post-nav><a class=prev href=/posts/etc/2026-12-19-playwright/><span class=lbl>이전 글</span><span class=t>Playwright</span></a><a class=next href=/posts/mac/2026-12-20-macos-apps/><span class=lbl>다음 글</span><span class=t>macOS 필수 프로그램</span></a></nav></footer></article></main></div></div><script>(function(){var t,n,s,o,i,a,l,e=document.documentElement,d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5",u="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z";function r(){var t=e.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}function c(){var e=document.getElementById("theme-ic");e&&e.setAttribute("d",r()?d:u)}s=document.getElementById("theme"),s&&s.addEventListener("click",function(){var t=r()?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}c()}),c(),t=document.getElementById("lang-toggle"),t&&t.addEventListener("click",function(){try{localStorage.setItem("lang",t.getAttribute("data-lang"))}catch{}}),o=document.getElementById("burger"),i=document.getElementById("scrim"),o&&o.addEventListener("click",function(){e.setAttribute("data-nav","open")}),i&&i.addEventListener("click",function(){e.removeAttribute("data-nav")}),n=document.getElementById("q"),n&&(l=[].slice.call(document.querySelectorAll(".row")),a=document.getElementById("empty"),n.addEventListener("input",function(){var t=n.value.trim().toLowerCase(),e=0;l.forEach(function(n){var s=n.textContent.toLowerCase().indexOf(t)!==-1;n.style.display=s?"":"none",s&&e++}),a&&(a.style.display=e?"none":"block")}))})()</script></body></html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Clickhouse on 기록 저장소</title>
+    <link>https://paper.kim/tags/clickhouse/</link>
+    <description>Recent content in Clickhouse on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 12 Dec 2026 21:30:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/clickhouse/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>ClickHouse 26.11 — 최신 릴리즈</title>
+      <link>https://paper.kim/posts/opensource/2026-12-12-clickhouse-26-11-release/</link>
+      <pubDate>Sat, 12 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-12-clickhouse-26-11-release/</guid>
+      <description>ClickHouse 26.11 공식 발표 정리. 정적 바이너리, Vortex, INSERT RETURNING, 조인 옵티마이저, stable과 LTS 선택.</description>
+    </item>
+  </channel>
+</rss>

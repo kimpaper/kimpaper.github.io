@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>패키지 on 기록 저장소</title>
+    <link>https://paper.kim/tags/%ED%8C%A8%ED%82%A4%EC%A7%80/</link>
+    <description>Recent content in 패키지 on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Fri, 18 Dec 2026 21:30:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/%ED%8C%A8%ED%82%A4%EC%A7%80/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>uv</title>
+      <link>https://paper.kim/posts/python/2026-12-18-uv/</link>
+      <pubDate>Fri, 18 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/python/2026-12-18-uv/</guid>
+      <description>uv 설치, 프로젝트 생성, 의존성 추가, 잠금 파일, 실행입니다</description>
+    </item>
+  </channel>
+</rss>
