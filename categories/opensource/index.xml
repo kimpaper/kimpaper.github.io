@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Opensource on 기록 저장소</title>
+    <link>https://paper.kim/categories/opensource/</link>
+    <description>Recent content in Opensource on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 02 Jan 2027 22:25:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/categories/opensource/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Future AGI</title>
+      <link>https://paper.kim/posts/opensource/2027-01-02-future-agi/</link>
+      <pubDate>Sat, 02 Jan 2027 22:25:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2027-01-02-future-agi/</guid>
+      <description>Future AGI 구조, 셀프호스팅, 트레이싱, 평가, 시뮬레이션, 게이트웨이, 라이선스, 비교입니다</description>
+    </item>
+    <item>
+      <title>Hatchet</title>
+      <link>https://paper.kim/posts/opensource/2027-01-02-hatchet/</link>
+      <pubDate>Sat, 02 Jan 2027 22:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2027-01-02-hatchet/</guid>
+      <description>Hatchet 구조, 설치, 작업 정의, 내구성 작업, 벤치마크, 라이선스, 비교입니다</description>
+    </item>
+    <item>
+      <title>diagnosing-bugs</title>
+      <link>https://paper.kim/posts/opensource/2027-01-01-diagnosing-bugs/</link>
+      <pubDate>Fri, 01 Jan 2027 22:25:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2027-01-01-diagnosing-bugs/</guid>
+      <description>diagnosing-bugs 구조, 6단계, 설치, 사용 예시, 평가, 라이선스, 비교입니다</description>
+    </item>
+    <item>
+      <title>MinerU</title>
+      <link>https://paper.kim/posts/opensource/2027-01-01-mineru/</link>
+      <pubDate>Fri, 01 Jan 2027 22:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2027-01-01-mineru/</guid>
+      <description>MinerU 구조, 티어, 설치, 사용 예시, 출력 형식, 벤치마크, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>Dubias</title>
+      <link>https://paper.kim/posts/opensource/2026-12-31-dubias/</link>
+      <pubDate>Thu, 31 Dec 2026 22:25:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-31-dubias/</guid>
+      <description>Dubias 구조, 설치, 사용 예시, 데모, 적용, 벤치마크, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>NOCA</title>
+      <link>https://paper.kim/posts/opensource/2026-12-31-noca/</link>
+      <pubDate>Thu, 31 Dec 2026 22:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-31-noca/</guid>
+      <description>NOCA 구조, 설치, 사용 예시, 데모, 적용, 벤치마크, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>UI UX Pro Max</title>
+      <link>https://paper.kim/posts/opensource/2026-12-30-ui-ux-pro-max/</link>
+      <pubDate>Wed, 30 Dec 2026 22:25:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-30-ui-ux-pro-max/</guid>
+      <description>UI UX Pro Max 구조, 설치, 사용 예시, 데모, 적용, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>Blood</title>
+      <link>https://paper.kim/posts/opensource/2026-12-30-blood/</link>
+      <pubDate>Wed, 30 Dec 2026 22:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-30-blood/</guid>
+      <description>Blood 구조, 설치, 사용 예시, 데모, 적용, 벤치마크, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>Pi</title>
+      <link>https://paper.kim/posts/opensource/2026-12-29-pi/</link>
+      <pubDate>Tue, 29 Dec 2026 22:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-29-pi/</guid>
+      <description>Pi 구조, 설치, 로컬 모델, 사용 예시, 데모, 적용, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>reverse-api-engineer</title>
+      <link>https://paper.kim/posts/opensource/2026-12-29-reverse-api-engineer/</link>
+      <pubDate>Tue, 29 Dec 2026 22:10:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-29-reverse-api-engineer/</guid>
+      <description>reverse-api-engineer 구조, 설치, 사용 예시, 데모, 적용, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>garak</title>
+      <link>https://paper.kim/posts/opensource/2026-12-28-garak/</link>
+      <pubDate>Mon, 28 Dec 2026 22:45:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-28-garak/</guid>
+      <description>garak 구조, 설치, 데모, 적용, 벤치마크, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>Monty</title>
+      <link>https://paper.kim/posts/opensource/2026-12-28-monty/</link>
+      <pubDate>Mon, 28 Dec 2026 22:40:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-28-monty/</guid>
+      <description>Monty 구조, 설치, 데모, 적용, 벤치마크, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>OpenHack</title>
+      <link>https://paper.kim/posts/opensource/2026-12-28-openhack/</link>
+      <pubDate>Mon, 28 Dec 2026 22:12:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-28-openhack/</guid>
+      <description>OpenHack 구조, 설치, 소스 스캔, 펜테스트, 데모, 적용, 벤치마크, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>Cinetic</title>
+      <link>https://paper.kim/posts/opensource/2026-12-28-cinetic/</link>
+      <pubDate>Mon, 28 Dec 2026 22:05:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-28-cinetic/</guid>
+      <description>Cinetic 구조, 설치, 브리프 작성, 데모, 적용, 벤치마크, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>Open Code Review</title>
+      <link>https://paper.kim/posts/opensource/2026-12-27-open-code-review/</link>
+      <pubDate>Sun, 27 Dec 2026 18:45:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-27-open-code-review/</guid>
+      <description>Open Code Review 구조, 설치, 리뷰 모드, 규칙, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>OpenUI</title>
+      <link>https://paper.kim/posts/opensource/2026-12-27-openui/</link>
+      <pubDate>Sun, 27 Dec 2026 18:40:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-27-openui/</guid>
+      <description>OpenUI 구조, OpenUI Lang, 설치, 컴포넌트 정의, 스트리밍 렌더링, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>CrewAI</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-crewai/</link>
+      <pubDate>Sat, 26 Dec 2026 21:50:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-crewai/</guid>
+      <description>CrewAI 에이전트, 태스크, 크루, 플로우, LLM 연결, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>LangGraph</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-langgraph/</link>
+      <pubDate>Sat, 26 Dec 2026 21:40:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-langgraph/</guid>
+      <description>LangGraph 상태 그래프, 체크포인트, 인터럽트, 스트리밍, LLM 연결, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>Khoj</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-khoj/</link>
+      <pubDate>Sat, 26 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-khoj/</guid>
+      <description>Khoj 구조, 설치, LLM 연결, 검색, 에이전트, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>Langfuse Topics</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-langfuse-topics/</link>
+      <pubDate>Sat, 26 Dec 2026 20:50:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-langfuse-topics/</guid>
+      <description>Langfuse Topics facet, 동작 흐름, 설정, Live map과 Snapshot, API, 조건과 한계입니다</description>
+    </item>
+    <item>
+      <title>Langfuse AI Gateway</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-langfuse-ai-gateway/</link>
+      <pubDate>Sat, 26 Dec 2026 19:45:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-langfuse-ai-gateway/</guid>
+      <description>Langfuse AI Gateway 구조, 셀프호스팅 설치, 게이트웨이 키와 예산, 라우팅과 폴백, 트레이스 기록, LiteLLM 비교, 라이선스입니다</description>
+    </item>
+    <item>
+      <title>Langfuse Skill Management</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-langfuse-skill-management/</link>
+      <pubDate>Sat, 26 Dec 2026 19:30:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-langfuse-skill-management/</guid>
+      <description>Langfuse Skill Management 구조, SKILL.md, CLI와 API, 버전과 라벨, 트레이스 연결, 제한, 라이선스입니다</description>
+    </item>
+    <item>
+      <title>Langfuse</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-langfuse/</link>
+      <pubDate>Sat, 26 Dec 2026 19:00:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-langfuse/</guid>
+      <description>Langfuse 구조, 설치, SDK 연동, UI 사용 흐름, 프롬프트, 평가, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>Open WebUI</title>
+      <link>https://paper.kim/posts/opensource/2026-12-25-open-webui/</link>
+      <pubDate>Fri, 25 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-25-open-webui/</guid>
+      <description>Open WebUI 구조, 설치, LLM 연결, 지식, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>AnythingLLM</title>
+      <link>https://paper.kim/posts/opensource/2026-12-25-anythingllm/</link>
+      <pubDate>Fri, 25 Dec 2026 21:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-25-anythingllm/</guid>
+      <description>AnythingLLM 구조, 설치, LLM 연결, 워크스페이스, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>Dify</title>
+      <link>https://paper.kim/posts/opensource/2026-12-25-dify/</link>
+      <pubDate>Fri, 25 Dec 2026 21:10:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-25-dify/</guid>
+      <description>Dify 구조, 설치, LLM 연결, 워크플로, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>RAGFlow</title>
+      <link>https://paper.kim/posts/opensource/2026-12-24-ragflow/</link>
+      <pubDate>Thu, 24 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-24-ragflow/</guid>
+      <description>RAGFlow 구조, 설치, LLM 연결, 청킹, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>llm_wiki</title>
+      <link>https://paper.kim/posts/opensource/2026-12-24-llm-wiki/</link>
+      <pubDate>Thu, 24 Dec 2026 21:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-24-llm-wiki/</guid>
+      <description>llm_wiki 구조, 설치, LLM 연결, ingest, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>WeKnora</title>
+      <link>https://paper.kim/posts/opensource/2026-12-24-weknora/</link>
+      <pubDate>Thu, 24 Dec 2026 21:10:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-24-weknora/</guid>
+      <description>WeKnora 구조, 설치, LLM 연결, Wiki, 라이선스, 대안 비교입니다</description>
+    </item>
+    <item>
+      <title>ClickHouse 26.11 — 최신 릴리즈</title>
+      <link>https://paper.kim/posts/opensource/2026-12-12-clickhouse-26-11-release/</link>
+      <pubDate>Sat, 12 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-12-clickhouse-26-11-release/</guid>
+      <description>ClickHouse 26.11 공식 발표 정리. 정적 바이너리, Vortex, INSERT RETURNING, 조인 옵티마이저, stable과 LTS 선택.</description>
+    </item>
+    <item>
+      <title>redis data type 종류</title>
+      <link>https://paper.kim/2016/07/27/redis-datatype/</link>
+      <pubDate>Wed, 27 Jul 2016 14:32:00 +0000</pubDate>
+      <guid>https://paper.kim/2016/07/27/redis-datatype/</guid>
+      <description>Strings, Lists, Sets, Hashes, Sorted sets, Bitmaps 에 HyperLogLog, Geo, Streams 까지. redis-cli 로 하나씩 찍어보면서 어디에 뭘 쓰면 될지 정리했다</description>
+    </item>
+    <item>
+      <title>fluentd로 로그를 모으기</title>
+      <link>https://paper.kim/posts/opensource/2016-06-21-fluentd/</link>
+      <pubDate>Wed, 22 Jun 2016 15:47:00 +0000</pubDate>
+      <guid>https://paper.kim/posts/opensource/2016-06-21-fluentd/</guid>
+      <description>예전에 flume로 에러 로그들을 모으고 있었는데 fluentd로 갈아타려고 한다. 사실 모으는 목적이 아니라 모니터링이 목적 구성은 flume와 비슷한것 같다 client -&amp;gt; server 구성으로 해놓고 client에서 수집된 로그를 server로 전달.</description>
+    </item>
+    <item>
+      <title>restful api 서버에서 평균 응답시간, 호출횟수, Min, Max 구하기</title>
+      <link>https://paper.kim/2016/06/08/apachelog/</link>
+      <pubDate>Wed, 08 Jun 2016 15:32:00 +0000</pubDate>
+      <guid>https://paper.kim/2016/06/08/apachelog/</guid>
+      <description>app에서 데이타 통신을하는 api서버가 있다 각 인터페이스별 평균 응답시간을 아파치 로그를 활용하여 구해봤다 hadoop과 spark, python 설정은 Python and Spark로 로그 파일 분석 (with hadoop) 을 참고 하자…</description>
+    </item>
+    <item>
+      <title>Python and Spark로 로그 파일 분석 (with hadoop)</title>
+      <link>https://paper.kim/posts/opensource/2016-05-30-spark-hadoop/</link>
+      <pubDate>Mon, 30 May 2016 16:35:00 +0000</pubDate>
+      <guid>https://paper.kim/posts/opensource/2016-05-30-spark-hadoop/</guid>
+      <description>Hadoop을 설치해 띄우고 Spark로 파일을 분석해본 기록. OSX에서 진행했고 설정부터 실행까지 순서대로 적었다.</description>
+    </item>
+  </channel>
+</rss>

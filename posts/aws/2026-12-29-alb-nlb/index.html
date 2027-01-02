@@ -1,0 +1,147 @@
+<!doctype html><html lang=ko dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ALB와 NLB · 기록 저장소</title><meta name=description content="ALB와 NLB 차이, NLB 고정 IP, 백엔드 프로토콜, TLS 종료, SSE, HTTP/2, 테넌트 라우팅, Cloudflare 병용, 선택 기준입니다"><meta name=keywords content="ALB,NLB,SaaS,로드밸런서,AWS"><meta name=author content="페이퍼"><meta name=robots content="index, follow, max-image-preview:large"><link rel=canonical href=https://paper.kim/posts/aws/2026-12-29-alb-nlb/><link rel=alternate hreflang=ko-KR href=https://paper.kim/posts/aws/2026-12-29-alb-nlb/><link rel=alternate hreflang=en-US href=https://paper.kim/en/posts/aws/2026-12-29-alb-nlb/><link rel=alternate hreflang=x-default href=https://paper.kim/en/posts/aws/2026-12-29-alb-nlb/><meta name=google-site-verification content="y1M38dn7tn_g66ZU4sW9oodCBS79uDleUIpnFABhR_I"><meta name=naver-site-verification content="d4c08a44984bf4ebeb4b26f639fedfb26163b6e3"><meta property="og:site_name" content="기록 저장소"><meta property="og:type" content="article"><meta property="og:title" content="ALB와 NLB"><meta property="og:description" content="ALB와 NLB 차이, NLB 고정 IP, 백엔드 프로토콜, TLS 종료, SSE, HTTP/2, 테넌트 라우팅, Cloudflare 병용, 선택 기준입니다"><meta property="og:url" content="https://paper.kim/posts/aws/2026-12-29-alb-nlb/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://paper.kim/images/2026-12-29-alb-nlb-1.jpg"><meta property="og:image:alt" content="ALB와 NLB"><meta property="article:published_time" content="2026-12-29T22:42:00+09:00"><meta property="article:modified_time" content="2026-12-29T22:42:00+09:00"><meta property="article:tag" content="ALB"><meta property="article:tag" content="NLB"><meta property="article:tag" content="SaaS"><meta property="article:tag" content="로드밸런서"><meta property="article:tag" content="AWS"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="ALB와 NLB"><meta name=twitter:description content="ALB와 NLB 차이, NLB 고정 IP, 백엔드 프로토콜, TLS 종료, SSE, HTTP/2, 테넌트 라우팅, Cloudflare 병용, 선택 기준입니다"><meta name=twitter:domain content="paper.kim"><meta name=twitter:image content="https://paper.kim/images/2026-12-29-alb-nlb-1.jpg"><script>(function(){try{var e=localStorage.getItem("theme");e&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css onload='this.onload=null,this.rel="stylesheet"'><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript><link rel=stylesheet href=/css/site.min.3e47dad21148beffe267c282946345e4a1b530a1d5869fa0e2485e3a58d9762c.css integrity="sha256-Pkfa0hFIvv/iZ8KClGNF5KG1MKHVhp+g4kheOljZdiw="><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5eE77iPPC90ZXh0Pjwvc3ZnPg=="><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECTTT48V9Y"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-ECTTT48V9Y")</script><meta name=google-adsense-account content="ca-pub-8048816011496920"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8048816011496920" crossorigin=anonymous></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"페이퍼","url":"https://paper.kim/"},"dateModified":"2026-12-29T22:42:00+09:00","datePublished":"2026-12-29T22:42:00+09:00","description":"ALB와 NLB 차이, NLB 고정 IP, 백엔드 프로토콜, TLS 종료, SSE, HTTP/2, 테넌트 라우팅, Cloudflare 병용, 선택 기준입니다","headline":"ALB와 NLB","image":["https://paper.kim/images/2026-12-29-alb-nlb-1.jpg"],"inLanguage":"ko-KR","keywords":"ALB, NLB, SaaS, 로드밸런서, AWS","mainEntityOfPage":{"@id":"https://paper.kim/posts/aws/2026-12-29-alb-nlb/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://paper.kim/images/site-logo.png"},"name":"기록 저장소"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paper.kim/","name":"기록 저장소","position":1},{"@type":"ListItem","item":"https://paper.kim/categories/aws/","name":"Aws","position":2},{"@type":"ListItem","item":"https://paper.kim/posts/aws/2026-12-29-alb-nlb/","name":"ALB와 NLB","position":3}]}</script></head><body><div class=scrim id=scrim></div><div class=shell><aside class=index id=sidebar><div class=masthead><a href=/ class=wordmark>기록<b>.</b>저장소</a><div class=sub>a developer’s archive</div><div class="range num">2015 — 2027 · 136 entries</div></div><nav class=toc aria-label=categories><details class=grp open><summary><span class=idx>I</span> 기술 블로그 <span class=chev></span></summary><div class=sub-list><a href=/categories/ai/>AI · LLM <span class="c num">15</span></a><a href=/categories/aws/>AWS · 클라우드 <span class="c num">15</span></a><a href=/categories/spring/>Spring · JPA <span class="c num">2</span></a><a href=/categories/golang/>Golang <span class="c num">1</span></a><a href=/categories/kubernetes/>Kubernetes · 인프라 <span class="c num">3</span></a><a href=/categories/python/>Python <span class="c num">2</span></a><a href=/categories/opensource/>오픈소스 · 데이터 <span class="c num">34</span></a><a href=/categories/linux/>CentOS · 리눅스 <span class="c num">20</span></a><a href=/categories/dotnet/>.NET <span class="c num">1</span></a></div></details><details class=grp><summary><span class=idx>II</span> 일상 <span class=chev></span></summary><div class=sub-list><a href=/categories/diary/>일기 · 소소한 기록 <span class="c num">17</span></a><a href=/categories/festival/>이달의 축제 · 지역 정보 <span class="c num">6</span></a></div></details><details class=grp><summary><span class=idx>III</span> 기타 잡지식 <span class=chev></span></summary><div class=sub-list><a href=/categories/etc/>팁 · 트러블슈팅 <span class="c num">17</span></a><a href=/categories/mac/>Mac · 기타 <span class="c num">3</span></a></div></details><div class=toc-flat><a href=/archives/><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> 전체 아카이브
+</a><a href=/tags/><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="2"/></svg> 태그
+</a><a href=/about/><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> 소개
+</a><a href=/en/posts/aws/2026-12-29-alb-nlb/ id=lang-toggle data-lang=en title="Read in English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+English</a></div></nav><div class=index-foot><button class=icon-btn id=theme title=theme aria-label=theme>
+<svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<a class=icon-btn href=https://github.com/kimpaper title=GitHub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2.0C7 4.9 5.9 5.2 5.9 5.2a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004.5 11.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V23"/></svg></a>
+<a class=icon-btn href=/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+<span class=spacer></span>
+<span class=copy>© 페이퍼</span></div></aside><div class=main><header class=topbar><button class="icon-btn hamburger" id=burger aria-label=menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class=crumb><a href=/>기록 저장소</a><span class=sep>/</span><b>Aws</b></div><span class=spacer></span>
+<label class=search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id=q type=search placeholder="이 목록에서 검색…" aria-label=search></label></header><main class=content id=content><article class=post><header class=post-head><a class=cat-tag href=/categories/aws/>Aws</a><h1 class=post-title>ALB와 NLB</h1><div class="post-meta num"><span>2026 · 12 · 29</span>
+<span>13 min read</span>
+<span>페이퍼</span></div></header><details class=toc-box open><summary>목차</summary><nav><nav id=TableOfContents><ul><li><a href=#핵심-요약>핵심 요약</a></li><li><a href=#nlb와-ip>NLB와 IP</a></li><li><a href=#프로토콜>프로토콜</a><ul><li><a href=#alb>ALB</a></li><li><a href=#nlb>NLB</a></li></ul></li><li><a href=#sse와-http2>SSE와 HTTP/2</a><ul><li><a href=#sse>SSE</a></li><li><a href=#백엔드-http2>백엔드 HTTP/2</a></li><li><a href=#두-포트-구성>두 포트 구성</a></li><li><a href=#https-통일>HTTPS 통일</a></li></ul></li><li><a href=#클라이언트-ip>클라이언트 IP</a></li><li><a href=#헬스체크>헬스체크</a></li><li><a href=#saas-적용>SaaS 적용</a></li><li><a href=#조합>조합</a></li><li><a href=#cloudflare-병용>Cloudflare 병용</a><ul><li><a href=#포트>포트</a></li><li><a href=#클라이언트-ip-1>클라이언트 IP</a></li><li><a href=#tls>TLS</a></li></ul></li><li><a href=#주의점>주의점</a></li><li><a href=#선택-기준>선택 기준</a></li></ul></nav></nav></details><div class=prose><p>SaaS 시스템에서는 보통 ALB가 기본입니다.
+테넌트 도메인과 경로를 보고 나누는 일이 많기 때문입니다.
+NLB는 고정 IP가 필요하거나 HTTP가 아닌 프로토콜을 받을 때 붙입니다.</p><p><img alt="ALB와 NLB 구조" loading=lazy src=/images/2026-12-29-alb-nlb-1.jpg></p><p>기존 글 <a href=/posts/aws/2026-12-12-aws-alb-saas/>ALB — SaaS 트래픽 분배</a>에서 ALB 규칙과 대상 그룹을 다뤘습니다.
+이 글은 NLB의 IP 방식과 백엔드 프로토콜 선택에 집중합니다.</p><h2 id=핵심-요약>핵심 요약</h2><table><thead><tr><th>항목</th><th>ALB</th><th>NLB</th></tr></thead><tbody><tr><td>계층</td><td>L7, HTTP 내용 확인</td><td>L4, 연결 단위 전달</td></tr><tr><td>리스너</td><td>HTTP, HTTPS</td><td>TCP, TLS, UDP, TCP_UDP 등</td></tr><tr><td>백엔드 프로토콜</td><td>HTTP, HTTPS</td><td>TCP, TLS, UDP, TCP_UDP 등</td></tr><tr><td>라우팅</td><td>호스트, 경로, 헤더, 쿼리, 메서드</td><td>포트 단위 전달이 중심</td></tr><tr><td>고정 IP</td><td>Elastic IP 연결 불가</td><td>AZ마다 Elastic IP 지정 가능</td></tr><tr><td>클라이언트 IP</td><td>X-Forwarded-For 헤더</td><td>클라이언트 IP 보존 또는 PROXY protocol v2</td></tr><tr><td>TLS 종료</td><td>HTTPS 리스너에서 종료</td><td>TLS 리스너에서 종료, TCP면 통과</td></tr><tr><td>WebSocket, gRPC</td><td>지원</td><td>TCP로 통과시키는 방식</td></tr></tbody></table><h2 id=nlb와-ip>NLB와 IP</h2><p>NLB가 IP로만 되는 것은 아닙니다.
+NLB도 기본 DNS 이름을 받습니다.
+형식은 <code>이름-id.elb.리전.amazonaws.com</code>입니다.
+사용자 도메인을 이 DNS 이름에 연결해서 쓰는 방식이 기본입니다.</p><p>차이는 고정 IP를 붙일 수 있다는 점입니다.
+인터넷-facing NLB를 만들 때 활성화한 AZ마다 서브넷을 하나씩 고르고, 서브넷마다 Elastic IP를 하나씩 지정할 수 있습니다.
+지정하지 않으면 AWS가 공인 IPv4 주소를 할당합니다.
+같은 IP를 계속 유지하려면 직접 보유한 Elastic IP를 지정하는 편이 안전합니다.</p><p>내부 NLB는 서브넷 범위 안에서 사설 IPv4 주소를 지정하거나 AWS가 고르게 할 수 있습니다.
+듀얼스택이면 IPv6 주소도 지정할 수 있습니다.</p><p>클라이언트 접속 방식은 세 가지로 정리됩니다.</p><ul><li>도메인으로 접속합니다. DNS가 NLB의 AZ별 IP로 풀립니다.</li><li>고정 IP로 직접 접속합니다. 방화벽 허용 목록에 IP를 등록해야 하는 고객사가 있을 때 씁니다.</li><li>PrivateLink로 접속합니다. 고객 VPC 안에 엔드포인트를 만들고 사설로 연결합니다.</li></ul><p>ALB는 Elastic IP를 붙일 수 없습니다.
+DNS 이름 뒤의 IP는 ALB가 확장되면서 바뀔 수 있으므로, IP를 직접 등록해 두면 안 됩니다.
+고정 IP가 꼭 필요하면 NLB를 앞에 두고 ALB를 타깃으로 등록하는 조합을 씁니다.</p><h2 id=프로토콜>프로토콜</h2><p>프로토콜은 두 구간으로 나눠서 봐야 합니다.
+클라이언트에서 로드밸런서까지가 리스너 프로토콜입니다.
+로드밸런서에서 백엔드까지가 타깃 그룹 프로토콜입니다.
+두 구간이 같을 필요가 없습니다.</p><h3 id=alb>ALB</h3><p>리스너는 HTTP와 HTTPS만 됩니다.
+타깃 그룹은 HTTP와 HTTPS만 됩니다.
+그래서 조합은 아래처럼 정해집니다.</p><table><thead><tr><th>리스너</th><th>타깃 그룹</th><th>의미</th></tr></thead><tbody><tr><td>HTTPS 443</td><td>HTTP 8080</td><td>ALB에서 TLS 종료, 내부는 평문</td></tr><tr><td>HTTPS 443</td><td>HTTPS 8443</td><td>ALB에서 종료 후 백엔드까지 다시 암호화</td></tr><tr><td>HTTP 80</td><td>HTTP 8080</td><td>암호화 없음, 보통 HTTPS로 리다이렉트</td></tr></tbody></table><p>SaaS 웹과 API는 HTTPS 리스너에 HTTP 타깃 그룹이 가장 흔합니다.
+인증서는 ALB 한 곳에서 관리하고, 백엔드는 평문 HTTP만 받으면 됩니다.
+백엔드 보안 그룹은 ALB 보안 그룹에서 오는 트래픽만 허용하게 좁힙니다.</p><p>규정이나 고객 요구로 구간 암호화가 필요하면 타깃 그룹을 HTTPS로 바꿉니다.
+이때 백엔드에도 인증서가 필요합니다.
+ALB가 백엔드 인증서를 검증하는 방식은 아니므로, 백엔드 포트에 아무나 닿지 못하게 보안 그룹으로 막는 일이 더 중요해집니다.</p><p>gRPC는 HTTPS 리스너에 타깃 그룹 프로토콜 버전을 gRPC로 둡니다.
+패키지, 서비스, 메서드 단위로 라우팅할 수 있습니다.
+헬스체크 메서드는 <code>/패키지.서비스/메서드</code> 형식으로 따로 지정해야 합니다.</p><p>WebSocket은 ALB를 그대로 통과합니다.
+다만 유휴 타임아웃 기본값이 60초입니다.
+메시지가 뜸한 연결은 끊길 수 있으니, 타임아웃을 늘리거나 ping을 주기적으로 보내는 쪽으로 맞춥니다.</p><h3 id=nlb>NLB</h3><p>리스너와 타깃 그룹 모두 TCP, TLS, UDP, TCP_UDP 계열입니다.
+HTTP라는 개념이 없습니다.
+백엔드가 HTTP 서버여도 NLB 입장에서는 TCP 연결일 뿐입니다.</p><table><thead><tr><th>리스너</th><th>타깃 그룹</th><th>의미</th></tr></thead><tbody><tr><td>TCP 443</td><td>TCP 8443</td><td>TLS를 그대로 통과, 백엔드에서 종료</td></tr><tr><td>TLS 443</td><td>TCP 8080</td><td>NLB에서 TLS 종료, 내부는 평문</td></tr><tr><td>TLS 443</td><td>TLS 8443</td><td>NLB에서 종료 후 백엔드까지 다시 암호화</td></tr><tr><td>UDP 53</td><td>UDP 53</td><td>DNS 같은 UDP 워크로드</td></tr><tr><td>TCP_UDP</td><td>TCP_UDP</td><td>같은 포트에서 TCP와 UDP 동시 수신</td></tr></tbody></table><p>TLS를 어디서 종료할지가 핵심 결정입니다.
+TCP 리스너로 통과시키면 인증서는 백엔드가 들고 있어야 하고, NLB는 내용을 볼 수 없습니다.
+클라이언트 인증서를 백엔드에서 직접 검증해야 하는 mTLS라면 이 방식입니다.
+TLS와 mTLS 자체는 <a href=/posts/etc/2026-12-29-tls-mtls/>TLS와 mTLS</a> 글에서 다뤘습니다.</p><p>TLS 리스너로 NLB에서 종료하면 인증서를 한 곳에서 관리할 수 있습니다.
+SNI로 도메인별 인증서를 나눠 붙이는 것도 됩니다.
+대신 호스트나 경로를 보고 나누는 라우팅은 여전히 안 됩니다.
+포트가 곧 목적지입니다.</p><h2 id=sse와-http2>SSE와 HTTP/2</h2><h3 id=sse>SSE</h3><p>SSE는 백엔드 HTTP/2가 없어도 됩니다.
+기본 타깃 그룹인 HTTP/1.1에서 chunked 응답으로 이벤트를 계속 흘려보내면 됩니다.
+클라이언트가 HTTP/2로 접속해도 ALB가 백엔드에는 HTTP/1.1로 바꿔 보냅니다.</p><p>챙길 것은 유휴 타임아웃과 버퍼링입니다.
+ALB 유휴 타임아웃은 기본 60초이고 1초에서 4,000초까지 조정할 수 있습니다.
+이벤트가 뜸하면 연결이 끊기므로, 타임아웃을 늘리거나 백엔드에서 15초에서 30초마다 <code>: ping</code> 같은 heartbeat 주석을 보냅니다.
+응답 헤더는 <code>Content-Type: text/event-stream</code>, <code>Cache-Control: no-cache</code>, <code>X-Accel-Buffering: no</code>로 두고, 이벤트를 쓸 때마다 즉시 flush합니다.
+버퍼링이 켜져 있으면 이벤트가 모였다가 늦게 도착합니다.</p><p>배포나 스케일 인으로 연결이 끊기는 일은 피할 수 없습니다.
+클라이언트 재연결과 <code>Last-Event-ID</code> 기준 재개 처리를 넣어 두는 편이 좋습니다.</p><p>SSE는 평문 HTTP로도 됩니다.
+<code>text/event-stream</code> 자체는 암호화와 무관합니다.
+다만 페이지가 HTTPS이면 브라우저가 HTTP SSE 연결을 mixed content로 차단합니다.
+평문 구간에서는 내용이 그대로 보이고 중간 프록시가 버퍼링할 수도 있어, 실사용에서는 클라이언트 구간을 HTTPS로 둡니다.
+클라이언트에서 ALB까지는 HTTPS, ALB에서 백엔드까지는 HTTP/1.1 평문인 구성은 흔하고 문제없습니다.</p><h3 id=백엔드-http2>백엔드 HTTP/2</h3><p>ALB는 기본으로 백엔드에 HTTP/1.1을 보냅니다.
+백엔드까지 HTTP/2로 보내려면 타깃 그룹 protocol version을 <code>HTTP2</code>로 지정합니다.
+조건이 몇 가지 있습니다.</p><ul><li>리스너는 HTTPS만 됩니다.</li><li>타깃 타입은 instance와 ip만 됩니다.</li><li>클라이언트 요청도 HTTP/2여야 합니다. HTTP/1.1 요청이 HTTP2 타깃 그룹으로 가면 오류가 납니다.</li><li>백엔드는 TLS 위에서 HTTP/2를 받아야 합니다. 인증서와 ALPN 설정이 백엔드에도 필요합니다.</li><li>단방향과 양방향 스트리밍을 지원하고, 클라이언트 HTTP/2 연결당 스트림은 최대 128개입니다.</li></ul><h3 id=두-포트-구성>두 포트 구성</h3><p>일반 API와 SSE는 HTTP/1.1로, gRPC나 HTTP/2 스트리밍은 HTTP/2로 받고 싶으면 타깃 그룹을 나눕니다.
+타깃 그룹 하나는 protocol version이 하나로 고정되기 때문입니다.</p><p>서버를 두 대 두는 구성은 아닙니다.
+같은 백엔드가 포트 두 개를 열고, ALB 타깃 그룹 두 개가 경로로 갈라 연결합니다.</p><p><img alt="ALB 두 포트 구성" loading=lazy src=/images/2026-12-29-alb-nlb-2.jpg></p><ul><li>8080 HTTP/1.1: 일반 API와 SSE. 타깃 그룹 A로 <code>/api/*</code>와 <code>/events/*</code>를 보냅니다.</li><li>8443 HTTPS와 HTTP/2: gRPC와 스트리밍. 타깃 그룹 B로 <code>/grpc/*</code>와 <code>/h2/*</code>를 보냅니다.</li></ul><p>프레임워크가 한 프로세스에서 두 포트를 열 수 있으면 그대로 됩니다.
+안 되면 같은 이미지를 컨테이너 두 개로 띄워 하나는 8080, 하나는 8443만 열어도 됩니다.
+EKS면 Service에 포트 두 개를 선언하고 Ingress를 두 개로 나누는 식입니다.
+SSE만 쓸 거면 이 분리는 필요 없고 8080 하나로 충분합니다.</p><h3 id=https-통일>HTTPS 통일</h3><p>전부 HTTPS로 통일하는 선택지도 있습니다.
+여기서 구분할 것은 HTTPS가 암호화 여부이고, HTTP/1.1과 HTTP/2는 그 위에서 쓰는 버전이라는 점입니다.
+두 가지는 별개입니다.</p><p>통일안은 두 가지입니다.</p><table><thead><tr><th>구성</th><th>특징</th></tr></thead><tbody><tr><td>전부 HTTPS, 백엔드 HTTP/1.1</td><td>SSE까지 충분합니다. 클라이언트 HTTP/2는 ALB가 변환합니다. 백엔드 인증서가 필요합니다. 백엔드 구간 HTTP/2 멀티플렉싱 이득은 없습니다</td></tr><tr><td>전부 HTTPS, 백엔드 HTTP/2</td><td>백엔드 포트 하나로 단순합니다. 대신 클라이언트가 전부 HTTP/2여야 합니다. 구형 클라이언트, 일부 프록시, 단순 헬스체크 도구가 HTTP/1.1로 붙으면 막힙니다</td></tr></tbody></table><p>백엔드 HTTP/2가 꼭 필요한 이유가 없으면 첫 번째가 무난합니다.
+클라이언트를 전부 통제할 수 있고 HTTP/2 이득을 쓰고 싶으면 두 번째로 하나로 가면 됩니다.
+두 포트로 나누는 구성은 HTTP/1.1 세계와 HTTP/2 세계가 섞일 때만 필요합니다.</p><h2 id=클라이언트-ip>클라이언트 IP</h2><p>ALB는 클라이언트 연결을 종료하고 백엔드와 새 연결을 만듭니다.
+그래서 백엔드가 보는 출발지 IP는 ALB의 사설 IP입니다.
+원래 클라이언트 IP는 X-Forwarded-For 헤더에 들어갑니다.
+X-Forwarded-Proto와 X-Forwarded-Port도 같이 옵니다.
+앱에서는 이 헤더를 읽어 로그와 접근 제어에 씁니다.
+단, 클라이언트가 직접 보낸 X-Forwarded-For를 그대로 믿으면 안 됩니다.
+ALB가 붙인 마지막 값을 기준으로 보는 편이 안전합니다.</p><p>NLB는 클라이언트 IP 보존을 지원합니다.
+켜져 있으면 백엔드가 원래 클라이언트 IP를 출발지로 봅니다.
+기본값은 타깃 타입과 프로토콜에 따라 다릅니다.
+인스턴스 타입은 켜져 있고, IP 타입의 TCP와 TLS는 꺼져 있으며, UDP 계열은 켜져 있고 끌 수 없습니다.</p><p>보존을 켜면 백엔드 보안 그룹에서 클라이언트 대역을 허용해야 합니다.
+NLB 보안 그룹을 참조하는 규칙을 쓰면 클라이언트 IP 보존을 켠 상태에서도 NLB를 거쳐 온 트래픽만 허용할 수 있습니다.</p><p>보존을 끄거나 쓸 수 없는 구성이면 PROXY protocol v2를 켭니다.
+NLB가 연결 앞에 바이너리 헤더를 붙여 출발지와 목적지를 알려줍니다.
+백엔드 앱이나 앞단 프록시가 이 헤더를 해석할 수 있어야 합니다.
+해석 못 하는 앱에 켜면 연결이 깨집니다.</p><p>NLB 뒤에 ALB를 둔 조합에서는 NLB가 클라이언트 IP를 ALB까지 보존하고, ALB가 그 IP를 X-Forwarded-For에 넣어 백엔드로 보냅니다.</p><h2 id=헬스체크>헬스체크</h2><p>헬스체크 프로토콜은 트래픽 프로토콜과 따로 정할 수 있습니다.</p><p>ALB는 HTTP나 HTTPS로 경로를 찔러 상태 코드를 봅니다.
+앱이 실제로 응답할 수 있는지를 확인하는 전용 경로를 두는 편이 좋습니다.
+DB까지 확인하는 무거운 체크는 장애 전파를 키울 수 있습니다.</p><p>NLB는 TCP, HTTP, HTTPS 헬스체크를 지원합니다.
+TCP 체크는 연결만 되면 정상으로 봅니다.
+프로세스가 떠 있지만 응답을 못 하는 상태를 놓칠 수 있습니다.
+HTTP 엔드포인트가 있는 백엔드라면 NLB 트래픽이 TCP여도 헬스체크는 HTTP로 거는 편이 낫습니다.</p><h2 id=saas-적용>SaaS 적용</h2><p>테넌트 라우팅은 ALB 몫입니다.
+호스트 조건으로 <code>테넌트.example.com</code>을 나누고, 경로 조건으로 <code>/api/*</code>와 <code>/admin/*</code>를 나눕니다.
+테넌트마다 규칙을 만들면 규칙 수가 금방 늘어납니다.
+보통은 서비스 단위로만 나누고 테넌트 구분은 앱에서 하며, 격리가 필요한 큰 테넌트만 따로 빼는 쪽이 단순합니다.</p><p>커스텀 도메인은 ALB가 편합니다.
+HTTPS 리스너 하나에 SNI로 인증서를 여러 개 붙일 수 있습니다.
+와일드카드 인증서 하나로 테넌트 서브도메인을 덮고, 고객 소유 도메인은 인증서를 추가하는 방식입니다.
+고객이 자기 DNS에 CNAME을 걸어 주면 됩니다.
+고객 방화벽이 고정 IP만 허용한다면 그때 NLB를 앞에 둡니다.</p><p>비HTTP 워크로드는 NLB 몫입니다.
+자체 TCP 프로토콜, UDP 수집, 데이터베이스 프록시, 게임 서버 같은 경우입니다.
+포트마다 리스너를 만들고 타깃 그룹으로 바로 보냅니다.</p><p>EKS와 ECS에서는 타깃 타입을 IP로 두는 경우가 많습니다.
+파드나 태스크 IP를 직접 등록하는 방식입니다.
+ALB는 Ingress나 Gateway로, NLB는 Service 타입 LoadBalancer로 붙이는 구성이 흔합니다.
+NLB를 Service로 만들 때 고정 IP가 필요하면 Elastic IP 할당 ID를 어노테이션으로 지정합니다.</p><h2 id=조합>조합</h2><table><thead><tr><th>구성</th><th>맞는 경우</th></tr></thead><tbody><tr><td>Cloudflare와 ALB</td><td>글로벌 캐싱, 엣지 보안, 테넌트 커스텀 도메인이 필요한 웹 SaaS</td></tr><tr><td>ALB 단독</td><td>웹, API, 테넌트 도메인, 경로 라우팅이 중심인 일반 SaaS</td></tr><tr><td>NLB 단독</td><td>고정 IP, TCP/UDP 프로토콜, PrivateLink 제공이 중심</td></tr><tr><td>NLB에서 ALB로</td><td>고정 IP나 PrivateLink가 필요하면서 호스트와 경로 라우팅도 필요</td></tr></tbody></table><p>NLB 타깃 그룹은 타깃 타입으로 ALB를 등록할 수 있습니다.
+이 조합이면 앞단 IP는 고정되고, 뒤에서는 ALB 규칙을 그대로 씁니다.
+대신 로드밸런서가 두 겹이 되므로 장애 지점과 설정이 늘어납니다.
+고정 IP 요구가 실제로 있을 때만 붙이는 편이 좋습니다.</p><h2 id=cloudflare-병용>Cloudflare 병용</h2><p>Cloudflare와 ALB는 같이 쓸 수 있습니다.
+역할이 다릅니다.
+Cloudflare는 엣지에서 DNS, CDN 캐싱, WAF, DDoS 방어를 맡습니다.
+ALB는 AWS 안에서 호스트와 경로를 보고 테넌트와 백엔드로 나눕니다.</p><p><img alt="Cloudflare와 ALB 구조" loading=lazy src=/images/2026-12-29-alb-nlb-3.jpg></p><p>연결은 DNS에서 시작합니다.
+도메인을 ALB의 DNS 이름으로 CNAME을 걸고 Cloudflare 프록시를 켭니다.
+클라이언트는 Cloudflare 엣지로 접속하고, Cloudflare가 ALB로 다시 연결합니다.
+ALB 규칙과 타깃 그룹은 그대로 씁니다.</p><p>ALB 단독으로 충분한 경우도 많습니다.
+AWS 안에서만 서비스하고 캐싱이 필요 없으며 WAF를 AWS WAF로 붙일 거면 ALB 단독이 단순합니다.
+Cloudflare를 앞에 두는 이유는 글로벌 캐싱, 엣지 보안, 테넌트 커스텀 도메인 처리 같은 일이 필요할 때입니다.</p><h3 id=포트>포트</h3><p>Cloudflare 프록시는 정해진 HTTP와 HTTPS 포트만 통과시킵니다.
+HTTP는 80, 8080, 8880, 2052, 2082, 2086, 2095입니다.
+HTTPS는 443, 2053, 2083, 2087, 2096, 8443입니다.
+이 목록 밖의 임의 TCP와 UDP는 프록시를 끄고 직접 연결하거나 Spectrum을 써야 합니다.</p><p>그래서 NLB 뒤 비HTTP 워크로드에는 Cloudflare 프록시가 맞지 않습니다.
+자체 TCP 프로토콜이나 UDP 수집은 NLB가 고정 IP와 포트로 직접 받는 쪽이 맞습니다.
+웹 SaaS는 Cloudflare와 ALB 조합이 흔하고, NLB는 고정 IP와 비HTTP용으로 따로 둡니다.</p><h3 id=클라이언트-ip-1>클라이언트 IP</h3><p>Cloudflare를 거치면 ALB가 보는 출발지 IP는 Cloudflare 엣지 IP입니다.
+원래 클라이언트 IP는 <code>CF-Connecting-IP</code> 헤더에 들어갑니다.
+X-Forwarded-For에도 클라이언트 IP와 거친 프록시 IP가 같이 들어갑니다.
+앱 로그와 접근 제어는 이 헤더를 기준으로 봅니다.
+단, Cloudflare를 거치지 않고 ALB로 직접 들어온 요청의 헤더는 믿으면 안 됩니다.
+ALB 보안 그룹 인바운드를 Cloudflare IP 대역으로만 좁혀 우회 접속을 막습니다.
+대역은 Cloudflare가 공개하는 목록을 기준으로 갱신합니다.</p><h3 id=tls>TLS</h3><p>TLS 구간이 두 개가 됩니다.
+클라이언트에서 Cloudflare까지, Cloudflare에서 ALB까지입니다.
+둘 다 HTTPS로 맞추고 Cloudflare SSL 모드를 Full (strict)로 둡니다.
+Full (strict)는 Cloudflare가 ALB 인증서까지 검증하는 모드입니다.
+ALB 인증서는 접속 도메인과 이름이 맞아야 합니다.
+HTTP로 들어온 요청까지 HTTPS로 강제하려면 Always Use HTTPS를 같이 켭니다.
+Full (strict)만으로는 HTTP 요청이 ALB까지 HTTP로 갈 수 있기 때문입니다.</p><h2 id=주의점>주의점</h2><p>크로스존 로드밸런싱 기본값이 다릅니다.
+ALB는 기본으로 켜져 있고 로드밸런서 수준에서는 끌 수 없습니다.
+NLB는 기본으로 꺼져 있어, AZ마다 타깃 수가 고르지 않으면 한쪽으로 몰릴 수 있습니다.
+NLB는 AZ마다 최소 하나의 정상 타깃이 있게 유지하는 편이 좋습니다.</p><p>보안 그룹은 양쪽 다 챙겨야 합니다.
+ALB는 자체 보안 그룹으로 인바운드를 제한합니다.
+NLB도 보안 그룹을 붙일 수 있고, 타깃 보안 그룹에서 NLB 보안 그룹을 참조할 수 있습니다.
+헬스체크 트래픽까지 허용되는지 같이 확인합니다.</p><p>타깃 타입은 등록 방식입니다.
+instance는 인스턴스 ID, ip는 IP 주소, alb는 ALB 하나를 등록합니다.
+컨테이너 환경은 ip, 고정 IP 조합은 alb를 씁니다.</p><p>유휴 타임아웃은 ALB 기본 60초입니다.
+긴 요청이나 WebSocket, 스트리밍 응답이 있으면 값을 조정합니다.
+백엔드 쪽 타임아웃이 ALB보다 짧으면 먼저 끊기는 쪽이 기준이 되므로 같이 맞춥니다.</p><h2 id=선택-기준>선택 기준</h2><p>질문 순서로 정하면 단순합니다.</p><ul><li>호스트나 경로로 나눠야 합니까. ALB입니다.</li><li>고정 IP를 고객에게 줘야 합니까. NLB를 앞에 둡니다.</li><li>HTTP가 아닌 프로토콜입니까. NLB입니다.</li><li>TLS를 백엔드에서 직접 종료해야 합니까. NLB TCP 통과나 ALB HTTPS 타깃 그룹입니다.</li><li>PrivateLink로 고객 VPC에 제공해야 합니까. NLB가 입구입니다.</li><li>글로벌 캐싱과 엣지 보안이 필요합니까. Cloudflare를 ALB 앞에 둡니다.</li></ul><p>일반적인 SaaS라면 ALB 단독으로 시작하고, 고정 IP나 비HTTP 요구가 생길 때 NLB를 붙이는 순서가 무난합니다.</p><p>참고) <a href=https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html>https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html</a>
+참고) <a href=https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html>https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html</a>
+참고) <a href=https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html>https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-target-group-attributes.html</a>
+참고) <a href=https://developers.cloudflare.com/fundamentals/reference/network-ports/>https://developers.cloudflare.com/fundamentals/reference/network-ports/</a>
+참고) <a href=https://developers.cloudflare.com/fundamentals/reference/http-request-headers>https://developers.cloudflare.com/fundamentals/reference/http-request-headers</a>
+참고) <a href=https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/>https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/</a></p></div><footer class=post-foot><div class=tags><a href=/tags/alb/>#ALB</a><a href=/tags/nlb/>#NLB</a><a href=/tags/saas/>#SaaS</a><a href=/tags/%EB%A1%9C%EB%93%9C%EB%B0%B8%EB%9F%B0%EC%84%9C/>#로드밸런서</a><a href=/tags/aws/>#AWS</a></div><section class=related><h2>관련 글</h2><ul><li><a href=/posts/aws/2026-12-12-aws-alb-saas/><span class=t>ALB — SaaS 트래픽 분배</span>
+<span class="d num">2026 · 12 · 12</span></a></li><li><a href=/posts/aws/2026-12-29-amazon-bedrock/><span class=t>Amazon Bedrock</span>
+<span class="d num">2026 · 12 · 29</span></a></li><li><a href=/posts/aws/2026-12-12-eks-ebs-recommendation/><span class=t>EKS EBS — SaaS 볼륨 고르기</span>
+<span class="d num">2026 · 12 · 12</span></a></li><li><a href=/posts/aws/2026-12-12-aws-s3-saas-storage/><span class=t>S3 — SaaS 파일 저장소</span>
+<span class="d num">2026 · 12 · 12</span></a></li></ul></section><nav class=post-nav><a class=prev href=/posts/opensource/2026-12-29-pi/><span class=lbl>이전 글</span><span class=t>Pi</span></a><a class=next href=/posts/aws/2026-12-29-amazon-bedrock/><span class=lbl>다음 글</span><span class=t>Amazon Bedrock</span></a></nav></footer></article></main></div></div><script>(function(){var t,n,s,o,i,a,l,e=document.documentElement,d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5",u="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z";function r(){var t=e.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}function c(){var e=document.getElementById("theme-ic");e&&e.setAttribute("d",r()?d:u)}s=document.getElementById("theme"),s&&s.addEventListener("click",function(){var t=r()?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}c()}),c(),t=document.getElementById("lang-toggle"),t&&t.addEventListener("click",function(){try{localStorage.setItem("lang",t.getAttribute("data-lang"))}catch{}}),o=document.getElementById("burger"),i=document.getElementById("scrim"),o&&o.addEventListener("click",function(){e.setAttribute("data-nav","open")}),i&&i.addEventListener("click",function(){e.removeAttribute("data-nav")}),n=document.getElementById("q"),n&&(l=[].slice.call(document.querySelectorAll(".row")),a=document.getElementById("empty"),n.addEventListener("input",function(){var t=n.value.trim().toLowerCase(),e=0;l.forEach(function(n){var s=n.textContent.toLowerCase().indexOf(t)!==-1;n.style.display=s?"":"none",s&&e++}),a&&(a.style.display=e?"none":"block")}))})()</script></body></html>

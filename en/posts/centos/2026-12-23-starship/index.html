@@ -1,0 +1,157 @@
+<!doctype html><html lang=en dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>starship · paper.archive</title><meta name=description content="starship install, shell setup, starship.toml config, modules, presets, timings"><meta name=keywords content="starship,shell,prompt,linux"><meta name=author content="페이퍼"><meta name=robots content="index, follow, max-image-preview:large"><link rel=canonical href=https://paper.kim/en/posts/centos/2026-12-23-starship/><link rel=alternate hreflang=ko-KR href=https://paper.kim/posts/centos/2026-12-23-starship/><link rel=alternate hreflang=en-US href=https://paper.kim/en/posts/centos/2026-12-23-starship/><link rel=alternate hreflang=x-default href=https://paper.kim/en/posts/centos/2026-12-23-starship/><meta name=google-site-verification content="y1M38dn7tn_g66ZU4sW9oodCBS79uDleUIpnFABhR_I"><meta name=naver-site-verification content="d4c08a44984bf4ebeb4b26f639fedfb26163b6e3"><meta property="og:site_name" content="paper.archive"><meta property="og:type" content="article"><meta property="og:title" content="starship"><meta property="og:description" content="starship install, shell setup, starship.toml config, modules, presets, timings"><meta property="og:url" content="https://paper.kim/en/posts/centos/2026-12-23-starship/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:image" content="https://paper.kim/images/2026-12-23-starship-1.jpg"><meta property="og:image:alt" content="starship"><meta property="article:published_time" content="2026-12-23T21:00:00+09:00"><meta property="article:modified_time" content="2026-12-23T21:00:00+09:00"><meta property="article:tag" content="starship"><meta property="article:tag" content="shell"><meta property="article:tag" content="prompt"><meta property="article:tag" content="linux"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="starship"><meta name=twitter:description content="starship install, shell setup, starship.toml config, modules, presets, timings"><meta name=twitter:domain content="paper.kim"><meta name=twitter:image content="https://paper.kim/images/2026-12-23-starship-1.jpg"><script>(function(){try{var e=localStorage.getItem("theme");e&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css onload='this.onload=null,this.rel="stylesheet"'><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript><link rel=stylesheet href=/css/site.min.3e47dad21148beffe267c282946345e4a1b530a1d5869fa0e2485e3a58d9762c.css integrity="sha256-Pkfa0hFIvv/iZ8KClGNF5KG1MKHVhp+g4kheOljZdiw="><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5eE77iPPC90ZXh0Pjwvc3ZnPg=="><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECTTT48V9Y"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-ECTTT48V9Y")</script><meta name=google-adsense-account content="ca-pub-8048816011496920"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8048816011496920" crossorigin=anonymous></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Paper","url":"https://paper.kim/"},"dateModified":"2026-12-23T21:00:00+09:00","datePublished":"2026-12-23T21:00:00+09:00","description":"starship install, shell setup, starship.toml config, modules, presets, timings","headline":"starship","image":["https://paper.kim/images/2026-12-23-starship-1.jpg"],"inLanguage":"en-US","keywords":"starship, shell, prompt, linux","mainEntityOfPage":{"@id":"https://paper.kim/en/posts/centos/2026-12-23-starship/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://paper.kim/images/site-logo.png"},"name":"paper.archive"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paper.kim/en/","name":"paper.archive","position":1},{"@type":"ListItem","item":"https://paper.kim/en/categories/linux/","name":"Linux","position":2},{"@type":"ListItem","item":"https://paper.kim/en/posts/centos/2026-12-23-starship/","name":"starship","position":3}]}</script></head><body><div class=scrim id=scrim></div><div class=shell><aside class=index id=sidebar><div class=masthead><a href=/en/ class=wordmark>paper<b>.</b>archive</a><div class=sub>기록 저장소 · from Seoul, Korea</div><div class="range num">2015 — 2027 · 136 entries</div></div><nav class=toc aria-label=categories><details class=grp open><summary><span class=idx>I</span> Tech Notes <span class=chev></span></summary><div class=sub-list><a href=/en/categories/ai/>AI · LLM <span class="c num">15</span></a><a href=/en/categories/aws/>AWS · Cloud <span class="c num">15</span></a><a href=/en/categories/spring/>Spring · JPA <span class="c num">2</span></a><a href=/en/categories/golang/>Golang <span class="c num">1</span></a><a href=/en/categories/kubernetes/>Kubernetes · Infra <span class="c num">3</span></a><a href=/en/categories/python/>Python <span class="c num">2</span></a><a href=/en/categories/opensource/>Open Source · Data <span class="c num">34</span></a><a href=/en/categories/linux/>CentOS · Linux <span class="c num">20</span></a><a href=/en/categories/dotnet/>.NET <span class="c num">1</span></a></div></details><details class=grp><summary><span class=idx>II</span> Life & K-Food <span class=chev></span></summary><div class=sub-list><a href=/en/categories/diary/>Daily life · Food <span class="c num">17</span></a><a href=/en/categories/festival/>Festivals · Local Guide <span class="c num">6</span></a></div></details><details class=grp><summary><span class=idx>III</span> Misc <span class=chev></span></summary><div class=sub-list><a href=/en/categories/etc/>Tips · Troubleshooting <span class="c num">17</span></a><a href=/en/categories/mac/>Mac · Etc <span class="c num">3</span></a></div></details><div class=toc-flat><a href=/en/archives/><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> Archive
+</a><a href=/en/tags/><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="2"/></svg> Tags
+</a><a href=/en/about/><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> About
+</a><a href=/posts/centos/2026-12-23-starship/ id=lang-toggle data-lang=ko title="한국어로 보기"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+한국어</a></div></nav><div class=index-foot><button class=icon-btn id=theme title=theme aria-label=theme>
+<svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<a class=icon-btn href=https://github.com/kimpaper title=GitHub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2.0C7 4.9 5.9 5.2 5.9 5.2a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004.5 11.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V23"/></svg></a>
+<a class=icon-btn href=/en/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+<span class=spacer></span>
+<span class=copy>© 페이퍼</span></div></aside><div class=main><header class=topbar><button class="icon-btn hamburger" id=burger aria-label=menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class=crumb><a href=/en/>paper.archive</a><span class=sep>/</span><b>Linux</b></div><span class=spacer></span>
+<label class=search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id=q type=search placeholder="Search this list…" aria-label=search></label></header><main class=content id=content><article class=post><header class=post-head><a class=cat-tag href=/en/categories/linux/>Linux</a><h1 class=post-title>starship</h1><div class="post-meta num"><span>2026 · 12 · 23</span>
+<span>5 min read</span>
+<span>Paper</span></div></header><details class=toc-box open><summary>Contents</summary><nav><nav id=TableOfContents><ul><li><a href=#core>Core</a></li><li><a href=#install>Install</a></li><li><a href=#shell-setup>Shell setup</a></li><li><a href=#config-file>Config file</a></li><li><a href=#module-order>Module order</a></li><li><a href=#module-settings>Module settings</a></li><li><a href=#common-modules>Common modules</a></li><li><a href=#presets>Presets</a></li><li><a href=#timings>Timings</a></li><li><a href=#caveats>Caveats</a></li></ul></nav></nav></details><div class=prose><p>starship gives bash, zsh, and fish the same prompt.
+You do not need a separate prompt syntax for each shell.
+One config file controls the directory, git branch, language versions, and command duration.</p><p><img alt="starship module layout" loading=lazy src=/images/2026-12-23-starship-1.jpg></p><h2 id=core>Core</h2><table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>Config file</td><td><code>~/.config/starship.toml</code></td></tr><tr><td>Display unit</td><td>Module</td></tr><tr><td>Default behavior</td><td>Works with no config file</td></tr><tr><td>Shell setup</td><td>One line in the shell startup file</td></tr><tr><td>Preset list</td><td><code>starship preset --list</code></td></tr><tr><td>Current config</td><td><code>starship print-config</code></td></tr><tr><td>Module explanations</td><td><code>starship explain</code></td></tr><tr><td>Module timings</td><td><code>starship timings</code></td></tr></tbody></table><p>A module appears only when it is relevant to the current directory.
+A Python project shows the Python version, and a git repository shows the branch.
+Unrelated modules take no space.</p><h2 id=install>Install</h2><p>On macOS and Linux, install it with Homebrew.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>brew install starship
+</span></span></code></pre></td></tr></table></div></div><p>There is also an install script.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>curl -sS https://starship.rs/install.sh <span class=p>|</span> sh
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship --version
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>starship 1.28.1
+</span></span></code></pre></td></tr></table></div></div><p>Broken icons are a terminal font problem.
+Symbols such as the branch icon need a Nerd Font to render.
+If you do not want to change fonts, use the <code>plain-text-symbols</code> preset below.</p><h2 id=shell-setup>Shell setup</h2><p>Installing alone does not change the prompt.
+Add the setup line at the end of your shell startup file.</p><p>For zsh, add it to <code>~/.zshrc</code>.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=nb>eval</span> <span class=s2>&#34;</span><span class=k>$(</span>starship init zsh<span class=k>)</span><span class=s2>&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><p>For bash, add it to <code>~/.bashrc</code>.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=nb>eval</span> <span class=s2>&#34;</span><span class=k>$(</span>starship init bash<span class=k>)</span><span class=s2>&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><p>For fish, add it to <code>~/.config/fish/config.fish</code>.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship init fish <span class=p>|</span> <span class=nb>source</span>
+</span></span></code></pre></td></tr></table></div></div><p>Open a new terminal and the prompt changes.
+Move into a git repository and the branch name appears with it.</p><h2 id=config-file>Config file</h2><p>All settings live in one file, <code>~/.config/starship.toml</code>.
+Without the file, starship runs on defaults.
+Write only the parts you want to change and the rest keeps its default.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>mkdir -p ~/.config
+</span></span><span class=line><span class=cl>touch ~/.config/starship.toml
+</span></span></code></pre></td></tr></table></div></div><p>Use an environment variable to move the config file.
+That helps when the config lives in a dotfiles repository.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=nb>export</span> <span class=nv>STARSHIP_CONFIG</span><span class=o>=</span>~/dotfiles/starship.toml
+</span></span></code></pre></td></tr></table></div></div><p>Print the full effective config with one command.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship print-config
+</span></span></code></pre></td></tr></table></div></div><p>Reading the defaults and copying the parts you need is the fastest way to start.</p><h2 id=module-order>Module order</h2><p>The <code>format</code> setting decides what shows and in which order.
+The default is <code>$all</code>.
+That is every available module in a fixed order.</p><p>List modules yourself to keep only what you need.
+Modules you do not list are not shown.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span><span class=lnt>8
+</span><span class=lnt>9
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-toml data-lang=toml><span class=line><span class=cl><span class=nx>format</span> <span class=p>=</span> <span class=s2>&#34;&#34;&#34;
+</span></span></span><span class=line><span class=cl><span class=s2>$directory\
+</span></span></span><span class=line><span class=cl><span class=s2>$git_branch\
+</span></span></span><span class=line><span class=cl><span class=s2>$git_status\
+</span></span></span><span class=line><span class=cl><span class=s2>$python\
+</span></span></span><span class=line><span class=cl><span class=s2>$nodejs\
+</span></span></span><span class=line><span class=cl><span class=s2>$cmd_duration\
+</span></span></span><span class=line><span class=cl><span class=s2>$line_break\
+</span></span></span><span class=line><span class=cl><span class=s2>$character&#34;&#34;&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><p>A <code>\</code> at the end of a line joins the next line without a break.
+The prompt actually breaks where <code>$line_break</code> sits.
+With this config, information goes on the first line and the input symbol on the second.</p><h2 id=module-settings>Module settings</h2><p>Each module has a section with the same name.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span><span class=lnt>8
+</span><span class=lnt>9
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-toml data-lang=toml><span class=line><span class=cl><span class=p>[</span><span class=nx>directory</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=nx>truncation_length</span> <span class=p>=</span> <span class=mi>3</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=p>[</span><span class=nx>character</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=nx>success_symbol</span> <span class=p>=</span> <span class=s2>&#34;[&gt;](bold green)&#34;</span>
+</span></span><span class=line><span class=cl><span class=nx>error_symbol</span> <span class=p>=</span> <span class=s2>&#34;[&gt;](bold red)&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=p>[</span><span class=nx>cmd_duration</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=nx>min_time</span> <span class=p>=</span> <span class=mi>2000</span>
+</span></span></code></pre></td></tr></table></div></div><p><code>truncation_length</code> sets how many directory levels to show.
+It keeps the prompt short in deep paths.</p><p><code>character</code> is the symbol at the start of the input line.
+Its color can change with the success or failure of the previous command.</p><p><code>cmd_duration</code> shows how long a slow command took.
+<code>min_time</code> is in milliseconds.
+With the setting above, only commands over two seconds show a duration.</p><p>Turn a module off with <code>disabled</code>.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-toml data-lang=toml><span class=line><span class=cl><span class=p>[</span><span class=nx>package</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=nx>disabled</span> <span class=p>=</span> <span class=kc>true</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=common-modules>Common modules</h2><table><thead><tr><th>Module</th><th>Shows</th></tr></thead><tbody><tr><td><code>directory</code></td><td>Current directory</td></tr><tr><td><code>git_branch</code></td><td>Git branch</td></tr><tr><td><code>git_status</code></td><td>Changed, staged, and untracked file state</td></tr><tr><td><code>git_state</code></td><td>In-progress state such as rebase or merge</td></tr><tr><td><code>python</code></td><td>Python version and virtualenv</td></tr><tr><td><code>nodejs</code></td><td>Node.js version</td></tr><tr><td><code>rust</code></td><td>Rust version</td></tr><tr><td><code>golang</code></td><td>Go version</td></tr><tr><td><code>kubernetes</code></td><td>Current context and namespace</td></tr><tr><td><code>aws</code></td><td>AWS profile and region</td></tr><tr><td><code>docker_context</code></td><td>Docker context</td></tr><tr><td><code>cmd_duration</code></td><td>Previous command duration</td></tr><tr><td><code>jobs</code></td><td>Background job count</td></tr><tr><td><code>time</code></td><td>Current time</td></tr><tr><td><code>character</code></td><td>Input symbol</td></tr></tbody></table><p>List every module with one command.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship module --list
+</span></span></code></pre></td></tr></table></div></div><p>Language modules appear only in folders with that project file.
+A <code>package.json</code> brings up <code>nodejs</code>, and a <code>Cargo.toml</code> brings up <code>rust</code>.</p><h2 id=presets>Presets</h2><p>Start from a preset instead of writing a config from scratch.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship preset --list
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>bracketed-segments
+</span></span><span class=line><span class=cl>catppuccin-powerline
+</span></span><span class=line><span class=cl>gruvbox-rainbow
+</span></span><span class=line><span class=cl>jetpack
+</span></span><span class=line><span class=cl>nerd-font-symbols
+</span></span><span class=line><span class=cl>no-empty-icons
+</span></span><span class=line><span class=cl>no-nerd-font
+</span></span><span class=line><span class=cl>no-runtime-versions
+</span></span><span class=line><span class=cl>pastel-powerline
+</span></span><span class=line><span class=cl>plain-text-symbols
+</span></span><span class=line><span class=cl>pure-preset
+</span></span><span class=line><span class=cl>tokyo-night
+</span></span></code></pre></td></tr></table></div></div><p>Save the preset you pick as your config file.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship preset tokyo-night -o ~/.config/starship.toml
+</span></span></code></pre></td></tr></table></div></div><p>An existing config file is not overwritten.
+Add <code>-f</code> to overwrite it.</p><p>A preset is a starting point, not a finished product.
+Open the saved file and adjust the module order and colors to taste.</p><h2 id=timings>Timings</h2><p>When the prompt feels slow, check which module is slow.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship timings
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl> Here are the timings of modules in your prompt (&gt;=1ms or output):
+</span></span><span class=line><span class=cl> directory   -  10ms  -   &#34;paper-blog-src &#34;
+</span></span><span class=line><span class=cl> git_status  -   9ms  -   &#34;&#34;
+</span></span><span class=line><span class=cl> git_branch  -  &lt;1ms  -   &#34;on main &#34;
+</span></span><span class=line><span class=cl> character   -  &lt;1ms  -   &#34;❯ &#34;
+</span></span></code></pre></td></tr></table></div></div><p>In a large repository, <code>git_status</code> is often the slow one.
+Turn that module off, or shorten how long starship waits for external commands.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-toml data-lang=toml><span class=line><span class=cl><span class=nx>command_timeout</span> <span class=p>=</span> <span class=mi>500</span>
+</span></span></code></pre></td></tr></table></div></div><p><code>command_timeout</code> is the longest a module waits for an external command.
+It is in milliseconds and defaults to 500.
+Lowering it makes the prompt faster, but slow module information may be dropped.</p><p>When you are not sure what each part of the prompt means, ask for an explanation.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship explain
+</span></span></code></pre></td></tr></table></div></div><h2 id=caveats>Caveats</h2><p>An unknown key in the config prints a warning and the rest still applies.
+Compare against <code>starship print-config</code> when the prompt looks wrong.</p><p>Listing modules in <code>format</code> hides every module you did not list.
+To drop just one module, keep <code>$all</code> and set <code>disabled = true</code> on that module instead.</p><p>Icons shown as boxes mean the font lacks those symbols.
+Set a Nerd Font as the terminal font, or switch to the <code>plain-text-symbols</code> preset.</p><p>The config file carries over when you change shells.
+Only the setup line goes into the new shell startup file.</p></div><footer class=post-foot><div class=tags><a href=/en/tags/starship/>#starship</a><a href=/en/tags/shell/>#shell</a><a href=/en/tags/prompt/>#prompt</a><a href=/en/tags/linux/>#linux</a></div><section class=related><h2>Related posts</h2><ul><li><a href=/en/posts/centos/2026-12-23-eza/><span class=t>eza</span>
+<span class="d num">2026 · 12 · 23</span></a></li><li><a href=/en/posts/centos/2026-12-22-atuin/><span class=t>atuin</span>
+<span class="d num">2026 · 12 · 22</span></a></li><li><a href=/en/posts/centos/2026-12-22-lazygit/><span class=t>lazygit</span>
+<span class="d num">2026 · 12 · 22</span></a></li><li><a href=/en/posts/centos/2026-12-21-just/><span class=t>just</span>
+<span class="d num">2026 · 12 · 21</span></a></li></ul></section><nav class=post-nav><a class=prev href=/en/posts/etc/2026-12-22-duckdb/><span class=lbl>Previous</span><span class=t>DuckDB</span></a><a class=next href=/en/posts/centos/2026-12-23-eza/><span class=lbl>Next</span><span class=t>eza</span></a></nav></footer></article></main></div></div><script>(function(){var t,n,s,o,i,a,l,e=document.documentElement,d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5",u="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z";function r(){var t=e.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}function c(){var e=document.getElementById("theme-ic");e&&e.setAttribute("d",r()?d:u)}s=document.getElementById("theme"),s&&s.addEventListener("click",function(){var t=r()?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}c()}),c(),t=document.getElementById("lang-toggle"),t&&t.addEventListener("click",function(){try{localStorage.setItem("lang",t.getAttribute("data-lang"))}catch{}}),o=document.getElementById("burger"),i=document.getElementById("scrim"),o&&o.addEventListener("click",function(){e.setAttribute("data-nav","open")}),i&&i.addEventListener("click",function(){e.removeAttribute("data-nav")}),n=document.getElementById("q"),n&&(l=[].slice.call(document.querySelectorAll(".row")),a=document.getElementById("empty"),n.addEventListener("input",function(){var t=n.value.trim().toLowerCase(),e=0;l.forEach(function(n){var s=n.textContent.toLowerCase().indexOf(t)!==-1;n.style.display=s?"":"none",s&&e++}),a&&(a.style.display=e?"none":"block")}))})()</script></body></html>

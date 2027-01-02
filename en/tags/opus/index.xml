@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Opus on paper.archive</title>
+    <link>https://paper.kim/en/tags/opus/</link>
+    <description>Recent content in Opus on paper.archive</description>
+    <image>
+      <title>paper.archive</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 22 Dec 2026 18:52:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/en/tags/opus/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Opus 5.6 and Sonnet 5.6</title>
+      <link>https://paper.kim/en/posts/ai/2026-12-22-opus-sonnet-5-6/</link>
+      <pubDate>Tue, 22 Dec 2026 18:52:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/ai/2026-12-22-opus-sonnet-5-6/</guid>
+      <description>Opus 5.6, Sonnet 5.6, Fable 5.2, GPT-6.2 Sol, GPT-6.3 Astra compared. Gains over previous versions, token and cache costs, E2E, coding, shell work</description>
+    </item>
+  </channel>
+</rss>

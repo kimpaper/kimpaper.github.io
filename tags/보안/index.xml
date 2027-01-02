@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>보안 on 기록 저장소</title>
+    <link>https://paper.kim/tags/%EB%B3%B4%EC%95%88/</link>
+    <description>Recent content in 보안 on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Tue, 29 Dec 2026 23:50:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/%EB%B3%B4%EC%95%88/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>TLS와 mTLS</title>
+      <link>https://paper.kim/posts/etc/2026-12-29-tls-mtls/</link>
+      <pubDate>Tue, 29 Dec 2026 23:50:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/etc/2026-12-29-tls-mtls/</guid>
+      <description>TLS 핸드셰이크, mTLS 상호 인증, 비교표, SaaS 적용, ALB와 NLB mTLS, openssl 실습, 인증서 관리, 주의점입니다</description>
+    </item>
+    <item>
+      <title>WAF</title>
+      <link>https://paper.kim/posts/aws/2026-12-15-waf/</link>
+      <pubDate>Tue, 15 Dec 2026 21:20:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/aws/2026-12-15-waf/</guid>
+      <description>AWS WAF 웹 ACL을 만들고 ALB나 CloudFront에 붙이는 기본 사용법입니다</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Rag on paper.archive</title>
+    <link>https://paper.kim/en/tags/rag/</link>
+    <description>Recent content in Rag on paper.archive</description>
+    <image>
+      <title>paper.archive</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Sat, 26 Dec 2026 21:30:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/en/tags/rag/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Khoj</title>
+      <link>https://paper.kim/en/posts/opensource/2026-12-26-khoj/</link>
+      <pubDate>Sat, 26 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/opensource/2026-12-26-khoj/</guid>
+      <description>Khoj architecture, install, LLM connection, search, agents, license, alternatives</description>
+    </item>
+    <item>
+      <title>AnythingLLM</title>
+      <link>https://paper.kim/en/posts/opensource/2026-12-25-anythingllm/</link>
+      <pubDate>Fri, 25 Dec 2026 21:20:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/opensource/2026-12-25-anythingllm/</guid>
+      <description>AnythingLLM architecture, install, LLM connection, workspaces, license, alternatives</description>
+    </item>
+    <item>
+      <title>Dify</title>
+      <link>https://paper.kim/en/posts/opensource/2026-12-25-dify/</link>
+      <pubDate>Fri, 25 Dec 2026 21:10:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/opensource/2026-12-25-dify/</guid>
+      <description>Dify architecture, install, LLM connection, workflow, license, alternatives</description>
+    </item>
+    <item>
+      <title>RAGFlow</title>
+      <link>https://paper.kim/en/posts/opensource/2026-12-24-ragflow/</link>
+      <pubDate>Thu, 24 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/opensource/2026-12-24-ragflow/</guid>
+      <description>RAGFlow architecture, install, LLM connection, chunking, license, alternatives</description>
+    </item>
+    <item>
+      <title>WeKnora</title>
+      <link>https://paper.kim/en/posts/opensource/2026-12-24-weknora/</link>
+      <pubDate>Thu, 24 Dec 2026 21:10:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/opensource/2026-12-24-weknora/</guid>
+      <description>WeKnora architecture, install, LLM connection, Wiki, license, alternatives</description>
+    </item>
+    <item>
+      <title>LLM Wiki — Compiling Knowledge Instead of Re-reading It</title>
+      <link>https://paper.kim/en/posts/ai/2026-07-28-llm-wiki/</link>
+      <pubDate>Tue, 28 Jul 2026 00:00:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/ai/2026-07-28-llm-wiki/</guid>
+      <description>A walkthrough of Karpathy&amp;#39;s LLM Wiki pattern: the three-layer structure, the ingest/query/lint loop, how people actually use it, and how much of the efficiency claim has actually been measured.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>채팅 on 기록 저장소</title>
+    <link>https://paper.kim/tags/%EC%B1%84%ED%8C%85/</link>
+    <description>Recent content in 채팅 on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Fri, 25 Dec 2026 21:30:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/%EC%B1%84%ED%8C%85/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Open WebUI</title>
+      <link>https://paper.kim/posts/opensource/2026-12-25-open-webui/</link>
+      <pubDate>Fri, 25 Dec 2026 21:30:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-25-open-webui/</guid>
+      <description>Open WebUI 구조, 설치, LLM 연결, 지식, 라이선스, 대안 비교입니다</description>
+    </item>
+  </channel>
+</rss>

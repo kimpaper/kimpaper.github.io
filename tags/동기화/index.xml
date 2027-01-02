@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>동기화 on 기록 저장소</title>
+    <link>https://paper.kim/tags/%EB%8F%99%EA%B8%B0%ED%99%94/</link>
+    <description>Recent content in 동기화 on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 19 Dec 2026 22:00:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/%EB%8F%99%EA%B8%B0%ED%99%94/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>rsync</title>
+      <link>https://paper.kim/posts/centos/2026-12-19-rsync/</link>
+      <pubDate>Sat, 19 Dec 2026 22:00:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/centos/2026-12-19-rsync/</guid>
+      <description>rsync 옵션, 슬래시, dry-run, delete, 제외 패턴, 원격 복사입니다</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Waf on paper.archive</title>
+    <link>https://paper.kim/en/tags/waf/</link>
+    <description>Recent content in Waf on paper.archive</description>
+    <image>
+      <title>paper.archive</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 15 Dec 2026 21:20:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/en/tags/waf/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>WAF</title>
+      <link>https://paper.kim/en/posts/aws/2026-12-15-waf/</link>
+      <pubDate>Tue, 15 Dec 2026 21:20:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/aws/2026-12-15-waf/</guid>
+      <description>Basic use of AWS WAF: create a web ACL and attach it to an ALB or CloudFront</description>
+    </item>
+    <item>
+      <title>Cloudflare — DNS and Edge Security</title>
+      <link>https://paper.kim/en/posts/etc/2026-12-12-cloudflare-dns-security/</link>
+      <pubDate>Sat, 12 Dec 2026 21:10:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/etc/2026-12-12-cloudflare-dns-security/</guid>
+      <description>Putting Cloudflare in front of a SaaS: DNS proxying, WAF, origin protection, and tenant domains.</description>
+    </item>
+  </channel>
+</rss>

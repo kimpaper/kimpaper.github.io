@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Reverse-Api-Engineer on paper.archive</title>
+    <link>https://paper.kim/en/tags/reverse-api-engineer/</link>
+    <description>Recent content in Reverse-Api-Engineer on paper.archive</description>
+    <image>
+      <title>paper.archive</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 29 Dec 2026 22:10:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/en/tags/reverse-api-engineer/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>reverse-api-engineer</title>
+      <link>https://paper.kim/en/posts/opensource/2026-12-29-reverse-api-engineer/</link>
+      <pubDate>Tue, 29 Dec 2026 22:10:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/opensource/2026-12-29-reverse-api-engineer/</guid>
+      <description>reverse-api-engineer structure, install, examples, demo, adoption, license, and alternatives</description>
+    </item>
+  </channel>
+</rss>

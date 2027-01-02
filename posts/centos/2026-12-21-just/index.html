@@ -1,0 +1,152 @@
+<!doctype html><html lang=ko dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>just · 기록 저장소</title><meta name=description content="justfile, 레시피, 인자, 의존성, 변수, .env, Makefile 비교입니다"><meta name=keywords content="just,justfile,작업실행,linux"><meta name=author content="페이퍼"><meta name=robots content="index, follow, max-image-preview:large"><link rel=canonical href=https://paper.kim/posts/centos/2026-12-21-just/><link rel=alternate hreflang=ko-KR href=https://paper.kim/posts/centos/2026-12-21-just/><link rel=alternate hreflang=en-US href=https://paper.kim/en/posts/centos/2026-12-21-just/><link rel=alternate hreflang=x-default href=https://paper.kim/en/posts/centos/2026-12-21-just/><meta name=google-site-verification content="y1M38dn7tn_g66ZU4sW9oodCBS79uDleUIpnFABhR_I"><meta name=naver-site-verification content="d4c08a44984bf4ebeb4b26f639fedfb26163b6e3"><meta property="og:site_name" content="기록 저장소"><meta property="og:type" content="article"><meta property="og:title" content="just"><meta property="og:description" content="justfile, 레시피, 인자, 의존성, 변수, .env, Makefile 비교입니다"><meta property="og:url" content="https://paper.kim/posts/centos/2026-12-21-just/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://paper.kim/images/2026-12-21-just-1.jpg"><meta property="og:image:alt" content="just"><meta property="article:published_time" content="2026-12-21T21:10:00+09:00"><meta property="article:modified_time" content="2026-12-21T21:10:00+09:00"><meta property="article:tag" content="just"><meta property="article:tag" content="justfile"><meta property="article:tag" content="작업실행"><meta property="article:tag" content="linux"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="just"><meta name=twitter:description content="justfile, 레시피, 인자, 의존성, 변수, .env, Makefile 비교입니다"><meta name=twitter:domain content="paper.kim"><meta name=twitter:image content="https://paper.kim/images/2026-12-21-just-1.jpg"><script>(function(){try{var e=localStorage.getItem("theme");e&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css onload='this.onload=null,this.rel="stylesheet"'><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript><link rel=stylesheet href=/css/site.min.3e47dad21148beffe267c282946345e4a1b530a1d5869fa0e2485e3a58d9762c.css integrity="sha256-Pkfa0hFIvv/iZ8KClGNF5KG1MKHVhp+g4kheOljZdiw="><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5eE77iPPC90ZXh0Pjwvc3ZnPg=="><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECTTT48V9Y"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-ECTTT48V9Y")</script><meta name=google-adsense-account content="ca-pub-8048816011496920"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8048816011496920" crossorigin=anonymous></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"페이퍼","url":"https://paper.kim/"},"dateModified":"2026-12-21T21:10:00+09:00","datePublished":"2026-12-21T21:10:00+09:00","description":"justfile, 레시피, 인자, 의존성, 변수, .env, Makefile 비교입니다","headline":"just","image":["https://paper.kim/images/2026-12-21-just-1.jpg"],"inLanguage":"ko-KR","keywords":"just, justfile, 작업실행, linux","mainEntityOfPage":{"@id":"https://paper.kim/posts/centos/2026-12-21-just/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://paper.kim/images/site-logo.png"},"name":"기록 저장소"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paper.kim/","name":"기록 저장소","position":1},{"@type":"ListItem","item":"https://paper.kim/categories/linux/","name":"Linux","position":2},{"@type":"ListItem","item":"https://paper.kim/posts/centos/2026-12-21-just/","name":"just","position":3}]}</script></head><body><div class=scrim id=scrim></div><div class=shell><aside class=index id=sidebar><div class=masthead><a href=/ class=wordmark>기록<b>.</b>저장소</a><div class=sub>a developer’s archive</div><div class="range num">2015 — 2027 · 136 entries</div></div><nav class=toc aria-label=categories><details class=grp open><summary><span class=idx>I</span> 기술 블로그 <span class=chev></span></summary><div class=sub-list><a href=/categories/ai/>AI · LLM <span class="c num">15</span></a><a href=/categories/aws/>AWS · 클라우드 <span class="c num">15</span></a><a href=/categories/spring/>Spring · JPA <span class="c num">2</span></a><a href=/categories/golang/>Golang <span class="c num">1</span></a><a href=/categories/kubernetes/>Kubernetes · 인프라 <span class="c num">3</span></a><a href=/categories/python/>Python <span class="c num">2</span></a><a href=/categories/opensource/>오픈소스 · 데이터 <span class="c num">34</span></a><a href=/categories/linux/>CentOS · 리눅스 <span class="c num">20</span></a><a href=/categories/dotnet/>.NET <span class="c num">1</span></a></div></details><details class=grp><summary><span class=idx>II</span> 일상 <span class=chev></span></summary><div class=sub-list><a href=/categories/diary/>일기 · 소소한 기록 <span class="c num">17</span></a><a href=/categories/festival/>이달의 축제 · 지역 정보 <span class="c num">6</span></a></div></details><details class=grp><summary><span class=idx>III</span> 기타 잡지식 <span class=chev></span></summary><div class=sub-list><a href=/categories/etc/>팁 · 트러블슈팅 <span class="c num">17</span></a><a href=/categories/mac/>Mac · 기타 <span class="c num">3</span></a></div></details><div class=toc-flat><a href=/archives/><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> 전체 아카이브
+</a><a href=/tags/><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="2"/></svg> 태그
+</a><a href=/about/><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> 소개
+</a><a href=/en/posts/centos/2026-12-21-just/ id=lang-toggle data-lang=en title="Read in English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+English</a></div></nav><div class=index-foot><button class=icon-btn id=theme title=theme aria-label=theme>
+<svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<a class=icon-btn href=https://github.com/kimpaper title=GitHub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2.0C7 4.9 5.9 5.2 5.9 5.2a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004.5 11.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V23"/></svg></a>
+<a class=icon-btn href=/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+<span class=spacer></span>
+<span class=copy>© 페이퍼</span></div></aside><div class=main><header class=topbar><button class="icon-btn hamburger" id=burger aria-label=menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class=crumb><a href=/>기록 저장소</a><span class=sep>/</span><b>Linux</b></div><span class=spacer></span>
+<label class=search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id=q type=search placeholder="이 목록에서 검색…" aria-label=search></label></header><main class=content id=content><article class=post><header class=post-head><a class=cat-tag href=/categories/linux/>Linux</a><h1 class=post-title>just</h1><div class="post-meta num"><span>2026 · 12 · 21</span>
+<span>3 min read</span>
+<span>페이퍼</span></div></header><details class=toc-box open><summary>목차</summary><nav><nav id=TableOfContents><ul><li><a href=#핵심>핵심</a></li><li><a href=#설치>설치</a></li><li><a href=#첫-justfile>첫 justfile</a></li><li><a href=#실행>실행</a></li><li><a href=#의존성>의존성</a></li><li><a href=#인자-개수>인자 개수</a></li><li><a href=#변수와-env>변수와 .env</a></li><li><a href=#비교>비교</a></li><li><a href=#주의점>주의점</a></li></ul></nav></nav></details><div class=prose><p>프로젝트에서 자주 쓰는 명령을 이름 붙여 저장해 두는 도구입니다.
+명령은 프로젝트 폴더의 <code>justfile</code>에 적고, <code>just 이름</code>으로 실행합니다.
+빌드 도구라기보다 명령 모음에 가깝습니다.</p><p><img alt="just 구성" loading=lazy src=/images/2026-12-21-just-1.jpg></p><h2 id=핵심>핵심</h2><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>설정 파일</td><td><code>justfile</code></td></tr><tr><td>명령 단위</td><td>레시피</td></tr><tr><td>실행</td><td><code>just 레시피</code></td></tr><tr><td>목록</td><td><code>just --list</code></td></tr><tr><td>인자</td><td><code>build target="debug":</code></td></tr><tr><td>의존성</td><td><code>test: build</code></td></tr><tr><td>변수</td><td><code>app := "demo"</code>, 사용은 <code>{{app}}</code></td></tr><tr><td>.env 로드</td><td><code>set dotenv-load := true</code></td></tr></tbody></table><p><code>just</code>는 현재 폴더에서 위로 올라가며 <code>justfile</code>을 찾습니다.
+하위 폴더에서 실행해도 프로젝트 루트의 레시피가 동작합니다.</p><h2 id=설치>설치</h2><p>macOS에서는 Homebrew로 설치합니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>brew install just
+</span></span><span class=line><span class=cl>just --version
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>just 1.60.0
+</span></span></code></pre></td></tr></table></div></div><p>Cargo가 있으면 <code>cargo install just</code>로도 설치할 수 있습니다.</p><h2 id=첫-justfile>첫 justfile</h2><p>프로젝트 루트에 <code>justfile</code>을 만듭니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-make data-lang=make><span class=line><span class=cl><span class=nv>app</span> <span class=o>:=</span> <span class=s2>&#34;demo&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nf>default</span><span class=o>:</span>
+</span></span><span class=line><span class=cl>    @just --list
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 빌드
+</span></span></span><span class=line><span class=cl><span class=nf>build target=&#34;debug&#34;</span><span class=o>:</span>
+</span></span><span class=line><span class=cl>    @echo <span class=s2>&#34;build {{app}} {{target}}&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 테스트
+</span></span></span><span class=line><span class=cl><span class=nf>test</span><span class=o>:</span> <span class=n>build</span>
+</span></span><span class=line><span class=cl>    @echo <span class=s2>&#34;test ok&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 인사
+</span></span></span><span class=line><span class=cl><span class=nf>greet name=&#34;world&#34;</span><span class=o>:</span>
+</span></span><span class=line><span class=cl>    @echo <span class=s2>&#34;hello {{name}}&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><p>레시피 이름 뒤에 콜론을 붙이고, 명령은 들여써서 적습니다.
+레시피 위에 적은 주석은 <code>just --list</code>에 설명으로 나옵니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>just --list
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>Available recipes:
+</span></span><span class=line><span class=cl>    build target=&#34;debug&#34; # 빌드
+</span></span><span class=line><span class=cl>    default
+</span></span><span class=line><span class=cl>    greet name=&#34;world&#34;   # 인사
+</span></span><span class=line><span class=cl>    test                 # 테스트
+</span></span></code></pre></td></tr></table></div></div><p>인자 없이 <code>just</code>만 실행하면 첫 레시피가 실행됩니다.
+그래서 첫 레시피를 <code>default</code>로 두고 목록을 보여주는 구성이 자주 쓰입니다.</p><h2 id=실행>실행</h2><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>just build
+</span></span><span class=line><span class=cl>just build release
+</span></span><span class=line><span class=cl>just greet paper
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>build demo debug
+</span></span><span class=line><span class=cl>build demo release
+</span></span><span class=line><span class=cl>hello paper
+</span></span></code></pre></td></tr></table></div></div><p><code>target="debug"</code>처럼 기본값을 적어 두면 인자를 생략할 수 있습니다.
+인자를 주면 그 값으로 바뀝니다.</p><p>명령 앞에 <code>@</code>를 붙이면 명령 자체는 출력되지 않고 결과만 나옵니다.
+<code>@</code>가 없으면 실행 전에 명령이 먼저 출력됩니다.
+무엇이 실행되는지 보여주고 싶은 레시피에서는 <code>@</code>를 빼는 편이 낫습니다.</p><h2 id=의존성>의존성</h2><p>레시피 이름 뒤에 다른 레시피를 적으면 그 레시피가 먼저 실행됩니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>just <span class=nb>test</span>
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>build demo debug
+</span></span><span class=line><span class=cl>test ok
+</span></span></code></pre></td></tr></table></div></div><p><code>test: build</code>라고 적었기 때문에 <code>build</code>가 먼저 돌고 <code>test</code>가 뒤에 돕니다.
+같은 레시피가 여러 번 걸려도 한 번의 실행에서는 한 번만 돕니다.</p><p>명령이 실패하면 그 자리에서 멈춥니다.
+뒤 명령은 실행되지 않고 종료 코드도 실패로 나옵니다.
+배포처럼 순서가 중요한 작업에서 이 동작이 중요합니다.</p><h2 id=인자-개수>인자 개수</h2><p>인자를 몇 개 받을지 모를 때는 마지막 인자 앞에 <code>*</code>를 붙입니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-make data-lang=make><span class=line><span class=cl><span class=nf>check *args</span><span class=o>:</span>
+</span></span><span class=line><span class=cl>    @echo <span class=s2>&#34;args: {{args}}&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>just check --fast --verbose
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>args: --fast --verbose
+</span></span></code></pre></td></tr></table></div></div><p>넘긴 인자가 공백으로 이어져서 하나의 문자열로 들어갑니다.
+테스트 러너에 옵션을 그대로 넘길 때 씁니다.</p><h2 id=변수와-env>변수와 .env</h2><p>변수는 <code>:=</code>로 정하고 <code>{{변수}}</code>로 꺼내 씁니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-make data-lang=make><span class=line><span class=cl><span class=nv>app</span> <span class=o>:=</span> <span class=s2>&#34;demo&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nf>build</span><span class=o>:</span>
+</span></span><span class=line><span class=cl>    @echo <span class=s2>&#34;build {{app}}&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><p><code>.env</code> 파일의 값은 설정 한 줄로 불러옵니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-make data-lang=make><span class=line><span class=cl><span class=nf>set dotenv-load </span><span class=o>:</span>= <span class=n>true</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nf>show-env</span><span class=o>:</span>
+</span></span><span class=line><span class=cl>    @echo <span class=s2>&#34;</span><span class=nv>$API_URL</span><span class=s2>&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=nb>echo</span> <span class=s1>&#39;API_URL=http://localhost:8080&#39;</span> &gt; .env
+</span></span><span class=line><span class=cl>just show-env
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>http://localhost:8080
+</span></span></code></pre></td></tr></table></div></div><p><code>.env</code>에서 불러온 값은 환경변수라서 <code>$API_URL</code>로 읽습니다.
+<code>{{API_URL}}</code>이 아닙니다.
+이 둘을 섞으면 값이 비어서 나옵니다.</p><h2 id=비교>비교</h2><table><thead><tr><th>항목</th><th>just</th><th>Makefile</th></tr></thead><tbody><tr><td>목적</td><td>명령 실행</td><td>파일 빌드</td></tr><tr><td>파일이 최신이면</td><td>그래도 실행</td><td>건너뜀</td></tr><tr><td>인자</td><td>레시피 인자로 받음</td><td>변수로 넘김</td></tr><tr><td>목록</td><td><code>just --list</code></td><td>직접 만들어야 함</td></tr><tr><td>들여쓰기</td><td>공백</td><td>탭 필수</td></tr></tbody></table><p>Makefile은 파일이 바뀌었는지를 보고 다시 빌드할지 정합니다.
+just는 그런 판단을 하지 않고 적힌 명령을 그대로 실행합니다.
+그래서 테스트, 린트, 배포처럼 매번 실행해야 하는 명령 모음에는 just가 맞고,
+C 컴파일처럼 파일 의존성이 중요한 빌드에는 Makefile이 맞습니다.</p><h2 id=주의점>주의점</h2><p>레시피의 각 줄은 따로 셸이 실행됩니다.
+그래서 한 줄에서 <code>cd</code>를 해도 다음 줄에는 적용되지 않습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-make data-lang=make><span class=line><span class=cl><span class=c># 이렇게 하면 두 번째 줄은 원래 폴더에서 실행됩니다
+</span></span></span><span class=line><span class=cl><span class=nf>bad</span><span class=o>:</span>
+</span></span><span class=line><span class=cl>    <span class=nb>cd</span> sub
+</span></span><span class=line><span class=cl>    ls
+</span></span></code></pre></td></tr></table></div></div><p>폴더를 바꿔서 실행하려면 한 줄로 이어 씁니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-make data-lang=make><span class=line><span class=cl><span class=nf>good</span><span class=o>:</span>
+</span></span><span class=line><span class=cl>    <span class=nb>cd</span> sub <span class=o>&amp;&amp;</span> ls
+</span></span></code></pre></td></tr></table></div></div><p>긴 셸 스크립트가 필요하면 레시피 첫 줄을 셔뱅으로 시작해서 한 번에 실행할 수도 있습니다.
+다만 레시피가 길어지면 스크립트 파일로 빼고 just에서는 호출만 하는 편이 읽기 쉽습니다.</p><p>레시피 이름이 헷갈리면 <code>just --summary</code>로 이름만 한 줄로 볼 수 있습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>just --summary
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>build check default greet show-env test
+</span></span></code></pre></td></tr></table></div></div><p>참고) <a href=https://just.systems/man/en/introduction.html>https://just.systems/man/en/introduction.html</a></p></div><footer class=post-foot><div class=tags><a href=/tags/just/>#just</a><a href=/tags/justfile/>#justfile</a><a href=/tags/%EC%9E%91%EC%97%85%EC%8B%A4%ED%96%89/>#작업실행</a><a href=/tags/linux/>#linux</a></div><section class=related><h2>관련 글</h2><ul><li><a href=/posts/centos/2026-12-23-eza/><span class=t>eza</span>
+<span class="d num">2026 · 12 · 23</span></a></li><li><a href=/posts/centos/2026-12-23-starship/><span class=t>starship</span>
+<span class="d num">2026 · 12 · 23</span></a></li><li><a href=/posts/centos/2026-12-22-atuin/><span class=t>atuin</span>
+<span class="d num">2026 · 12 · 22</span></a></li><li><a href=/posts/centos/2026-12-22-lazygit/><span class=t>lazygit</span>
+<span class="d num">2026 · 12 · 22</span></a></li></ul></section><nav class=post-nav><a class=prev href=/posts/centos/2026-12-21-mise/><span class=lbl>이전 글</span><span class=t>mise</span></a><a class=next href=/posts/etc/2026-12-21-bruno/><span class=lbl>다음 글</span><span class=t>Bruno</span></a></nav></footer></article></main></div></div><script>(function(){var t,n,s,o,i,a,l,e=document.documentElement,d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5",u="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z";function r(){var t=e.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}function c(){var e=document.getElementById("theme-ic");e&&e.setAttribute("d",r()?d:u)}s=document.getElementById("theme"),s&&s.addEventListener("click",function(){var t=r()?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}c()}),c(),t=document.getElementById("lang-toggle"),t&&t.addEventListener("click",function(){try{localStorage.setItem("lang",t.getAttribute("data-lang"))}catch{}}),o=document.getElementById("burger"),i=document.getElementById("scrim"),o&&o.addEventListener("click",function(){e.setAttribute("data-nav","open")}),i&&i.addEventListener("click",function(){e.removeAttribute("data-nav")}),n=document.getElementById("q"),n&&(l=[].slice.call(document.querySelectorAll(".row")),a=document.getElementById("empty"),n.addEventListener("input",function(){var t=n.value.trim().toLowerCase(),e=0;l.forEach(function(n){var s=n.textContent.toLowerCase().indexOf(t)!==-1;n.style.display=s?"":"none",s&&e++}),a&&(a.style.display=e?"none":"block")}))})()</script></body></html>

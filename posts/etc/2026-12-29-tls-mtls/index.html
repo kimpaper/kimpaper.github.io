@@ -1,0 +1,155 @@
+<!doctype html><html lang=ko dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>TLS와 mTLS · 기록 저장소</title><meta name=description content="TLS 핸드셰이크, mTLS 상호 인증, 비교표, SaaS 적용, ALB와 NLB mTLS, openssl 실습, 인증서 관리, 주의점입니다"><meta name=keywords content="TLS,mTLS,인증서,SaaS,보안"><meta name=author content="페이퍼"><meta name=robots content="index, follow, max-image-preview:large"><link rel=canonical href=https://paper.kim/posts/etc/2026-12-29-tls-mtls/><link rel=alternate hreflang=ko-KR href=https://paper.kim/posts/etc/2026-12-29-tls-mtls/><link rel=alternate hreflang=en-US href=https://paper.kim/en/posts/etc/2026-12-29-tls-mtls/><link rel=alternate hreflang=x-default href=https://paper.kim/en/posts/etc/2026-12-29-tls-mtls/><meta name=google-site-verification content="y1M38dn7tn_g66ZU4sW9oodCBS79uDleUIpnFABhR_I"><meta name=naver-site-verification content="d4c08a44984bf4ebeb4b26f639fedfb26163b6e3"><meta property="og:site_name" content="기록 저장소"><meta property="og:type" content="article"><meta property="og:title" content="TLS와 mTLS"><meta property="og:description" content="TLS 핸드셰이크, mTLS 상호 인증, 비교표, SaaS 적용, ALB와 NLB mTLS, openssl 실습, 인증서 관리, 주의점입니다"><meta property="og:url" content="https://paper.kim/posts/etc/2026-12-29-tls-mtls/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://paper.kim/images/2026-12-29-tls-mtls-1.jpg"><meta property="og:image:alt" content="TLS와 mTLS"><meta property="article:published_time" content="2026-12-29T23:50:00+09:00"><meta property="article:modified_time" content="2026-12-29T23:50:00+09:00"><meta property="article:tag" content="TLS"><meta property="article:tag" content="mTLS"><meta property="article:tag" content="인증서"><meta property="article:tag" content="SaaS"><meta property="article:tag" content="보안"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="TLS와 mTLS"><meta name=twitter:description content="TLS 핸드셰이크, mTLS 상호 인증, 비교표, SaaS 적용, ALB와 NLB mTLS, openssl 실습, 인증서 관리, 주의점입니다"><meta name=twitter:domain content="paper.kim"><meta name=twitter:image content="https://paper.kim/images/2026-12-29-tls-mtls-1.jpg"><script>(function(){try{var e=localStorage.getItem("theme");e&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css onload='this.onload=null,this.rel="stylesheet"'><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript><link rel=stylesheet href=/css/site.min.3e47dad21148beffe267c282946345e4a1b530a1d5869fa0e2485e3a58d9762c.css integrity="sha256-Pkfa0hFIvv/iZ8KClGNF5KG1MKHVhp+g4kheOljZdiw="><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5eE77iPPC90ZXh0Pjwvc3ZnPg=="><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECTTT48V9Y"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-ECTTT48V9Y")</script><meta name=google-adsense-account content="ca-pub-8048816011496920"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8048816011496920" crossorigin=anonymous></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"페이퍼","url":"https://paper.kim/"},"dateModified":"2026-12-29T23:50:00+09:00","datePublished":"2026-12-29T23:50:00+09:00","description":"TLS 핸드셰이크, mTLS 상호 인증, 비교표, SaaS 적용, ALB와 NLB mTLS, openssl 실습, 인증서 관리, 주의점입니다","headline":"TLS와 mTLS","image":["https://paper.kim/images/2026-12-29-tls-mtls-1.jpg"],"inLanguage":"ko-KR","keywords":"TLS, mTLS, 인증서, SaaS, 보안","mainEntityOfPage":{"@id":"https://paper.kim/posts/etc/2026-12-29-tls-mtls/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://paper.kim/images/site-logo.png"},"name":"기록 저장소"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paper.kim/","name":"기록 저장소","position":1},{"@type":"ListItem","item":"https://paper.kim/categories/etc/","name":"Etc","position":2},{"@type":"ListItem","item":"https://paper.kim/posts/etc/2026-12-29-tls-mtls/","name":"TLS와 mTLS","position":3}]}</script></head><body><div class=scrim id=scrim></div><div class=shell><aside class=index id=sidebar><div class=masthead><a href=/ class=wordmark>기록<b>.</b>저장소</a><div class=sub>a developer’s archive</div><div class="range num">2015 — 2027 · 136 entries</div></div><nav class=toc aria-label=categories><details class=grp open><summary><span class=idx>I</span> 기술 블로그 <span class=chev></span></summary><div class=sub-list><a href=/categories/ai/>AI · LLM <span class="c num">15</span></a><a href=/categories/aws/>AWS · 클라우드 <span class="c num">15</span></a><a href=/categories/spring/>Spring · JPA <span class="c num">2</span></a><a href=/categories/golang/>Golang <span class="c num">1</span></a><a href=/categories/kubernetes/>Kubernetes · 인프라 <span class="c num">3</span></a><a href=/categories/python/>Python <span class="c num">2</span></a><a href=/categories/opensource/>오픈소스 · 데이터 <span class="c num">34</span></a><a href=/categories/linux/>CentOS · 리눅스 <span class="c num">20</span></a><a href=/categories/dotnet/>.NET <span class="c num">1</span></a></div></details><details class=grp><summary><span class=idx>II</span> 일상 <span class=chev></span></summary><div class=sub-list><a href=/categories/diary/>일기 · 소소한 기록 <span class="c num">17</span></a><a href=/categories/festival/>이달의 축제 · 지역 정보 <span class="c num">6</span></a></div></details><details class=grp><summary><span class=idx>III</span> 기타 잡지식 <span class=chev></span></summary><div class=sub-list><a href=/categories/etc/>팁 · 트러블슈팅 <span class="c num">17</span></a><a href=/categories/mac/>Mac · 기타 <span class="c num">3</span></a></div></details><div class=toc-flat><a href=/archives/><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> 전체 아카이브
+</a><a href=/tags/><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="2"/></svg> 태그
+</a><a href=/about/><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> 소개
+</a><a href=/en/posts/etc/2026-12-29-tls-mtls/ id=lang-toggle data-lang=en title="Read in English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+English</a></div></nav><div class=index-foot><button class=icon-btn id=theme title=theme aria-label=theme>
+<svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<a class=icon-btn href=https://github.com/kimpaper title=GitHub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2.0C7 4.9 5.9 5.2 5.9 5.2a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004.5 11.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V23"/></svg></a>
+<a class=icon-btn href=/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+<span class=spacer></span>
+<span class=copy>© 페이퍼</span></div></aside><div class=main><header class=topbar><button class="icon-btn hamburger" id=burger aria-label=menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class=crumb><a href=/>기록 저장소</a><span class=sep>/</span><b>Etc</b></div><span class=spacer></span>
+<label class=search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id=q type=search placeholder="이 목록에서 검색…" aria-label=search></label></header><main class=content id=content><article class=post><header class=post-head><a class=cat-tag href=/categories/etc/>Etc</a><h1 class=post-title>TLS와 mTLS</h1><div class="post-meta num"><span>2026 · 12 · 29</span>
+<span>6 min read</span>
+<span>페이퍼</span></div></header><details class=toc-box open><summary>목차</summary><nav><nav id=TableOfContents><ul><li><a href=#핵심-요약>핵심 요약</a></li><li><a href=#tls>TLS</a></li><li><a href=#mtls>mTLS</a></li><li><a href=#saas-적용>SaaS 적용</a></li><li><a href=#alb와-nlb>ALB와 NLB</a></li><li><a href=#실습>실습</a></li><li><a href=#인증서-관리>인증서 관리</a></li><li><a href=#주의점>주의점</a></li></ul></nav></nav></details><div class=prose><p>TLS는 통신을 암호화하고 서버가 진짜인지 확인하는 방식입니다.
+mTLS는 거기에 클라이언트 신원 확인까지 더한 방식입니다.
+차이는 인증서를 누가 제시하고 누가 검증하느냐에 있습니다.</p><p><img alt="TLS와 mTLS 핸드셰이크" loading=lazy src=/images/2026-12-29-tls-mtls-1.jpg></p><p>로드밸런서 구간 구성은 <a href=/posts/aws/2026-12-29-alb-nlb/>ALB와 NLB</a> 글에서 다뤘습니다.
+이 글은 TLS 자체와 mTLS 적용에 집중합니다.</p><h2 id=핵심-요약>핵심 요약</h2><table><thead><tr><th>항목</th><th>TLS</th><th>mTLS</th></tr></thead><tbody><tr><td>신원 확인</td><td>서버만</td><td>서버와 클라이언트 양쪽</td></tr><tr><td>인증서</td><td>서버 인증서</td><td>서버 인증서 + 클라이언트 인증서</td></tr><tr><td>접속 가능 대상</td><td>누구나 연결 가능</td><td>유효한 클라이언트 인증서가 있는 상대만</td></tr><tr><td>클라이언트 인증</td><td>로그인, API 키, 토큰 등 앱 계층</td><td>연결 단계에서 인증서로 확인</td></tr><tr><td>관리 부담</td><td>서버 인증서만</td><td>클라이언트마다 발급, 배포, 갱신, 폐기</td></tr><tr><td>사용처</td><td>웹, 공개 API</td><td>서비스 간 통신, B2B API, 기기 인증</td></tr></tbody></table><h2 id=tls>TLS</h2><p>HTTPS 접속이 시작되면 클라이언트와 서버가 핸드셰이크를 합니다.
+클라이언트는 접속할 도메인(SNI)과 쓸 프로토콜(ALPN, 예를 들어 HTTP/2)을 알립니다.
+서버는 인증서를 제시합니다.
+클라이언트는 세 가지를 확인합니다.</p><ul><li>인증서가 신뢰할 수 있는 CA에서 발급됐는지, 체인이 이어지는지</li><li>인증서의 도메인(SAN)이 접속한 도메인과 맞는지</li><li>유효 기간 안에 있는지, 폐기되지 않았는지</li></ul><p>확인이 끝나면 양쪽이 세션 키를 만들고 이후 통신은 암호화됩니다.
+중간에서 내용을 읽거나 바꿀 수 없게 됩니다.</p><p>여기서 확인되는 것은 서버 신원뿐입니다.
+클라이언트가 누구인지는 TLS가 확인하지 않습니다.
+그래서 로그인과 API 키, 토큰 같은 인증은 그 위 앱 계층에서 따로 합니다.
+누구나 연결은 열 수 있고, 연결한 뒤에 신원을 묻는 구조입니다.</p><h2 id=mtls>mTLS</h2><p>mTLS에서는 서버가 핸드셰이크 중에 클라이언트 인증서도 요청합니다.
+클라이언트는 인증서와 함께 개인 키를 갖고 있다는 증거를 보냅니다.
+서버는 클라이언트 인증서가 신뢰하는 CA에서 발급됐는지, 만료나 폐기 상태는 아닌지 확인합니다.</p><p>확인이 실패하면 연결 자체가 열리지 않습니다.
+HTTP 요청이 서버 앱까지 도달하지 않으므로, 인증 없는 요청을 앱에서 걸러낼 필요도 없습니다.
+API 키가 유출돼도 인증서와 개인 키가 없으면 접속할 수 없습니다.</p><p>클라이언트 인증서의 주체(CN, SAN, SPIFFE ID 등)는 서버가 인가 판단에 쓸 수 있습니다.
+예를 들어 테넌트마다 인증서를 발급하고, 인증서 주체와 요청한 테넌트가 맞는지만 확인하는 식입니다.
+인증(누구인지)과 인가(무엇을 할 수 있는지)는 구분해서 설계해야 합니다.</p><h2 id=saas-적용>SaaS 적용</h2><ul><li>서비스 간 통신: 마이크로서비스끼리 서로를 인증합니다. 서비스 메시가 인증서 발급과 교체를 자동으로 처리하는 경우가 많습니다.</li><li>B2B API: 고객사 서버만 접속하게 합니다. 고객사마다 인증서를 발급하고 주체로 고객사를 구분합니다.</li><li>Cloudflare 뒤 오리진 보호: Cloudflare Authenticated Origin Pulls를 켜면 Cloudflare가 클라이언트 인증서를 제시합니다. 오리진이 이를 검증하면 Cloudflare를 거치지 않은 직접 접속을 막을 수 있습니다. 전역 인증서는 Cloudflare 네트워크에서 왔다는 것만 증명하므로, 계정을 구분하려면 존 단위나 호스트 단위 인증서를 씁니다.</li><li>기기와 에이전트: IoT 기기, 수집 에이전트, 데스크톱 프로그램이 서버에 붙을 때 기기마다 인증서를 둡니다.</li></ul><p>브라우저 사용자에게는 쓰지 않습니다.
+사용자마다 인증서를 발급해 브라우저에 설치시키는 과정이 현실적이지 않고, 기기 교체와 분실 대응도 어렵습니다.
+사용자 인증은 로그인과 세션, 토큰으로 하고 mTLS는 서버와 기기 사이에만 둡니다.</p><h2 id=alb와-nlb>ALB와 NLB</h2><p>ALB HTTPS 리스너는 mTLS를 두 가지 모드로 지원합니다.</p><ul><li>Verify: ALB가 trust store의 CA 번들로 클라이언트 인증서를 검증합니다. CRL로 폐기 확인도 할 수 있습니다. 검증된 인증서 정보는 <code>X-Amzn-Mtls</code> 헤더로 백엔드에 전달됩니다.</li><li>Passthrough: ALB는 검증하지 않고 인증서 체인 전체를 헤더로 백엔드에 넘깁니다. 검증과 인가는 백엔드 앱이 합니다.</li></ul><p>NLB TLS 리스너는 verify 모드로 mTLS를 지원합니다.
+trust store를 붙이면 NLB가 핸드셰이크에서 클라이언트 인증서를 검증하고, 통과한 연결만 타깃으로 보냅니다.
+CN, OU, SAN의 SPIFFE ID 같은 필드로 허용할 인증서 신원을 좁힐 수도 있습니다.
+백엔드는 인증서 정보를 받지 않으므로, 백엔드에서 신원을 봐야 하면 ALB verify 모드나 앱 직접 종료가 맞습니다.</p><p>Cloudflare Authenticated Origin Pulls를 ALB에 붙일 때는 호스트 단위 인증서를 쓰고 ALB를 verify 모드로 둡니다.
+Cloudflare를 우회한 직접 접속은 클라이언트 인증서가 없어 핸드셰이크에서 막힙니다.</p><h2 id=실습>실습</h2><p>openssl로 CA와 서버, 클라이언트 인증서를 발급합니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=c1># CA</span>
+</span></span><span class=line><span class=cl>openssl req -x509 -newkey rsa:2048 -keyout ca.key -out ca.crt <span class=se>\
+</span></span></span><span class=line><span class=cl>  -days <span class=m>365</span> -nodes -subj <span class=s2>&#34;/CN=demo-ca&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># 서버 인증서 (SAN에 localhost 포함)</span>
+</span></span><span class=line><span class=cl>openssl req -newkey rsa:2048 -keyout server.key -out server.csr <span class=se>\
+</span></span></span><span class=line><span class=cl>  -nodes -subj <span class=s2>&#34;/CN=localhost&#34;</span>
+</span></span><span class=line><span class=cl><span class=nb>printf</span> <span class=s2>&#34;subjectAltName=DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth\n&#34;</span> &gt; server.ext
+</span></span><span class=line><span class=cl>openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key <span class=se>\
+</span></span></span><span class=line><span class=cl>  -CAcreateserial -out server.crt -days <span class=m>365</span> -extfile server.ext
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># 클라이언트 인증서</span>
+</span></span><span class=line><span class=cl>openssl req -newkey rsa:2048 -keyout client.key -out client.csr <span class=se>\
+</span></span></span><span class=line><span class=cl>  -nodes -subj <span class=s2>&#34;/CN=demo-client&#34;</span>
+</span></span><span class=line><span class=cl><span class=nb>printf</span> <span class=s2>&#34;extendedKeyUsage=clientAuth\n&#34;</span> &gt; client.ext
+</span></span><span class=line><span class=cl>openssl x509 -req -in client.csr -CA ca.crt -CAkey ca.key <span class=se>\
+</span></span></span><span class=line><span class=cl>  -CAcreateserial -out client.crt -days <span class=m>365</span> -extfile client.ext
+</span></span></code></pre></td></tr></table></div></div><p>서버는 클라이언트 인증서를 필수로 요구하게 설정합니다.
+아래는 Python 예시입니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=kn>import</span> <span class=nn>ssl</span>
+</span></span><span class=line><span class=cl><span class=kn>from</span> <span class=nn>http.server</span> <span class=kn>import</span> <span class=n>HTTPServer</span><span class=p>,</span> <span class=n>BaseHTTPRequestHandler</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>H</span><span class=p>(</span><span class=n>BaseHTTPRequestHandler</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=nf>do_GET</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=n>cert</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>connection</span><span class=o>.</span><span class=n>getpeercert</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>        <span class=n>cn</span> <span class=o>=</span> <span class=nb>dict</span><span class=p>(</span><span class=n>x</span><span class=p>[</span><span class=mi>0</span><span class=p>]</span> <span class=k>for</span> <span class=n>x</span> <span class=ow>in</span> <span class=n>cert</span><span class=p>[</span><span class=s2>&#34;subject&#34;</span><span class=p>])[</span><span class=s2>&#34;commonName&#34;</span><span class=p>]</span>
+</span></span><span class=line><span class=cl>        <span class=n>body</span> <span class=o>=</span> <span class=sa>f</span><span class=s2>&#34;hello, client CN=</span><span class=si>{</span><span class=n>cn</span><span class=si>}</span><span class=se>\n</span><span class=s2>&#34;</span><span class=o>.</span><span class=n>encode</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>send_response</span><span class=p>(</span><span class=mi>200</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>send_header</span><span class=p>(</span><span class=s2>&#34;Content-Length&#34;</span><span class=p>,</span> <span class=nb>str</span><span class=p>(</span><span class=nb>len</span><span class=p>(</span><span class=n>body</span><span class=p>)))</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>end_headers</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>wfile</span><span class=o>.</span><span class=n>write</span><span class=p>(</span><span class=n>body</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>ctx</span> <span class=o>=</span> <span class=n>ssl</span><span class=o>.</span><span class=n>SSLContext</span><span class=p>(</span><span class=n>ssl</span><span class=o>.</span><span class=n>PROTOCOL_TLS_SERVER</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=n>ctx</span><span class=o>.</span><span class=n>load_cert_chain</span><span class=p>(</span><span class=s2>&#34;server.crt&#34;</span><span class=p>,</span> <span class=s2>&#34;server.key&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=n>ctx</span><span class=o>.</span><span class=n>load_verify_locations</span><span class=p>(</span><span class=s2>&#34;ca.crt&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=n>ctx</span><span class=o>.</span><span class=n>verify_mode</span> <span class=o>=</span> <span class=n>ssl</span><span class=o>.</span><span class=n>CERT_REQUIRED</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>srv</span> <span class=o>=</span> <span class=n>HTTPServer</span><span class=p>((</span><span class=s2>&#34;127.0.0.1&#34;</span><span class=p>,</span> <span class=mi>8443</span><span class=p>),</span> <span class=n>H</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=n>srv</span><span class=o>.</span><span class=n>socket</span> <span class=o>=</span> <span class=n>ctx</span><span class=o>.</span><span class=n>wrap_socket</span><span class=p>(</span><span class=n>srv</span><span class=o>.</span><span class=n>socket</span><span class=p>,</span> <span class=n>server_side</span><span class=o>=</span><span class=kc>True</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=n>srv</span><span class=o>.</span><span class=n>serve_forever</span><span class=p>()</span>
+</span></span></code></pre></td></tr></table></div></div><p>nginx라면 아래 설정이 같은 역할입니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-nginx data-lang=nginx><span class=line><span class=cl><span class=k>server</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kn>listen</span> <span class=mi>8443</span> <span class=s>ssl</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>ssl_certificate</span>     <span class=s>server.crt</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>ssl_certificate_key</span> <span class=s>server.key</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>ssl_client_certificate</span> <span class=s>ca.crt</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>ssl_verify_client</span> <span class=no>on</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=kn>location</span> <span class=s>/</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=kn>proxy_set_header</span> <span class=s>X-Client-CN</span> <span class=nv>$ssl_client_s_dn</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kn>proxy_pass</span> <span class=s>http://127.0.0.1:8080</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>호출은 curl에 클라이언트 인증서와 키, CA를 지정합니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>curl --cacert ca.crt --cert client.crt --key client.key https://localhost:8443/
+</span></span><span class=line><span class=cl><span class=c1># hello, client CN=demo-client</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>curl --cacert ca.crt https://localhost:8443/
+</span></span><span class=line><span class=cl><span class=c1># 클라이언트 인증서가 없어 연결이 끊깁니다</span>
+</span></span></code></pre></td></tr></table></div></div><p><img alt="mTLS 실습 터미널" loading=lazy src=/images/2026-12-29-tls-mtls-2.jpg></p><p>인증서를 제시한 호출은 서버가 CN을 읽어 응답했고, 인증서 없는 호출은 연결 단계에서 끊겼습니다.</p><h2 id=인증서-관리>인증서 관리</h2><p>mTLS 운영의 대부분은 인증서 관리입니다.</p><ul><li>발급: 누가 어떤 신원으로 인증서를 받는지 정합니다. 개인 키는 클라이언트에서 만들고 CSR만 보내면 키가 네트워크를 타지 않습니다.</li><li>배포: 인증서와 키를 안전하게 전달하고 파일 권한을 좁힙니다. 키는 비밀이고 인증서 자체는 공개돼도 됩니다.</li><li>만료와 갱신: 만료 전에 교체합니다. 수명이 긴 인증서 하나보다 짧은 수명(시간에서 며칠 단위)과 자동 갱신이 안전합니다. SPIFFE와 SPIRE 같은 도구가 워크로드 신원 발급과 교체를 자동화합니다.</li><li>폐기: 유출이나 해지 시 CRL이나 OCSP로 폐기 상태를 알립니다. 검증 쪽이 실제로 폐기 확인을 하는지까지 확인해야 합니다. 짧은 수명 인증서는 폐기 확인 부담을 줄여줍니다.</li></ul><p>CA 개인 키가 유출되면 그 CA로 발급한 인증서 전체를 믿을 수 없게 됩니다.
+CA 키는 오프라인이나 HSM에 두고, 일상 발급은 중간 CA로 하는 구조가 일반적입니다.</p><h2 id=주의점>주의점</h2><ul><li>시간 동기화: 인증서 유효 기간 검사는 시스템 시계 기준입니다. 시계가 틀어진 서버와 기기는 멀쩡한 인증서도 거부합니다.</li><li>SNI와 ALPN: SNI로 도메인별 서버 인증서를 고르고 ALPN으로 HTTP/2 같은 프로토콜을 정합니다. mTLS를 켜도 이 동작은 그대로입니다.</li><li>TLS 버전: 1.3은 핸드셰이크가 짧고 낡은 암호 방식을 제거했습니다. 1.2도 안전하게 설정하면 쓸 수 있지만, 신규 구성은 1.2 이상으로 제한하고 가능하면 1.3을 우선합니다.</li><li>인증서 유출 대응: 클라이언트 키가 유출되면 해당 인증서를 폐기하고 재발급합니다. 폐기 전파가 느린 구조라면 짧은 수명으로 피해 구간을 줄입니다.</li><li>인가 분리: 인증서가 유효하다는 것은 신원이 확인됐다는 뜻일 뿐입니다. 그 신원이 어떤 테넌트와 자원에 접근할 수 있는지는 앱에서 따로 판단합니다.</li><li>헤더 신뢰: ALB가 넘기는 인증서 헤더는 ALB를 거친 요청에서만 믿어야 합니다. 백엔드에 직접 닿을 수 있으면 헤더를 위조할 수 있으므로 보안 그룹으로 백엔드 접근을 ALB로 제한합니다.</li></ul><p>참고) <a href=https://docs.aws.eu/elasticloadbalancing/latest/application/mutual-authentication.html>https://docs.aws.eu/elasticloadbalancing/latest/application/mutual-authentication.html</a>
+참고) <a href=https://docs.aws.eu/elasticloadbalancing/latest/network/mutual-authentication.html>https://docs.aws.eu/elasticloadbalancing/latest/network/mutual-authentication.html</a>
+참고) <a href=https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/>https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/</a></p></div><footer class=post-foot><div class=tags><a href=/tags/tls/>#TLS</a><a href=/tags/mtls/>#mTLS</a><a href=/tags/%EC%9D%B8%EC%A6%9D%EC%84%9C/>#인증서</a><a href=/tags/saas/>#SaaS</a><a href=/tags/%EB%B3%B4%EC%95%88/>#보안</a></div><section class=related><h2>관련 글</h2><ul><li><a href=/posts/etc/2026-12-12-cloudflare-dns-security/><span class=t>Cloudflare — DNS와 앞단 보안</span>
+<span class="d num">2026 · 12 · 12</span></a></li><li><a href=/posts/aws/2026-12-29-amazon-bedrock/><span class=t>Amazon Bedrock</span>
+<span class="d num">2026 · 12 · 29</span></a></li><li><a href=/posts/aws/2026-12-29-alb-nlb/><span class=t>ALB와 NLB</span>
+<span class="d num">2026 · 12 · 29</span></a></li><li><a href=/posts/aws/2026-12-15-waf/><span class=t>WAF</span>
+<span class="d num">2026 · 12 · 15</span></a></li></ul></section><nav class=post-nav><a class=prev href=/posts/aws/2026-12-29-bedrock-model-performance/><span class=lbl>이전 글</span><span class=t>Bedrock 모델 성능 비교</span></a><a class=next href=/posts/opensource/2026-12-30-blood/><span class=lbl>다음 글</span><span class=t>Blood</span></a></nav></footer></article></main></div></div><script>(function(){var t,n,s,o,i,a,l,e=document.documentElement,d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5",u="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z";function r(){var t=e.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}function c(){var e=document.getElementById("theme-ic");e&&e.setAttribute("d",r()?d:u)}s=document.getElementById("theme"),s&&s.addEventListener("click",function(){var t=r()?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}c()}),c(),t=document.getElementById("lang-toggle"),t&&t.addEventListener("click",function(){try{localStorage.setItem("lang",t.getAttribute("data-lang"))}catch{}}),o=document.getElementById("burger"),i=document.getElementById("scrim"),o&&o.addEventListener("click",function(){e.setAttribute("data-nav","open")}),i&&i.addEventListener("click",function(){e.removeAttribute("data-nav")}),n=document.getElementById("q"),n&&(l=[].slice.call(document.querySelectorAll(".row")),a=document.getElementById("empty"),n.addEventListener("input",function(){var t=n.value.trim().toLowerCase(),e=0;l.forEach(function(n){var s=n.textContent.toLowerCase().indexOf(t)!==-1;n.style.display=s?"":"none",s&&e++}),a&&(a.style.display=e?"none":"block")}))})()</script></body></html>

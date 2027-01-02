@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Password on paper.archive</title>
+    <link>https://paper.kim/en/tags/password/</link>
+    <description>Recent content in Password on paper.archive</description>
+    <image>
+      <title>paper.archive</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Tue, 15 Dec 2026 21:10:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/en/tags/password/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Secrets Manager</title>
+      <link>https://paper.kim/en/posts/aws/2026-12-15-secrets-manager/</link>
+      <pubDate>Tue, 15 Dec 2026 21:10:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/aws/2026-12-15-secrets-manager/</guid>
+      <description>Basic use of AWS Secrets Manager: store and read a secret</description>
+    </item>
+  </channel>
+</rss>

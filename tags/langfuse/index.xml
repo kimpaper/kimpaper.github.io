@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Langfuse on 기록 저장소</title>
+    <link>https://paper.kim/tags/langfuse/</link>
+    <description>Recent content in Langfuse on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 26 Dec 2026 20:50:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/langfuse/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Langfuse Topics</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-langfuse-topics/</link>
+      <pubDate>Sat, 26 Dec 2026 20:50:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-langfuse-topics/</guid>
+      <description>Langfuse Topics facet, 동작 흐름, 설정, Live map과 Snapshot, API, 조건과 한계입니다</description>
+    </item>
+    <item>
+      <title>Langfuse AI Gateway</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-langfuse-ai-gateway/</link>
+      <pubDate>Sat, 26 Dec 2026 19:45:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-langfuse-ai-gateway/</guid>
+      <description>Langfuse AI Gateway 구조, 셀프호스팅 설치, 게이트웨이 키와 예산, 라우팅과 폴백, 트레이스 기록, LiteLLM 비교, 라이선스입니다</description>
+    </item>
+    <item>
+      <title>Langfuse Skill Management</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-langfuse-skill-management/</link>
+      <pubDate>Sat, 26 Dec 2026 19:30:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-langfuse-skill-management/</guid>
+      <description>Langfuse Skill Management 구조, SKILL.md, CLI와 API, 버전과 라벨, 트레이스 연결, 제한, 라이선스입니다</description>
+    </item>
+    <item>
+      <title>Langfuse</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-langfuse/</link>
+      <pubDate>Sat, 26 Dec 2026 19:00:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-langfuse/</guid>
+      <description>Langfuse 구조, 설치, SDK 연동, UI 사용 흐름, 프롬프트, 평가, 라이선스, 대안 비교입니다</description>
+    </item>
+  </channel>
+</rss>

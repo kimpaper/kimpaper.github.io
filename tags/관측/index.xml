@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>관측 on 기록 저장소</title>
+    <link>https://paper.kim/tags/%EA%B4%80%EC%B8%A1/</link>
+    <description>Recent content in 관측 on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 26 Dec 2026 19:00:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/%EA%B4%80%EC%B8%A1/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Langfuse</title>
+      <link>https://paper.kim/posts/opensource/2026-12-26-langfuse/</link>
+      <pubDate>Sat, 26 Dec 2026 19:00:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/opensource/2026-12-26-langfuse/</guid>
+      <description>Langfuse 구조, 설치, SDK 연동, UI 사용 흐름, 프롬프트, 평가, 라이선스, 대안 비교입니다</description>
+    </item>
+  </channel>
+</rss>

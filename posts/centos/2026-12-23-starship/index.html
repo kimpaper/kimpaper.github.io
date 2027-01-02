@@ -1,0 +1,157 @@
+<!doctype html><html lang=ko dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>starship · 기록 저장소</title><meta name=description content="starship 설치, 셸 연결, starship.toml 설정, 모듈, 프리셋, 속도 확인입니다"><meta name=keywords content="starship,셸,프롬프트,linux"><meta name=author content="페이퍼"><meta name=robots content="index, follow, max-image-preview:large"><link rel=canonical href=https://paper.kim/posts/centos/2026-12-23-starship/><link rel=alternate hreflang=ko-KR href=https://paper.kim/posts/centos/2026-12-23-starship/><link rel=alternate hreflang=en-US href=https://paper.kim/en/posts/centos/2026-12-23-starship/><link rel=alternate hreflang=x-default href=https://paper.kim/en/posts/centos/2026-12-23-starship/><meta name=google-site-verification content="y1M38dn7tn_g66ZU4sW9oodCBS79uDleUIpnFABhR_I"><meta name=naver-site-verification content="d4c08a44984bf4ebeb4b26f639fedfb26163b6e3"><meta property="og:site_name" content="기록 저장소"><meta property="og:type" content="article"><meta property="og:title" content="starship"><meta property="og:description" content="starship 설치, 셸 연결, starship.toml 설정, 모듈, 프리셋, 속도 확인입니다"><meta property="og:url" content="https://paper.kim/posts/centos/2026-12-23-starship/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://paper.kim/images/2026-12-23-starship-1.jpg"><meta property="og:image:alt" content="starship"><meta property="article:published_time" content="2026-12-23T21:00:00+09:00"><meta property="article:modified_time" content="2026-12-23T21:00:00+09:00"><meta property="article:tag" content="starship"><meta property="article:tag" content="셸"><meta property="article:tag" content="프롬프트"><meta property="article:tag" content="linux"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="starship"><meta name=twitter:description content="starship 설치, 셸 연결, starship.toml 설정, 모듈, 프리셋, 속도 확인입니다"><meta name=twitter:domain content="paper.kim"><meta name=twitter:image content="https://paper.kim/images/2026-12-23-starship-1.jpg"><script>(function(){try{var e=localStorage.getItem("theme");e&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css onload='this.onload=null,this.rel="stylesheet"'><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript><link rel=stylesheet href=/css/site.min.3e47dad21148beffe267c282946345e4a1b530a1d5869fa0e2485e3a58d9762c.css integrity="sha256-Pkfa0hFIvv/iZ8KClGNF5KG1MKHVhp+g4kheOljZdiw="><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5eE77iPPC90ZXh0Pjwvc3ZnPg=="><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECTTT48V9Y"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-ECTTT48V9Y")</script><meta name=google-adsense-account content="ca-pub-8048816011496920"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8048816011496920" crossorigin=anonymous></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"페이퍼","url":"https://paper.kim/"},"dateModified":"2026-12-23T21:00:00+09:00","datePublished":"2026-12-23T21:00:00+09:00","description":"starship 설치, 셸 연결, starship.toml 설정, 모듈, 프리셋, 속도 확인입니다","headline":"starship","image":["https://paper.kim/images/2026-12-23-starship-1.jpg"],"inLanguage":"ko-KR","keywords":"starship, 셸, 프롬프트, linux","mainEntityOfPage":{"@id":"https://paper.kim/posts/centos/2026-12-23-starship/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://paper.kim/images/site-logo.png"},"name":"기록 저장소"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paper.kim/","name":"기록 저장소","position":1},{"@type":"ListItem","item":"https://paper.kim/categories/linux/","name":"Linux","position":2},{"@type":"ListItem","item":"https://paper.kim/posts/centos/2026-12-23-starship/","name":"starship","position":3}]}</script></head><body><div class=scrim id=scrim></div><div class=shell><aside class=index id=sidebar><div class=masthead><a href=/ class=wordmark>기록<b>.</b>저장소</a><div class=sub>a developer’s archive</div><div class="range num">2015 — 2027 · 136 entries</div></div><nav class=toc aria-label=categories><details class=grp open><summary><span class=idx>I</span> 기술 블로그 <span class=chev></span></summary><div class=sub-list><a href=/categories/ai/>AI · LLM <span class="c num">15</span></a><a href=/categories/aws/>AWS · 클라우드 <span class="c num">15</span></a><a href=/categories/spring/>Spring · JPA <span class="c num">2</span></a><a href=/categories/golang/>Golang <span class="c num">1</span></a><a href=/categories/kubernetes/>Kubernetes · 인프라 <span class="c num">3</span></a><a href=/categories/python/>Python <span class="c num">2</span></a><a href=/categories/opensource/>오픈소스 · 데이터 <span class="c num">34</span></a><a href=/categories/linux/>CentOS · 리눅스 <span class="c num">20</span></a><a href=/categories/dotnet/>.NET <span class="c num">1</span></a></div></details><details class=grp><summary><span class=idx>II</span> 일상 <span class=chev></span></summary><div class=sub-list><a href=/categories/diary/>일기 · 소소한 기록 <span class="c num">17</span></a><a href=/categories/festival/>이달의 축제 · 지역 정보 <span class="c num">6</span></a></div></details><details class=grp><summary><span class=idx>III</span> 기타 잡지식 <span class=chev></span></summary><div class=sub-list><a href=/categories/etc/>팁 · 트러블슈팅 <span class="c num">17</span></a><a href=/categories/mac/>Mac · 기타 <span class="c num">3</span></a></div></details><div class=toc-flat><a href=/archives/><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> 전체 아카이브
+</a><a href=/tags/><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="2"/></svg> 태그
+</a><a href=/about/><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> 소개
+</a><a href=/en/posts/centos/2026-12-23-starship/ id=lang-toggle data-lang=en title="Read in English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+English</a></div></nav><div class=index-foot><button class=icon-btn id=theme title=theme aria-label=theme>
+<svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<a class=icon-btn href=https://github.com/kimpaper title=GitHub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2.0C7 4.9 5.9 5.2 5.9 5.2a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004.5 11.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V23"/></svg></a>
+<a class=icon-btn href=/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+<span class=spacer></span>
+<span class=copy>© 페이퍼</span></div></aside><div class=main><header class=topbar><button class="icon-btn hamburger" id=burger aria-label=menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class=crumb><a href=/>기록 저장소</a><span class=sep>/</span><b>Linux</b></div><span class=spacer></span>
+<label class=search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id=q type=search placeholder="이 목록에서 검색…" aria-label=search></label></header><main class=content id=content><article class=post><header class=post-head><a class=cat-tag href=/categories/linux/>Linux</a><h1 class=post-title>starship</h1><div class="post-meta num"><span>2026 · 12 · 23</span>
+<span>4 min read</span>
+<span>페이퍼</span></div></header><details class=toc-box open><summary>목차</summary><nav><nav id=TableOfContents><ul><li><a href=#핵심>핵심</a></li><li><a href=#설치>설치</a></li><li><a href=#셸-연결>셸 연결</a></li><li><a href=#설정-파일>설정 파일</a></li><li><a href=#모듈-순서>모듈 순서</a></li><li><a href=#모듈-설정>모듈 설정</a></li><li><a href=#자주-쓰는-모듈>자주 쓰는 모듈</a></li><li><a href=#프리셋>프리셋</a></li><li><a href=#속도-확인>속도 확인</a></li><li><a href=#주의점>주의점</a></li></ul></nav></nav></details><div class=prose><p>bash, zsh, fish에서 같은 프롬프트를 쓰는 도구입니다.
+셸마다 프롬프트 문법을 따로 익힐 필요가 없습니다.
+설정 파일 하나로 폴더, git 브랜치, 언어 버전, 명령 실행 시간을 표시합니다.</p><p><img alt="starship 모듈 구성" loading=lazy src=/images/2026-12-23-starship-1.jpg></p><h2 id=핵심>핵심</h2><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>설정 파일</td><td><code>~/.config/starship.toml</code></td></tr><tr><td>표시 단위</td><td>모듈</td></tr><tr><td>기본 동작</td><td>설정 파일이 없어도 동작</td></tr><tr><td>셸 연결</td><td>셸 시작 파일에 한 줄 추가</td></tr><tr><td>프리셋 목록</td><td><code>starship preset --list</code></td></tr><tr><td>현재 설정 확인</td><td><code>starship print-config</code></td></tr><tr><td>모듈별 설명</td><td><code>starship explain</code></td></tr><tr><td>모듈별 속도</td><td><code>starship timings</code></td></tr></tbody></table><p>모듈은 지금 폴더와 관련 있을 때만 나타납니다.
+Python 프로젝트 폴더에서는 Python 버전이 보이고, git 저장소에서는 브랜치가 보입니다.
+관련 없는 모듈은 자리를 차지하지 않습니다.</p><h2 id=설치>설치</h2><p>macOS와 Linux에서는 Homebrew로 설치합니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>brew install starship
+</span></span></code></pre></td></tr></table></div></div><p>설치 스크립트도 있습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>curl -sS https://starship.rs/install.sh <span class=p>|</span> sh
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship --version
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>starship 1.28.1
+</span></span></code></pre></td></tr></table></div></div><p>아이콘이 깨져 보이면 터미널 폰트 문제입니다.
+브랜치 아이콘 같은 기호는 Nerd Font가 있어야 제대로 보입니다.
+폰트를 바꾸기 싫으면 뒤에 나오는 <code>plain-text-symbols</code> 프리셋을 쓰면 됩니다.</p><h2 id=셸-연결>셸 연결</h2><p>설치만으로는 프롬프트가 바뀌지 않습니다.
+셸 시작 파일 끝에 연결 줄을 넣습니다.</p><p>zsh는 <code>~/.zshrc</code>에 넣습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=nb>eval</span> <span class=s2>&#34;</span><span class=k>$(</span>starship init zsh<span class=k>)</span><span class=s2>&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><p>bash는 <code>~/.bashrc</code>에 넣습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=nb>eval</span> <span class=s2>&#34;</span><span class=k>$(</span>starship init bash<span class=k>)</span><span class=s2>&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><p>fish는 <code>~/.config/fish/config.fish</code>에 넣습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship init fish <span class=p>|</span> <span class=nb>source</span>
+</span></span></code></pre></td></tr></table></div></div><p>새 터미널을 열면 프롬프트가 바뀝니다.
+git 저장소 폴더로 이동하면 브랜치 이름이 같이 표시됩니다.</p><h2 id=설정-파일>설정 파일</h2><p>설정은 <code>~/.config/starship.toml</code> 한 파일에 둡니다.
+파일이 없으면 기본값으로 동작합니다.
+바꾸고 싶은 항목만 적으면 나머지는 기본값을 씁니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>mkdir -p ~/.config
+</span></span><span class=line><span class=cl>touch ~/.config/starship.toml
+</span></span></code></pre></td></tr></table></div></div><p>설정 파일 위치를 바꾸려면 환경변수를 씁니다.
+dotfiles 저장소에 설정을 두고 쓸 때 편합니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=nb>export</span> <span class=nv>STARSHIP_CONFIG</span><span class=o>=</span>~/dotfiles/starship.toml
+</span></span></code></pre></td></tr></table></div></div><p>지금 적용된 전체 설정은 명령으로 볼 수 있습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship print-config
+</span></span></code></pre></td></tr></table></div></div><p>기본값이 어떻게 생겼는지 보고, 필요한 부분만 복사해서 고치는 순서가 빠릅니다.</p><h2 id=모듈-순서>모듈 순서</h2><p>프롬프트에 무엇을 어떤 순서로 보일지는 <code>format</code>으로 정합니다.
+기본값은 <code>$all</code>입니다.
+쓸 수 있는 모듈을 전부 순서대로 넣은 것과 같습니다.</p><p>필요한 것만 남기려면 모듈 이름을 직접 나열합니다.
+나열하지 않은 모듈은 표시되지 않습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span><span class=lnt>8
+</span><span class=lnt>9
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-toml data-lang=toml><span class=line><span class=cl><span class=nx>format</span> <span class=p>=</span> <span class=s2>&#34;&#34;&#34;
+</span></span></span><span class=line><span class=cl><span class=s2>$directory\
+</span></span></span><span class=line><span class=cl><span class=s2>$git_branch\
+</span></span></span><span class=line><span class=cl><span class=s2>$git_status\
+</span></span></span><span class=line><span class=cl><span class=s2>$python\
+</span></span></span><span class=line><span class=cl><span class=s2>$nodejs\
+</span></span></span><span class=line><span class=cl><span class=s2>$cmd_duration\
+</span></span></span><span class=line><span class=cl><span class=s2>$line_break\
+</span></span></span><span class=line><span class=cl><span class=s2>$character&#34;&#34;&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><p>줄 끝의 <code>\</code>는 줄바꿈 없이 이어 붙이라는 표시입니다.
+<code>$line_break</code>를 넣은 자리에서 실제로 줄이 바뀝니다.
+위 설정이면 정보는 첫 줄에, 입력 기호는 둘째 줄에 나옵니다.</p><h2 id=모듈-설정>모듈 설정</h2><p>모듈마다 같은 이름의 섹션을 만들어 설정을 바꿉니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span><span class=lnt>8
+</span><span class=lnt>9
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-toml data-lang=toml><span class=line><span class=cl><span class=p>[</span><span class=nx>directory</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=nx>truncation_length</span> <span class=p>=</span> <span class=mi>3</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=p>[</span><span class=nx>character</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=nx>success_symbol</span> <span class=p>=</span> <span class=s2>&#34;[&gt;](bold green)&#34;</span>
+</span></span><span class=line><span class=cl><span class=nx>error_symbol</span> <span class=p>=</span> <span class=s2>&#34;[&gt;](bold red)&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=p>[</span><span class=nx>cmd_duration</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=nx>min_time</span> <span class=p>=</span> <span class=mi>2000</span>
+</span></span></code></pre></td></tr></table></div></div><p><code>truncation_length</code>는 폴더 경로를 몇 단계까지 보일지 정합니다.
+깊은 경로에서 프롬프트가 길어지는 것을 막습니다.</p><p><code>character</code>는 입력 줄 맨 앞 기호입니다.
+앞 명령이 성공했는지 실패했는지에 따라 색을 바꿀 수 있습니다.</p><p><code>cmd_duration</code>은 오래 걸린 명령의 실행 시간을 보여줍니다.
+<code>min_time</code>은 밀리초 단위입니다.
+위 설정이면 2초 이상 걸린 명령만 시간이 표시됩니다.</p><p>모듈을 끄려면 <code>disabled</code>를 씁니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-toml data-lang=toml><span class=line><span class=cl><span class=p>[</span><span class=nx>package</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=nx>disabled</span> <span class=p>=</span> <span class=kc>true</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=자주-쓰는-모듈>자주 쓰는 모듈</h2><table><thead><tr><th>모듈</th><th>표시 내용</th></tr></thead><tbody><tr><td><code>directory</code></td><td>현재 폴더</td></tr><tr><td><code>git_branch</code></td><td>git 브랜치</td></tr><tr><td><code>git_status</code></td><td>변경, 스테이징, 추적 안 된 파일 상태</td></tr><tr><td><code>git_state</code></td><td>rebase, merge 같은 진행 중 상태</td></tr><tr><td><code>python</code></td><td>Python 버전과 가상환경</td></tr><tr><td><code>nodejs</code></td><td>Node.js 버전</td></tr><tr><td><code>rust</code></td><td>Rust 버전</td></tr><tr><td><code>golang</code></td><td>Go 버전</td></tr><tr><td><code>kubernetes</code></td><td>현재 컨텍스트와 네임스페이스</td></tr><tr><td><code>aws</code></td><td>AWS 프로필과 리전</td></tr><tr><td><code>docker_context</code></td><td>Docker 컨텍스트</td></tr><tr><td><code>cmd_duration</code></td><td>앞 명령 실행 시간</td></tr><tr><td><code>jobs</code></td><td>백그라운드 작업 수</td></tr><tr><td><code>time</code></td><td>현재 시각</td></tr><tr><td><code>character</code></td><td>입력 기호</td></tr></tbody></table><p>전체 목록은 명령으로 확인합니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship module --list
+</span></span></code></pre></td></tr></table></div></div><p>언어 모듈은 해당 프로젝트 파일이 있는 폴더에서만 나타납니다.
+<code>package.json</code>이 있으면 <code>nodejs</code>가, <code>Cargo.toml</code>이 있으면 <code>rust</code>가 보이는 식입니다.</p><h2 id=프리셋>프리셋</h2><p>처음부터 설정을 짜기 싫으면 프리셋을 골라 시작합니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship preset --list
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>bracketed-segments
+</span></span><span class=line><span class=cl>catppuccin-powerline
+</span></span><span class=line><span class=cl>gruvbox-rainbow
+</span></span><span class=line><span class=cl>jetpack
+</span></span><span class=line><span class=cl>nerd-font-symbols
+</span></span><span class=line><span class=cl>no-empty-icons
+</span></span><span class=line><span class=cl>no-nerd-font
+</span></span><span class=line><span class=cl>no-runtime-versions
+</span></span><span class=line><span class=cl>pastel-powerline
+</span></span><span class=line><span class=cl>plain-text-symbols
+</span></span><span class=line><span class=cl>pure-preset
+</span></span><span class=line><span class=cl>tokyo-night
+</span></span></code></pre></td></tr></table></div></div><p>고른 프리셋을 설정 파일로 저장합니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship preset tokyo-night -o ~/.config/starship.toml
+</span></span></code></pre></td></tr></table></div></div><p>기존 설정 파일이 있으면 덮어쓰지 않습니다.
+덮어쓰려면 <code>-f</code>를 붙입니다.</p><p>프리셋은 완성품이 아니라 시작점입니다.
+저장된 파일을 열어 모듈 순서와 색을 자기 취향대로 고치면 됩니다.</p><h2 id=속도-확인>속도 확인</h2><p>프롬프트가 느리게 느껴지면 어느 모듈이 느린지 봅니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship timings
+</span></span></code></pre></td></tr></table></div></div><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl> Here are the timings of modules in your prompt (&gt;=1ms or output):
+</span></span><span class=line><span class=cl> directory   -  10ms  -   &#34;paper-blog-src &#34;
+</span></span><span class=line><span class=cl> git_status  -   9ms  -   &#34;&#34;
+</span></span><span class=line><span class=cl> git_branch  -  &lt;1ms  -   &#34;on main &#34;
+</span></span><span class=line><span class=cl> character   -  &lt;1ms  -   &#34;❯ &#34;
+</span></span></code></pre></td></tr></table></div></div><p>큰 저장소에서 <code>git_status</code>가 느려지는 경우가 많습니다.
+그럴 때는 모듈을 끄거나, 외부 명령을 기다리는 시간을 줄입니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-toml data-lang=toml><span class=line><span class=cl><span class=nx>command_timeout</span> <span class=p>=</span> <span class=mi>500</span>
+</span></span></code></pre></td></tr></table></div></div><p><code>command_timeout</code>은 모듈이 외부 명령 결과를 기다리는 최대 시간입니다.
+밀리초 단위이고 기본값은 500입니다.
+줄이면 프롬프트는 빨라지지만, 느린 모듈 정보가 빠질 수 있습니다.</p><p>지금 보이는 표시가 각각 무엇인지 헷갈리면 설명을 봅니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>starship explain
+</span></span></code></pre></td></tr></table></div></div><h2 id=주의점>주의점</h2><p>설정 파일에 모르는 키를 적으면 경고가 나오고 나머지는 그대로 적용됩니다.
+프롬프트가 이상하면 <code>starship print-config</code> 출력과 비교해 봅니다.</p><p><code>format</code>에 모듈을 직접 나열하면 나열하지 않은 모듈은 전부 사라집니다.
+하나만 빼고 싶을 때는 <code>$all</code>을 유지하고 해당 모듈에 <code>disabled = true</code>를 쓰는 쪽이 안전합니다.</p><p>아이콘이 네모로 보이면 폰트에 해당 기호가 없는 것입니다.
+Nerd Font를 터미널 폰트로 지정하거나, <code>plain-text-symbols</code> 프리셋으로 바꿉니다.</p><p>셸을 바꿔도 설정 파일은 그대로 씁니다.
+연결 줄만 새 셸 시작 파일에 넣으면 됩니다.</p></div><footer class=post-foot><div class=tags><a href=/tags/starship/>#starship</a><a href=/tags/%EC%85%B8/>#셸</a><a href=/tags/%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8/>#프롬프트</a><a href=/tags/linux/>#linux</a></div><section class=related><h2>관련 글</h2><ul><li><a href=/posts/centos/2026-12-23-eza/><span class=t>eza</span>
+<span class="d num">2026 · 12 · 23</span></a></li><li><a href=/posts/centos/2026-12-22-atuin/><span class=t>atuin</span>
+<span class="d num">2026 · 12 · 22</span></a></li><li><a href=/posts/centos/2026-12-22-lazygit/><span class=t>lazygit</span>
+<span class="d num">2026 · 12 · 22</span></a></li><li><a href=/posts/centos/2026-12-21-just/><span class=t>just</span>
+<span class="d num">2026 · 12 · 21</span></a></li></ul></section><nav class=post-nav><a class=prev href=/posts/etc/2026-12-22-duckdb/><span class=lbl>이전 글</span><span class=t>DuckDB</span></a><a class=next href=/posts/centos/2026-12-23-eza/><span class=lbl>다음 글</span><span class=t>eza</span></a></nav></footer></article></main></div></div><script>(function(){var t,n,s,o,i,a,l,e=document.documentElement,d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5",u="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z";function r(){var t=e.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}function c(){var e=document.getElementById("theme-ic");e&&e.setAttribute("d",r()?d:u)}s=document.getElementById("theme"),s&&s.addEventListener("click",function(){var t=r()?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}c()}),c(),t=document.getElementById("lang-toggle"),t&&t.addEventListener("click",function(){try{localStorage.setItem("lang",t.getAttribute("data-lang"))}catch{}}),o=document.getElementById("burger"),i=document.getElementById("scrim"),o&&o.addEventListener("click",function(){e.setAttribute("data-nav","open")}),i&&i.addEventListener("click",function(){e.removeAttribute("data-nav")}),n=document.getElementById("q"),n&&(l=[].slice.call(document.querySelectorAll(".row")),a=document.getElementById("empty"),n.addEventListener("input",function(){var t=n.value.trim().toLowerCase(),e=0;l.forEach(function(n){var s=n.textContent.toLowerCase().indexOf(t)!==-1;n.style.display=s?"":"none",s&&e++}),a&&(a.style.display=e?"none":"block")}))})()</script></body></html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Codex on 기록 저장소</title>
+    <link>https://paper.kim/tags/codex/</link>
+    <description>Recent content in Codex on 기록 저장소</description>
+    <image>
+      <title>기록 저장소</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>ko-KR</language>
+    <lastBuildDate>Sat, 12 Dec 2026 21:35:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/tags/codex/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>GPT-6.3 Astra — 6.2와 차이</title>
+      <link>https://paper.kim/posts/ai/2026-12-12-gpt-6-3-astra/</link>
+      <pubDate>Sat, 12 Dec 2026 21:35:00 +0900</pubDate>
+      <guid>https://paper.kim/posts/ai/2026-12-12-gpt-6-3-astra/</guid>
+      <description>GPT-6.3 Astra 공식 발표 정리. 오디오와 비디오 이해, persistent mode, 가격과 한도, 6.2와 차이.</description>
+    </item>
+  </channel>
+</rss>

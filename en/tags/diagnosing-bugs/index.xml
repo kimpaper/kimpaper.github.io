@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Diagnosing-Bugs on paper.archive</title>
+    <link>https://paper.kim/en/tags/diagnosing-bugs/</link>
+    <description>Recent content in Diagnosing-Bugs on paper.archive</description>
+    <image>
+      <title>paper.archive</title>
+      <url>https://paper.kim/images/default-thumb.jpg</url>
+      <link>https://paper.kim/images/default-thumb.jpg</link>
+    </image>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <lastBuildDate>Fri, 01 Jan 2027 22:25:00 +0900</lastBuildDate>
+    <atom:link href="https://paper.kim/en/tags/diagnosing-bugs/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>diagnosing-bugs</title>
+      <link>https://paper.kim/en/posts/opensource/2027-01-01-diagnosing-bugs/</link>
+      <pubDate>Fri, 01 Jan 2027 22:25:00 +0900</pubDate>
+      <guid>https://paper.kim/en/posts/opensource/2027-01-01-diagnosing-bugs/</guid>
+      <description>diagnosing-bugs structure, six phases, installation, usage examples, evaluation, license, and comparison</description>
+    </item>
+  </channel>
+</rss>

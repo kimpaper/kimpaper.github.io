@@ -1,0 +1,175 @@
+<!doctype html><html lang=ko dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Amazon Bedrock · 기록 저장소</title><meta name=description content="Amazon Bedrock 모델, Converse API, 비용, 직접 AI 제공업체와 비교, SaaS 적용, 주의점입니다"><meta name=keywords content="Amazon Bedrock,AWS,LLM,SaaS,생성형 AI"><meta name=author content="페이퍼"><meta name=robots content="index, follow, max-image-preview:large"><link rel=canonical href=https://paper.kim/posts/aws/2026-12-29-amazon-bedrock/><link rel=alternate hreflang=ko-KR href=https://paper.kim/posts/aws/2026-12-29-amazon-bedrock/><link rel=alternate hreflang=en-US href=https://paper.kim/en/posts/aws/2026-12-29-amazon-bedrock/><link rel=alternate hreflang=x-default href=https://paper.kim/en/posts/aws/2026-12-29-amazon-bedrock/><meta name=google-site-verification content="y1M38dn7tn_g66ZU4sW9oodCBS79uDleUIpnFABhR_I"><meta name=naver-site-verification content="d4c08a44984bf4ebeb4b26f639fedfb26163b6e3"><meta property="og:site_name" content="기록 저장소"><meta property="og:type" content="article"><meta property="og:title" content="Amazon Bedrock"><meta property="og:description" content="Amazon Bedrock 모델, Converse API, 비용, 직접 AI 제공업체와 비교, SaaS 적용, 주의점입니다"><meta property="og:url" content="https://paper.kim/posts/aws/2026-12-29-amazon-bedrock/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://paper.kim/images/2026-12-29-amazon-bedrock-1.jpg"><meta property="og:image:alt" content="Amazon Bedrock"><meta property="article:published_time" content="2026-12-29T23:24:00+09:00"><meta property="article:modified_time" content="2026-12-29T23:24:00+09:00"><meta property="article:tag" content="Amazon Bedrock"><meta property="article:tag" content="AWS"><meta property="article:tag" content="LLM"><meta property="article:tag" content="SaaS"><meta property="article:tag" content="생성형 AI"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="Amazon Bedrock"><meta name=twitter:description content="Amazon Bedrock 모델, Converse API, 비용, 직접 AI 제공업체와 비교, SaaS 적용, 주의점입니다"><meta name=twitter:domain content="paper.kim"><meta name=twitter:image content="https://paper.kim/images/2026-12-29-amazon-bedrock-1.jpg"><script>(function(){try{var e=localStorage.getItem("theme");e&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css onload='this.onload=null,this.rel="stylesheet"'><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript><link rel=stylesheet href=/css/site.min.3e47dad21148beffe267c282946345e4a1b530a1d5869fa0e2485e3a58d9762c.css integrity="sha256-Pkfa0hFIvv/iZ8KClGNF5KG1MKHVhp+g4kheOljZdiw="><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5eE77iPPC90ZXh0Pjwvc3ZnPg=="><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECTTT48V9Y"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-ECTTT48V9Y")</script><meta name=google-adsense-account content="ca-pub-8048816011496920"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8048816011496920" crossorigin=anonymous></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"페이퍼","url":"https://paper.kim/"},"dateModified":"2026-12-29T23:24:00+09:00","datePublished":"2026-12-29T23:24:00+09:00","description":"Amazon Bedrock 모델, Converse API, 비용, 직접 AI 제공업체와 비교, SaaS 적용, 주의점입니다","headline":"Amazon Bedrock","image":["https://paper.kim/images/2026-12-29-amazon-bedrock-1.jpg"],"inLanguage":"ko-KR","keywords":"Amazon Bedrock, AWS, LLM, SaaS, 생성형 AI","mainEntityOfPage":{"@id":"https://paper.kim/posts/aws/2026-12-29-amazon-bedrock/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://paper.kim/images/site-logo.png"},"name":"기록 저장소"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paper.kim/","name":"기록 저장소","position":1},{"@type":"ListItem","item":"https://paper.kim/categories/aws/","name":"Aws","position":2},{"@type":"ListItem","item":"https://paper.kim/posts/aws/2026-12-29-amazon-bedrock/","name":"Amazon Bedrock","position":3}]}</script></head><body><div class=scrim id=scrim></div><div class=shell><aside class=index id=sidebar><div class=masthead><a href=/ class=wordmark>기록<b>.</b>저장소</a><div class=sub>a developer’s archive</div><div class="range num">2015 — 2027 · 136 entries</div></div><nav class=toc aria-label=categories><details class=grp open><summary><span class=idx>I</span> 기술 블로그 <span class=chev></span></summary><div class=sub-list><a href=/categories/ai/>AI · LLM <span class="c num">15</span></a><a href=/categories/aws/>AWS · 클라우드 <span class="c num">15</span></a><a href=/categories/spring/>Spring · JPA <span class="c num">2</span></a><a href=/categories/golang/>Golang <span class="c num">1</span></a><a href=/categories/kubernetes/>Kubernetes · 인프라 <span class="c num">3</span></a><a href=/categories/python/>Python <span class="c num">2</span></a><a href=/categories/opensource/>오픈소스 · 데이터 <span class="c num">34</span></a><a href=/categories/linux/>CentOS · 리눅스 <span class="c num">20</span></a><a href=/categories/dotnet/>.NET <span class="c num">1</span></a></div></details><details class=grp><summary><span class=idx>II</span> 일상 <span class=chev></span></summary><div class=sub-list><a href=/categories/diary/>일기 · 소소한 기록 <span class="c num">17</span></a><a href=/categories/festival/>이달의 축제 · 지역 정보 <span class="c num">6</span></a></div></details><details class=grp><summary><span class=idx>III</span> 기타 잡지식 <span class=chev></span></summary><div class=sub-list><a href=/categories/etc/>팁 · 트러블슈팅 <span class="c num">17</span></a><a href=/categories/mac/>Mac · 기타 <span class="c num">3</span></a></div></details><div class=toc-flat><a href=/archives/><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> 전체 아카이브
+</a><a href=/tags/><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="2"/></svg> 태그
+</a><a href=/about/><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> 소개
+</a><a href=/en/posts/aws/2026-12-29-amazon-bedrock/ id=lang-toggle data-lang=en title="Read in English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+English</a></div></nav><div class=index-foot><button class=icon-btn id=theme title=theme aria-label=theme>
+<svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<a class=icon-btn href=https://github.com/kimpaper title=GitHub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2.0C7 4.9 5.9 5.2 5.9 5.2a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004.5 11.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V23"/></svg></a>
+<a class=icon-btn href=/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+<span class=spacer></span>
+<span class=copy>© 페이퍼</span></div></aside><div class=main><header class=topbar><button class="icon-btn hamburger" id=burger aria-label=menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class=crumb><a href=/>기록 저장소</a><span class=sep>/</span><b>Aws</b></div><span class=spacer></span>
+<label class=search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id=q type=search placeholder="이 목록에서 검색…" aria-label=search></label></header><main class=content id=content><article class=post><header class=post-head><a class=cat-tag href=/categories/aws/>Aws</a><h1 class=post-title>Amazon Bedrock</h1><div class="post-meta num"><span>2026 · 12 · 29</span>
+<span>9 min read</span>
+<span>페이퍼</span></div></header><details class=toc-box open><summary>목차</summary><nav><nav id=TableOfContents><ul><li><a href=#핵심-요약>핵심 요약</a></li><li><a href=#모델>모델</a></li><li><a href=#사용-방법>사용 방법</a><ul><li><a href=#converse>Converse</a></li><li><a href=#스트리밍>스트리밍</a></li><li><a href=#도구-사용>도구 사용</a></li><li><a href=#지식베이스>지식베이스</a></li><li><a href=#임베딩>임베딩</a></li></ul></li><li><a href=#비용>비용</a><ul><li><a href=#계산-예시>계산 예시</a></li><li><a href=#비용-옵션>비용 옵션</a></li><li><a href=#숨은-비용>숨은 비용</a></li></ul></li><li><a href=#직접-제공업체와-비교>직접 제공업체와 비교</a></li><li><a href=#saas-적용>SaaS 적용</a></li><li><a href=#주의점>주의점</a></li><li><a href=#선택-기준>선택 기준</a></li><li><a href=#참고>참고</a></li></ul></nav></nav></details><div class=prose><p>Amazon Bedrock은 여러 회사의 파운데이션 모델을 AWS API 하나로 호출하는 관리형 서비스입니다.
+서버를 직접 띄우지 않고 모델 ID만 바꿔 Claude Opus 5.6, GPT-6.3 Astra, Amazon Ergo-1.0 같은 모델을 교체할 수 있습니다.
+SaaS에서는 모델 성능보다 계정, 네트워크, 감사, 비용 통제가 먼저 걸리는 경우가 많습니다.
+Bedrock은 그 운영 경계를 AWS 안으로 가져오는 선택입니다.
+모델별 성능과 가격 비교는 <a href=/posts/aws/2026-12-29-bedrock-model-performance/>Bedrock 모델 성능 비교</a>에 따로 정리했습니다.</p><p><img alt="Amazon Bedrock 구조" loading=lazy src=/images/2026-12-29-amazon-bedrock-1.jpg></p><h2 id=핵심-요약>핵심 요약</h2><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>호출 방식</td><td>Converse, ConverseStream, InvokeModel, 모델별 API</td></tr><tr><td>모델 교체</td><td>같은 코드에서 <code>modelId</code> 교체가 기본</td></tr><tr><td>과금</td><td>주로 입력·출력 토큰 단위, 모델과 리전과 티어에 따라 다름</td></tr><tr><td>데이터</td><td>입력과 출력을 Bedrock 모델 학습에 사용하지 않음</td></tr><tr><td>네트워크</td><td>IAM, VPC 엔드포인트와 PrivateLink, 리전과 추론 프로파일</td></tr><tr><td>부가 기능</td><td>Knowledge Bases, Guardrails, 배치 추론, 프롬프트 캐싱</td></tr><tr><td>주의</td><td>리전별 모델 가용성, 쿼터, 모델 액세스, 추론 프로파일의 데이터 이동 범위</td></tr></tbody></table><h2 id=모델>모델</h2><p>2026년 12월 29일 확인 기준으로 Bedrock은 100개가 넘는 파운데이션 모델을 제공합니다.
+제공업체에는 Amazon, Anthropic, Meta, Mistral AI, OpenAI, DeepSeek, Google, Cohere 등이 들어갑니다.
+모델 계열은 용도로 나눠 보면 쉽습니다.</p><table><thead><tr><th>계열</th><th>현재 예시와 용도</th></tr></thead><tbody><tr><td>Claude</td><td>Opus 5.6과 Sonnet 5.6은 코딩, 추론, 에이전트 작업, Haiku 5.5는 고처리량 작업, Fable 5.2는 최상위 기술 작업</td></tr><tr><td>OpenAI</td><td>GPT-6.3 Astra는 복잡한 코딩과 전문 작업, GPT-6.2 Sol은 일상 업무, GPT-6 Luna는 대량 처리</td></tr><tr><td>Amazon Ergo</td><td>Ergo-1.0은 에이전트 코딩과 전문 작업용 오픈 웨이트 모델</td></tr><tr><td>Amazon Nova</td><td>Nova 2 Lite는 저비용 멀티모달, Nova 2.5 Sonic은 실시간 음성, Nova Micro는 저비용 텍스트</td></tr><tr><td>그 밖의 계열</td><td>Llama, Mistral Large 3, Gemma 4, DeepSeek v3.2, Qwen 등 오픈 웨이트와 제공업체 모델</td></tr><tr><td>임베딩과 검색</td><td>Nova Multimodal Embeddings, Titan, Cohere 리랭킹 등</td></tr></tbody></table><p>모델 목록은 빠르게 바뀝니다.
+운영 코드에는 모델명을 흩어 두지 말고 설정으로 빼는 편이 좋습니다.
+리전마다 열리는 모델과 추론 프로파일이 다르므로 배포 리전에서 먼저 확인해야 합니다.</p><h2 id=사용-방법>사용 방법</h2><h3 id=converse>Converse</h3><p>가장 먼저 볼 API는 Converse입니다.
+대화형 모델에 공통 메시지 형식을 쓰고, 모델 교체는 <code>modelId</code> 변경으로 끝납니다.
+도구 사용과 Guardrails도 같은 요청에 붙일 수 있습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=kn>import</span> <span class=nn>boto3</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>client</span> <span class=o>=</span> <span class=n>boto3</span><span class=o>.</span><span class=n>client</span><span class=p>(</span><span class=s2>&#34;bedrock-runtime&#34;</span><span class=p>,</span> <span class=n>region_name</span><span class=o>=</span><span class=s2>&#34;us-east-1&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>response</span> <span class=o>=</span> <span class=n>client</span><span class=o>.</span><span class=n>converse</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>    <span class=n>modelId</span><span class=o>=</span><span class=s2>&#34;global.anthropic.claude-sonnet-5-6&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=n>system</span><span class=o>=</span><span class=p>[{</span><span class=s2>&#34;text&#34;</span><span class=p>:</span> <span class=s2>&#34;You are a support assistant for a SaaS product.&#34;</span><span class=p>}],</span>
+</span></span><span class=line><span class=cl>    <span class=n>messages</span><span class=o>=</span><span class=p>[</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=s2>&#34;role&#34;</span><span class=p>:</span> <span class=s2>&#34;user&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>            <span class=s2>&#34;content&#34;</span><span class=p>:</span> <span class=p>[{</span><span class=s2>&#34;text&#34;</span><span class=p>:</span> <span class=s2>&#34;Summarize this ticket in three lines.&#34;</span><span class=p>}],</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>],</span>
+</span></span><span class=line><span class=cl>    <span class=n>inferenceConfig</span><span class=o>=</span><span class=p>{</span><span class=s2>&#34;maxTokens&#34;</span><span class=p>:</span> <span class=mi>512</span><span class=p>},</span>
+</span></span><span class=line><span class=cl><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nb>print</span><span class=p>(</span><span class=n>response</span><span class=p>[</span><span class=s2>&#34;output&#34;</span><span class=p>][</span><span class=s2>&#34;message&#34;</span><span class=p>][</span><span class=s2>&#34;content&#34;</span><span class=p>][</span><span class=mi>0</span><span class=p>][</span><span class=s2>&#34;text&#34;</span><span class=p>])</span>
+</span></span><span class=line><span class=cl><span class=nb>print</span><span class=p>(</span><span class=n>response</span><span class=p>[</span><span class=s2>&#34;usage&#34;</span><span class=p>])</span>
+</span></span></code></pre></td></tr></table></div></div><p>Claude Sonnet 5.6은 <code>temperature</code>를 1.0으로 두거나 <code>top_p</code>를 0.99로 두거나 둘 다 비워야 합니다.
+이전 세대 코드에서 낮은 <code>temperature</code> 값을 그대로 가져오면 요청이 거부될 수 있습니다.
+<code>usage</code>에는 입력과 출력 토큰 수가 들어갑니다.
+SaaS에서는 이 값을 테넌트별 사용량으로 기록해야 비용을 나눌 수 있습니다.
+대화 이력은 Bedrock이 보관해 주지 않으므로 애플리케이션이 매 요청에 필요한 이력을 다시 넣습니다.</p><h3 id=스트리밍>스트리밍</h3><p>채팅 화면이나 긴 답변은 ConverseStream을 씁니다.
+토큰이 생성되는 대로 화면에 흘릴 수 있어 첫 응답 체감이 좋아집니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=n>stream</span> <span class=o>=</span> <span class=n>client</span><span class=o>.</span><span class=n>converse_stream</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>    <span class=n>modelId</span><span class=o>=</span><span class=s2>&#34;global.amazon.nova-2-lite-v1:0&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=n>messages</span><span class=o>=</span><span class=p>[</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=s2>&#34;role&#34;</span><span class=p>:</span> <span class=s2>&#34;user&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>            <span class=s2>&#34;content&#34;</span><span class=p>:</span> <span class=p>[{</span><span class=s2>&#34;text&#34;</span><span class=p>:</span> <span class=s2>&#34;Write a release note draft.&#34;</span><span class=p>}],</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>],</span>
+</span></span><span class=line><span class=cl>    <span class=n>inferenceConfig</span><span class=o>=</span><span class=p>{</span><span class=s2>&#34;maxTokens&#34;</span><span class=p>:</span> <span class=mi>1024</span><span class=p>},</span>
+</span></span><span class=line><span class=cl><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>for</span> <span class=n>event</span> <span class=ow>in</span> <span class=n>stream</span><span class=p>[</span><span class=s2>&#34;stream&#34;</span><span class=p>]:</span>
+</span></span><span class=line><span class=cl>    <span class=n>delta</span> <span class=o>=</span> <span class=n>event</span><span class=o>.</span><span class=n>get</span><span class=p>(</span><span class=s2>&#34;contentBlockDelta&#34;</span><span class=p>,</span> <span class=p>{})</span><span class=o>.</span><span class=n>get</span><span class=p>(</span><span class=s2>&#34;delta&#34;</span><span class=p>,</span> <span class=p>{})</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=s2>&#34;text&#34;</span> <span class=ow>in</span> <span class=n>delta</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=n>delta</span><span class=p>[</span><span class=s2>&#34;text&#34;</span><span class=p>],</span> <span class=n>end</span><span class=o>=</span><span class=s2>&#34;&#34;</span><span class=p>,</span> <span class=n>flush</span><span class=o>=</span><span class=kc>True</span><span class=p>)</span>
+</span></span></code></pre></td></tr></table></div></div><p>모델 ID는 리전과 계정에서 열리는지 먼저 확인해야 합니다.
+최신 모델은 단일 리전 ID가 아니라 <code>global.</code>, <code>us.</code>, <code>eu.</code> 같은 추론 프로파일 ID로 호출하는 경우가 많습니다.
+전역 프로파일은 처리 위치가 넓어질 수 있으므로 데이터 거주 요건이 있으면 지리 범위 프로파일이나 리전 내 호출을 골라야 합니다.</p><h3 id=도구-사용>도구 사용</h3><p>Converse의 <code>toolConfig</code>로 모델이 호출할 도구 스키마를 넘길 수 있습니다.
+모델은 도구 호출을 제안하고, 실제 실행은 백엔드가 합니다.
+테넌트 권한 확인, 입력 검증, 감사 로그는 백엔드 책임입니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=n>tool_config</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;tools&#34;</span><span class=p>:</span> <span class=p>[</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=s2>&#34;toolSpec&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;name&#34;</span><span class=p>:</span> <span class=s2>&#34;get_invoice&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;description&#34;</span><span class=p>:</span> <span class=s2>&#34;Get an invoice by ID for the current tenant.&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;inputSchema&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>                    <span class=s2>&#34;json&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>                        <span class=s2>&#34;type&#34;</span><span class=p>:</span> <span class=s2>&#34;object&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>                        <span class=s2>&#34;properties&#34;</span><span class=p>:</span> <span class=p>{</span><span class=s2>&#34;invoice_id&#34;</span><span class=p>:</span> <span class=p>{</span><span class=s2>&#34;type&#34;</span><span class=p>:</span> <span class=s2>&#34;string&#34;</span><span class=p>}},</span>
+</span></span><span class=line><span class=cl>                        <span class=s2>&#34;required&#34;</span><span class=p>:</span> <span class=p>[</span><span class=s2>&#34;invoice_id&#34;</span><span class=p>],</span>
+</span></span><span class=line><span class=cl>                    <span class=p>}</span>
+</span></span><span class=line><span class=cl>                <span class=p>},</span>
+</span></span><span class=line><span class=cl>            <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p>이 구조는 SaaS에 잘 맞습니다.
+모델이 다른 테넌트의 ID를 만들어 내도 백엔드가 세션의 테넌트 범위로 다시 막을 수 있습니다.</p><h3 id=지식베이스>지식베이스</h3><p>문서 검색이 필요하면 Knowledge Bases를 붙입니다.
+문서 수집, 청킹, 임베딩, 벡터 저장, 검색을 관리형으로 처리합니다.
+검색만 따로 받거나, 검색 결과를 모델 답변까지 연결하는 방식이 있습니다.</p><p>테넌트별 문서가 섞이면 안 되는 SaaS에서는 지식베이스를 하나로 합치는 설계가 위험합니다.
+테넌트별 지식베이스, 메타데이터 필터, 백엔드 권한 검사를 같이 설계해야 합니다.
+검색 권한을 프론트엔드나 모델 프롬프트에만 맡기면 안 됩니다.</p><h3 id=임베딩>임베딩</h3><p>자체 벡터 데이터베이스를 이미 운영 중이면 임베딩 모델만 Bedrock으로 호출할 수도 있습니다.
+이 경우 저장소와 검색 품질 튜닝은 직접 책임집니다.
+반대로 운영을 줄이고 싶으면 Knowledge Bases 쪽이 단순합니다.</p><h2 id=비용>비용</h2><p>아래 가격은 2026년 12월 29일에 AWS 공식 Bedrock 가격 페이지에서 확인한 온디맨드 기준입니다.
+단위는 100만 토큰당 달러입니다.
+리전, 추론 프로파일, 티어에 따라 달라지므로 계약 전에는 배포 리전 가격을 다시 봐야 합니다.</p><table><thead><tr><th>모델</th><th style=text-align:right>입력</th><th style=text-align:right>출력</th><th>비고</th></tr></thead><tbody><tr><td>Amazon Nova Micro</td><td style=text-align:right>$0.035</td><td style=text-align:right>$0.14</td><td>지리 범위 또는 리전 내 기준</td></tr><tr><td>Claude Haiku 5.5</td><td style=text-align:right>$0.10</td><td style=text-align:right>$0.50</td><td>전역 교차 리전 기준</td></tr><tr><td>GPT-6 Luna</td><td style=text-align:right>$0.10</td><td style=text-align:right>$0.50</td><td>전역 교차 리전, 입력 272K 토큰 이하 기준</td></tr><tr><td>Amazon Nova 2 Lite</td><td style=text-align:right>$0.30</td><td style=text-align:right>$2.50</td><td>전역 교차 리전 기준</td></tr><tr><td>Amazon Ergo-1.0</td><td style=text-align:right>$1.00</td><td style=text-align:right>$3.00</td><td>전역 교차 리전 기준</td></tr><tr><td>Claude Sonnet 5.6</td><td style=text-align:right>$2.00</td><td style=text-align:right>$10.00</td><td>전역 교차 리전 기준</td></tr><tr><td>GPT-6.2 Sol</td><td style=text-align:right>$2.00</td><td style=text-align:right>$10.00</td><td>전역 교차 리전, 입력 272K 토큰 이하 기준</td></tr><tr><td>Claude Opus 5.6</td><td style=text-align:right>$4.00</td><td style=text-align:right>$20.00</td><td>전역 교차 리전 기준</td></tr><tr><td>Claude Fable 5.2</td><td style=text-align:right>$8.00</td><td style=text-align:right>$40.00</td><td>전역 교차 리전 기준</td></tr><tr><td>GPT-6.3 Astra</td><td style=text-align:right>$8.00</td><td style=text-align:right>$40.00</td><td>전역 교차 리전, 입력 272K 토큰 이하 기준</td></tr></tbody></table><p>출력 토큰이 입력보다 비싼 모델이 많습니다.
+긴 답변을 습관적으로 만들면 비용이 빠르게 늘어납니다.
+<code>maxTokens</code>, 답변 형식, 요약 길이 제한이 비용 정책입니다.</p><h3 id=계산-예시>계산 예시</h3><p>월 100만 건 요청을 가정합니다.
+요청당 입력 2,000토큰, 출력 500토큰이면 월 입력은 20억 토큰, 출력은 5억 토큰입니다.</p><table><thead><tr><th>모델</th><th style=text-align:right>입력 비용</th><th style=text-align:right>출력 비용</th><th style=text-align:right>월 합계</th></tr></thead><tbody><tr><td>Amazon Nova Micro</td><td style=text-align:right>$70</td><td style=text-align:right>$70</td><td style=text-align:right>$140</td></tr><tr><td>Claude Haiku 5.5</td><td style=text-align:right>$200</td><td style=text-align:right>$250</td><td style=text-align:right>$450</td></tr><tr><td>Amazon Nova 2 Lite</td><td style=text-align:right>$600</td><td style=text-align:right>$1,250</td><td style=text-align:right>$1,850</td></tr><tr><td>Amazon Ergo-1.0</td><td style=text-align:right>$2,000</td><td style=text-align:right>$1,500</td><td style=text-align:right>$3,500</td></tr><tr><td>Claude Sonnet 5.6</td><td style=text-align:right>$4,000</td><td style=text-align:right>$5,000</td><td style=text-align:right>$9,000</td></tr><tr><td>Claude Opus 5.6</td><td style=text-align:right>$8,000</td><td style=text-align:right>$10,000</td><td style=text-align:right>$18,000</td></tr></tbody></table><p>같은 사용량이라도 모델 선택으로 비용이 수십 배 갈립니다.
+분류, 추출, 짧은 요약은 작은 모델로 보내고, 어려운 추론만 큰 모델로 보내는 라우팅이 중요합니다.
+테넌트별 월 한도와 요청당 토큰 상한도 같이 둬야 합니다.</p><h3 id=비용-옵션>비용 옵션</h3><table><thead><tr><th>옵션</th><th>용도</th></tr></thead><tbody><tr><td>배치 추론</td><td>실시간이 아닌 대량 처리, 선택 모델에서 온디맨드보다 50% 낮은 가격</td></tr><tr><td>Flex 티어</td><td>지연을 허용하는 작업의 할인 티어, 모델별 지원 확인 필요</td></tr><tr><td>Priority 티어</td><td>중요한 작업의 우선 처리, 할증</td></tr><tr><td>Reserved, Provisioned Throughput</td><td>예측 가능한 처리량과 용량 보장, 약정과 계정팀 협의가 필요한 경우</td></tr><tr><td>프롬프트 캐싱</td><td>반복되는 시스템 프롬프트와 문서 앞부분 재사용</td></tr><tr><td>모델 라우팅</td><td>쉬운 요청은 작은 모델, 어려운 요청만 큰 모델</td></tr></tbody></table><p>프롬프트 캐싱은 모델마다 캐시 읽기, 쓰기 단가와 유지 시간이 다릅니다.
+Claude 계열은 캐시 읽기가 입력 단가보다 크게 낮고, Nova 계열도 캐시 읽기 할인이 있습니다.
+반복 프롬프트가 긴 SaaS에서는 효과가 큽니다.</p><h3 id=숨은-비용>숨은 비용</h3><p>모델 호출비만 보면 실제 청구액을 놓칩니다.</p><ul><li>Knowledge Bases는 인덱스 저장, 검색 호출, 에이전트형 검색, 선택한 임베딩과 리랭킹 모델 비용이 붙을 수 있습니다.</li><li>관리형 지식베이스는 원본 데이터 1GB당 월 $5.00의 인덱스 저장과 검색 1,000회당 $1.00이 공식 가격에 적혀 있습니다.</li><li>Guardrails는 사용한 필터와 텍스트 단위 기준으로 과금됩니다.</li><li>CloudWatch 로그, S3 호출 로그 저장, VPC 엔드포인트, 데이터 전송도 별도입니다.</li><li>평가, 프롬프트 최적화, 웹 검색 같은 부가 기능도 호출 단위 비용이 붙을 수 있습니다.</li></ul><h2 id=직접-제공업체와-비교>직접 제공업체와 비교</h2><p>OpenAI 같은 제공업체 API를 직접 쓰는 방식과 Bedrock은 학습 사용 여부만으로 갈리지 않습니다.
+OpenAI API도 기본적으로 입력과 출력을 모델 학습에 사용하지 않습니다.
+차이는 운영 경계와 모델 선택, 네트워크, 감사 방식에 있습니다.</p><table><thead><tr><th>항목</th><th>Amazon Bedrock</th><th>제공업체 직접 이용</th></tr></thead><tbody><tr><td>데이터 학습</td><td>Bedrock 입력과 출력을 모델 학습에 사용하지 않음</td><td>OpenAI API도 기본적으로 학습에 사용하지 않음</td></tr><tr><td>보관</td><td>프롬프트와 완성을 저장하거나 검토하지 않는 구조, 호출 로그는 고객 S3에 선택 저장</td><td>남용 모니터링 로그가 기본 최대 30일 보관될 수 있고, 무보관은 승인 조건이 있음</td></tr><tr><td>네트워크</td><td>VPC 엔드포인트와 PrivateLink로 사설 연결 가능</td><td>공용 API 엔드포인트가 기본, 기업 계약과 네트워크 옵션 확인 필요</td></tr><tr><td>권한과 감사</td><td>IAM, CloudTrail, CloudWatch, AWS 계정과 조직 정책</td><td>제공업체 조직, 프로젝트, API 키와 감사 기능</td></tr><tr><td>리전</td><td>AWS 리전과 추론 프로파일로 처리 범위 선택</td><td>제공업체의 데이터 거주와 처리 지역 옵션</td></tr><tr><td>모델 선택</td><td>여러 제공업체 모델을 한 API와 한 청구서로 교체</td><td>해당 제공업체 모델과 기능에 집중</td></tr><tr><td>최신 기능</td><td>모델과 기능이 Bedrock에 올라오는 시점 확인 필요</td><td>새 모델과 전용 기능을 먼저 쓰기 쉬움</td></tr><tr><td>전용 기능</td><td>Knowledge Bases, Guardrails, AWS 서비스 연동</td><td>파일, 실시간, 도구 등 제공업체 전용 기능이 강함</td></tr><tr><td>락인</td><td>AWS 계정, IAM, 지식베이스와 가드레일 설정에 묶임</td><td>제공업체 API와 전용 기능에 묶임</td></tr><tr><td>비용</td><td>모델 단가와 AWS 부가 비용, 전역 프로파일이 더 쌀 수 있음</td><td>모델 단가와 제공업체 부가 기능 비용</td></tr></tbody></table><p>직접 제공업체가 유리한 경우는 분명합니다.
+특정 모델의 최신 기능, 실시간 음성, 파일 처리, 전용 도구 체계를 바로 써야 하면 직접 API가 단순합니다.
+모델 하나만 오래 쓸 계획이면 Bedrock의 모델 교체 장점도 작아집니다.</p><p>Bedrock이 유리한 경우도 분명합니다.
+이미 AWS에 SaaS가 있고, IAM과 VPC와 감사 로그를 한곳에서 관리해야 하며, 고객 데이터가 AWS 경계를 벗어나면 안 되는 경우입니다.
+모델을 테넌트 등급이나 작업 난이도에 따라 바꾸는 운영도 Bedrock 쪽이 편합니다.</p><h2 id=saas-적용>SaaS 적용</h2><p>구성은 백엔드가 Bedrock을 호출하는 형태가 기본입니다.
+브라우저나 모바일 앱에 AWS 자격 증명을 넣지 않습니다.
+백엔드는 로그인 세션에서 테넌트를 확정하고, 모델 선택과 토큰 한도를 적용한 뒤 호출합니다.</p><p>테넌트별로는 아래를 기록하는 편이 좋습니다.</p><ul><li>테넌트 ID, 사용자 ID, 기능 이름</li><li>모델 ID와 추론 프로파일</li><li>입력, 출력, 캐시 토큰 수</li><li>지연 시간, 오류 코드, 재시도 횟수</li><li>지식베이스 검색 문서 ID와 권한 범위</li></ul><p>이 기록이 없으면 비용 폭주와 품질 저하를 테넌트 단위로 찾기 어렵습니다.
+프롬프트 본문을 로그에 남길지는 개인정보 정책과 분리해서 정해야 합니다.</p><p>모델 라우팅은 세 단계로 나누면 운영하기 쉽습니다.</p><table><thead><tr><th>단계</th><th>작업</th></tr></thead><tbody><tr><td>작은 모델</td><td>분류, 태그, 짧은 추출, 형식 변환</td></tr><tr><td>중간 모델</td><td>일반 답변, 문서 요약, 도구 사용</td></tr><tr><td>큰 모델</td><td>복잡한 추론, 긴 코드, 실패 시 재시도</td></tr></tbody></table><p>실패한 요청을 무조건 큰 모델로 재시도하면 비용이 두 번 듭니다.
+재시도 조건과 최대 횟수를 기능별로 정해야 합니다.</p><h2 id=주의점>주의점</h2><p>리전별 모델 가용성을 먼저 확인해야 합니다.
+서울 리전에서 원하는 모델이 바로 열리지 않을 수 있고, 전역 프로파일은 데이터 처리 범위가 넓어집니다.
+고객 계약에 데이터 위치 조항이 있으면 추론 프로파일 선택이 법무 검토 대상입니다.</p><p>쿼터도 초기 설계에 넣어야 합니다.
+분당 토큰과 분당 요청 제한에 걸리면 모델 성능과 무관하게 오류가 납니다.
+출시 전에 예상 피크 사용량으로 쿼터 상향을 신청하고, 지수 백오프와 큐를 준비해야 합니다.</p><p>모델 액세스는 계정과 모델에 따라 승인이나 양식이 필요할 수 있습니다.
+일부 모델은 AWS Marketplace 구독 권한과 결제 수단이 필요합니다.
+개발 계정에서 되던 호출이 운영 계정에서 막히는 흔한 원인입니다.</p><p>모델 수명 주기도 봐야 합니다.
+Bedrock 모델은 레거시와 종료 날짜가 정해질 수 있습니다.
+모델 ID를 설정으로 빼고, 교체 테스트를 정기 작업으로 두는 편이 안전합니다.</p><h2 id=선택-기준>선택 기준</h2><p>AWS 안에서 SaaS를 운영하고 고객 데이터 경계와 감사가 중요하면 Bedrock부터 검토할 만합니다.
+모델을 여러 개 바꿔 쓰거나 테넌트 등급별로 나누는 계획이 있으면 장점이 커집니다.</p><p>반대로 특정 제공업체의 최신 모델과 전용 기능이 제품 핵심이면 직접 API가 낫습니다.
+Bedrock에 같은 모델이 있어도 기능 범위와 출시 시점이 다를 수 있습니다.</p><p>비용만으로 정하면 안 됩니다.
+같은 토큰 단가라도 캐싱, 배치, 라우팅, 지식베이스, 로그 저장까지 합친 월 청구액으로 비교해야 합니다.</p><h2 id=참고>참고</h2><ul><li><a href=https://aws.amazon.com/bedrock/pricing>https://aws.amazon.com/bedrock/pricing</a></li><li><a href=https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html>https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html</a></li><li><a href=https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html>https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html</a></li><li><a href=https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html>https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html</a></li><li><a href=https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html>https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html</a></li><li><a href=https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html>https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html</a></li><li><a href=https://developers.openai.com/api/docs/guides/your-data>https://developers.openai.com/api/docs/guides/your-data</a></li></ul></div><footer class=post-foot><div class=tags><a href=/tags/amazon-bedrock/>#Amazon Bedrock</a><a href=/tags/aws/>#AWS</a><a href=/tags/llm/>#LLM</a><a href=/tags/saas/>#SaaS</a><a href=/tags/%EC%83%9D%EC%84%B1%ED%98%95-ai/>#생성형 AI</a></div><section class=related><h2>관련 글</h2><ul><li><a href=/posts/aws/2026-12-29-bedrock-model-performance/><span class=t>Bedrock 모델 성능 비교</span>
+<span class="d num">2026 · 12 · 29</span></a></li><li><a href=/posts/aws/2026-12-29-alb-nlb/><span class=t>ALB와 NLB</span>
+<span class="d num">2026 · 12 · 29</span></a></li><li><a href=/posts/aws/2026-12-12-eks-ebs-recommendation/><span class=t>EKS EBS — SaaS 볼륨 고르기</span>
+<span class="d num">2026 · 12 · 12</span></a></li><li><a href=/posts/aws/2026-12-12-aws-s3-saas-storage/><span class=t>S3 — SaaS 파일 저장소</span>
+<span class="d num">2026 · 12 · 12</span></a></li></ul></section><nav class=post-nav><a class=prev href=/posts/aws/2026-12-29-alb-nlb/><span class=lbl>이전 글</span><span class=t>ALB와 NLB</span></a><a class=next href=/posts/aws/2026-12-29-bedrock-model-performance/><span class=lbl>다음 글</span><span class=t>Bedrock 모델 성능 비교</span></a></nav></footer></article></main></div></div><script>(function(){var t,n,s,o,i,a,l,e=document.documentElement,d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5",u="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z";function r(){var t=e.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}function c(){var e=document.getElementById("theme-ic");e&&e.setAttribute("d",r()?d:u)}s=document.getElementById("theme"),s&&s.addEventListener("click",function(){var t=r()?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}c()}),c(),t=document.getElementById("lang-toggle"),t&&t.addEventListener("click",function(){try{localStorage.setItem("lang",t.getAttribute("data-lang"))}catch{}}),o=document.getElementById("burger"),i=document.getElementById("scrim"),o&&o.addEventListener("click",function(){e.setAttribute("data-nav","open")}),i&&i.addEventListener("click",function(){e.removeAttribute("data-nav")}),n=document.getElementById("q"),n&&(l=[].slice.call(document.querySelectorAll(".row")),a=document.getElementById("empty"),n.addEventListener("input",function(){var t=n.value.trim().toLowerCase(),e=0;l.forEach(function(n){var s=n.textContent.toLowerCase().indexOf(t)!==-1;n.style.display=s?"":"none",s&&e++}),a&&(a.style.display=e?"none":"block")}))})()</script></body></html>

@@ -1,0 +1,101 @@
+<!doctype html><html lang=ko dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>diagnosing-bugs · 기록 저장소</title><meta name=description content="diagnosing-bugs 구조, 6단계, 설치, 사용 예시, 평가, 라이선스, 비교입니다"><meta name=keywords content="diagnosing-bugs,디버깅,코딩 에이전트,오픈소스"><meta name=author content="페이퍼"><meta name=robots content="index, follow, max-image-preview:large"><link rel=canonical href=https://paper.kim/posts/opensource/2027-01-01-diagnosing-bugs/><link rel=alternate hreflang=ko-KR href=https://paper.kim/posts/opensource/2027-01-01-diagnosing-bugs/><link rel=alternate hreflang=en-US href=https://paper.kim/en/posts/opensource/2027-01-01-diagnosing-bugs/><link rel=alternate hreflang=x-default href=https://paper.kim/en/posts/opensource/2027-01-01-diagnosing-bugs/><meta name=google-site-verification content="y1M38dn7tn_g66ZU4sW9oodCBS79uDleUIpnFABhR_I"><meta name=naver-site-verification content="d4c08a44984bf4ebeb4b26f639fedfb26163b6e3"><meta property="og:site_name" content="기록 저장소"><meta property="og:type" content="article"><meta property="og:title" content="diagnosing-bugs"><meta property="og:description" content="diagnosing-bugs 구조, 6단계, 설치, 사용 예시, 평가, 라이선스, 비교입니다"><meta property="og:url" content="https://paper.kim/posts/opensource/2027-01-01-diagnosing-bugs/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://paper.kim/images/2027-01-01-diagnosing-bugs-1.jpg"><meta property="og:image:alt" content="diagnosing-bugs"><meta property="article:published_time" content="2027-01-01T22:25:00+09:00"><meta property="article:modified_time" content="2027-01-01T22:25:00+09:00"><meta property="article:tag" content="diagnosing-bugs"><meta property="article:tag" content="디버깅"><meta property="article:tag" content="코딩 에이전트"><meta property="article:tag" content="오픈소스"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="diagnosing-bugs"><meta name=twitter:description content="diagnosing-bugs 구조, 6단계, 설치, 사용 예시, 평가, 라이선스, 비교입니다"><meta name=twitter:domain content="paper.kim"><meta name=twitter:image content="https://paper.kim/images/2027-01-01-diagnosing-bugs-1.jpg"><script>(function(){try{var e=localStorage.getItem("theme");e&&document.documentElement.setAttribute("data-theme",e)}catch{}})()</script><link rel=preconnect href=https://cdn.jsdelivr.net crossorigin><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css onload='this.onload=null,this.rel="stylesheet"'><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" onload='this.onload=null,this.rel="stylesheet"'><noscript><link rel=stylesheet crossorigin href=https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript><link rel=stylesheet href=/css/site.min.3e47dad21148beffe267c282946345e4a1b530a1d5869fa0e2485e3a58d9762c.css integrity="sha256-Pkfa0hFIvv/iZ8KClGNF5KG1MKHVhp+g4kheOljZdiw="><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48dGV4dCB5PSIuOWVtIiBmb250LXNpemU9IjkwIj7wn5eE77iPPC90ZXh0Pjwvc3ZnPg=="><script async src="https://www.googletagmanager.com/gtag/js?id=G-ECTTT48V9Y"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-ECTTT48V9Y")</script><meta name=google-adsense-account content="ca-pub-8048816011496920"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8048816011496920" crossorigin=anonymous></script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"페이퍼","url":"https://paper.kim/"},"dateModified":"2027-01-01T22:25:00+09:00","datePublished":"2027-01-01T22:25:00+09:00","description":"diagnosing-bugs 구조, 6단계, 설치, 사용 예시, 평가, 라이선스, 비교입니다","headline":"diagnosing-bugs","image":["https://paper.kim/images/2027-01-01-diagnosing-bugs-1.jpg"],"inLanguage":"ko-KR","keywords":"diagnosing-bugs, 디버깅, 코딩 에이전트, 오픈소스","mainEntityOfPage":{"@id":"https://paper.kim/posts/opensource/2027-01-01-diagnosing-bugs/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://paper.kim/images/site-logo.png"},"name":"기록 저장소"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://paper.kim/","name":"기록 저장소","position":1},{"@type":"ListItem","item":"https://paper.kim/categories/opensource/","name":"Opensource","position":2},{"@type":"ListItem","item":"https://paper.kim/posts/opensource/2027-01-01-diagnosing-bugs/","name":"diagnosing-bugs","position":3}]}</script></head><body><div class=scrim id=scrim></div><div class=shell><aside class=index id=sidebar><div class=masthead><a href=/ class=wordmark>기록<b>.</b>저장소</a><div class=sub>a developer’s archive</div><div class="range num">2015 — 2027 · 136 entries</div></div><nav class=toc aria-label=categories><details class=grp open><summary><span class=idx>I</span> 기술 블로그 <span class=chev></span></summary><div class=sub-list><a href=/categories/ai/>AI · LLM <span class="c num">15</span></a><a href=/categories/aws/>AWS · 클라우드 <span class="c num">15</span></a><a href=/categories/spring/>Spring · JPA <span class="c num">2</span></a><a href=/categories/golang/>Golang <span class="c num">1</span></a><a href=/categories/kubernetes/>Kubernetes · 인프라 <span class="c num">3</span></a><a href=/categories/python/>Python <span class="c num">2</span></a><a href=/categories/opensource/>오픈소스 · 데이터 <span class="c num">34</span></a><a href=/categories/linux/>CentOS · 리눅스 <span class="c num">20</span></a><a href=/categories/dotnet/>.NET <span class="c num">1</span></a></div></details><details class=grp><summary><span class=idx>II</span> 일상 <span class=chev></span></summary><div class=sub-list><a href=/categories/diary/>일기 · 소소한 기록 <span class="c num">17</span></a><a href=/categories/festival/>이달의 축제 · 지역 정보 <span class="c num">6</span></a></div></details><details class=grp><summary><span class=idx>III</span> 기타 잡지식 <span class=chev></span></summary><div class=sub-list><a href=/categories/etc/>팁 · 트러블슈팅 <span class="c num">17</span></a><a href=/categories/mac/>Mac · 기타 <span class="c num">3</span></a></div></details><div class=toc-flat><a href=/archives/><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg> 전체 아카이브
+</a><a href=/tags/><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="2"/></svg> 태그
+</a><a href=/about/><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> 소개
+</a><a href=/en/posts/opensource/2027-01-01-diagnosing-bugs/ id=lang-toggle data-lang=en title="Read in English"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+English</a></div></nav><div class=index-foot><button class=icon-btn id=theme title=theme aria-label=theme>
+<svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
+<a class=icon-btn href=https://github.com/kimpaper title=GitHub aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2.0C7 4.9 5.9 5.2 5.9 5.2a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004.5 11.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V23"/></svg></a>
+<a class=icon-btn href=/index.xml title=RSS aria-label=RSS><svg viewBox="0 0 24 24"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+<span class=spacer></span>
+<span class=copy>© 페이퍼</span></div></aside><div class=main><header class=topbar><button class="icon-btn hamburger" id=burger aria-label=menu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class=crumb><a href=/>기록 저장소</a><span class=sep>/</span><b>Opensource</b></div><span class=spacer></span>
+<label class=search><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id=q type=search placeholder="이 목록에서 검색…" aria-label=search></label></header><main class=content id=content><article class=post><header class=post-head><a class=cat-tag href=/categories/opensource/>Opensource</a><h1 class=post-title>diagnosing-bugs</h1><div class="post-meta num"><span>2027 · 01 · 01</span>
+<span>7 min read</span>
+<span>페이퍼</span></div></header><details class=toc-box open><summary>목차</summary><nav><nav id=TableOfContents><ul><li><a href=#급상승>급상승</a></li><li><a href=#구조>구조</a></li><li><a href=#피드백-루프>피드백 루프</a></li><li><a href=#가설과-계측>가설과 계측</a></li><li><a href=#설치>설치</a></li><li><a href=#실행-결과>실행 결과</a></li><li><a href=#평가>평가</a></li><li><a href=#비교>비교</a></li><li><a href=#라이선스>라이선스</a></li><li><a href=#관찰-포인트>관찰 포인트</a></li></ul></nav></nav></details><div class=prose><p>diagnosing-bugs는 어려운 버그와 성능 회귀를 진단하는 코딩 에이전트용 스킬입니다.
+실행 파일이 아니라 에이전트가 읽고 따르는 절차서입니다.
+핵심은 하나입니다.
+재현 명령이 없으면 가설을 세우지 못하게 막습니다.</p><p><img alt="diagnosing-bugs 구조" loading=lazy src=/images/2027-01-01-diagnosing-bugs-1.jpg></p><h2 id=급상승>급상승</h2><p>2027-01-01에 확인한 수치입니다.
+이 스킬이 들어 있는 저장소 기준입니다.</p><table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody><tr><td>저장소</td><td>mattpocock/skills</td></tr><tr><td>현재 star</td><td>364,172</td></tr><tr><td>최근 7일 증가</td><td>+6,250</td></tr><tr><td>라이선스</td><td>MIT</td></tr></tbody></table><p>최근 7일 증가는 2026-12-31 RepoRadar 집계 기준입니다.
+스킬 자체의 star가 따로 있는 것은 아닙니다.
+저장소 안에서 diagnosing-bugs는 코드가 안 될 때 쓰는 대표 스킬로 안내됩니다.
+본체는 SKILL.md 138줄이고, 사람이 클릭해야 하는 경우를 위한 스크립트 템플릿이 함께 들어 있습니다.</p><h2 id=구조>구조</h2><p>진단은 6단계로 나뉩니다.
+단계는 체크리스트가 아니라 게이트입니다.
+건너뛰려면 명시적인 정당화가 필요합니다.</p><table><thead><tr><th>단계</th><th>하는 일</th><th>넘어가는 조건</th></tr></thead><tbody><tr><td>1. 피드백 루프</td><td>이 버그에서 빨갛게 되는 신호를 만듦</td><td>명령 하나를 댈 수 있고 이미 실행해 출력을 보여줌</td></tr><tr><td>2. 재현과 최소화</td><td>빨간 것을 확인하고 가장 작게 줄임</td><td>사용자가 말한 바로 그 실패가 재현됨</td></tr><tr><td>3. 가설</td><td>순위 매긴 가설 3~5개를 반증 가능하게 씀</td><td>각 가설이 예측을 말하고 목록을 먼저 보여줌</td></tr><tr><td>4. 계측</td><td>가설 예측에 대응하는 탐침을 하나씩 넣음</td><td>한 번에 변수 하나, 디버그 로그에 태그</td></tr><tr><td>5. 수정</td><td>올바른 seam이 있으면 회귀 테스트를 먼저 씀</td><td>실패를 본 뒤 수정, 원래 루프 재실행</td></tr><tr><td>6. 정리</td><td>계측과 임시 코드를 걷어냄</td><td>재현 소멸, 디버그 태그 grep이 비어 있음</td></tr></tbody></table><p>seam은 코드를 고치지 않고도 동작을 바꿀 수 있는 지점, 즉 모듈 인터페이스가 놓인 자리입니다.
+회귀 테스트는 올바른 seam이 있을 때만 씁니다.
+얕은 테스트는 거짓 확신을 주기 때문입니다.
+올바른 seam이 없으면 그 부재 자체를 발견 사항으로 기록합니다.
+아키텍처가 버그를 못 박지 못하게 막고 있다는 뜻입니다.</p><h2 id=피드백-루프>피드백 루프</h2><p>1단계가 이 스킬의 본체입니다.
+루프를 만드는 방법은 대략 이 순서로 제시됩니다.</p><ol><li>실패 테스트. 버그에 닿는 seam이면 unit, integration, e2e 어디든 됩니다.</li><li>curl이나 HTTP 스크립트. 떠 있는 개발 서버를 대상으로 합니다.</li><li>CLI 호출과 fixture 입력. 출력을 정상 스냅샷과 diff합니다.</li><li>헤드리스 브라우저 스크립트. DOM, 콘솔, 네트워크를 assert합니다.</li><li>캡처한 trace 재생. 실제 요청과 payload를 저장해 격리 재생합니다.</li><li>버릴 하네스. 시스템의 최소 부분만 띄워 버그 경로를 실행합니다.</li><li>property, fuzz 루프. 가끔 틀리는 출력이면 무작위 입력으로 실패 양상을 찾습니다.</li><li>이분 탐색 하네스. 두 상태 사이에서 생긴 버그를 git bisect run에 넘깁니다.</li><li>차분 루프. 같은 입력을 구버전과 신버전에 넣고 출력을 비교합니다.</li><li>사람이 끼는 스크립트. 최후 수단으로, 동봉된 템플릿으로 사람을 구동합니다.</li></ol><p>루프의 완료 기준은 네 가지입니다.
+실제 버그 경로를 구동해 정확한 증상을 assert할 것, 매번 같은 판정일 것, 분이 아닌 초 단위일 것, 에이전트가 혼자 실행할 수 있을 것입니다.
+30초짜리 불안정한 루프보다 2초짜리 결정적 루프가 낫다고 적혀 있습니다.</p><p>비결정적 버그는 깨끗한 재현이 목표가 아닙니다.
+재현율을 높이는 것이 목표입니다.
+트리거를 100번 돌리고, 병렬화하고, 부하를 주고, 타이밍 창을 좁혀 1%짜리를 50% 수준까지 올립니다.</p><p>루프를 정말 못 만들면 멈춥니다.
+시도한 것을 나열하고, 재현 환경 접근이나 마스킹된 캡처 산출물, 임시 운영 계측 허가 중 하나를 요청합니다.
+루프 없이 가설로 넘어가지 않습니다.
+이 중단 기준이 명시돼 있는 점이 이 스킬을 쓸 만하게 만듭니다.</p><h2 id=가설과-계측>가설과 계측</h2><p>가설은 테스트 전에 3~5개를 순위 매겨 전부 세웁니다.
+하나만 세우면 첫 그럴듯한 아이디어에 고정되기 때문입니다.
+형식은 예측을 말하는 문장입니다.
+X가 원인이라면 Y를 바꾸면 버그가 사라지고, Z를 바꾸면 심해지는 식입니다.
+목록은 테스트 전에 사용자에게 보여줍니다.
+이미 배제한 가설이나 방금 배포한 변경을 사용자가 알려줄 수 있기 때문입니다.
+사용자가 자리를 비우면 자기 순위로 진행합니다.</p><p>계측은 예측 하나에 탐침 하나입니다.
+전부 로그를 찍고 grep하는 방식은 금지입니다.
+디버그 로그에는 고유 접두사를 붙여 정리를 grep 한 번으로 끝냅니다.
+성능 회귀는 별도 분기입니다.
+로그 대신 기준 측정을 세우고 이분 탐색합니다.
+측정이 먼저이고 수정은 나중입니다.</p><p>비밀값 마스킹 규칙도 앞에 따로 있습니다.
+명령과 출력, 캡처 산출물을 보여줄 때 비밀값은 가리고, 자격증명은 환경 변수에 둔 채 루프를 만듭니다.
+다만 이것은 지침일 뿐 강제 장치는 아닙니다.
+공개 장소에 올리기 전 마스킹은 사용자 몫으로 보는 편이 안전합니다.</p><h2 id=설치>설치</h2><p>스킬 하나만 정확히 가져오려면 설치기를 고정하고 경로를 지정합니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/&lt;full-sha&gt;/skills/engineering/diagnosing-bugs --copy
+</span></span></code></pre></td></tr></table></div></div><p>편집 가능한 파일로 받는 범용 경로는 아래와 같습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>npx skills@latest add mattpocock/skills -a &lt;agent&gt;
+</span></span><span class=line><span class=cl>npx skills@latest update
+</span></span></code></pre></td></tr></table></div></div><p>설치 방식을 둘 다 쓰면 스킬이 두 벌 생기므로 하나만 고릅니다.
+파일 복사도 됩니다.
+스킬 폴더 전체를 쓰는 에이전트의 스킬 디렉터리에 복사하면 됩니다.
+MIT라 프로젝트에 맞게 고쳐 쓰는 것도 허용됩니다.
+이 스킬 자체는 사전 설정 없이 단독으로 동작합니다.</p><p>호출은 명시하는 쪽이 확실합니다.
+발동 키워드가 영어라 한국어 증상 설명만으로는 자동 발동이 보장되지 않습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>/diagnosing-bugs 주문 목록에서 페이지당 10개를 요청했는데 9개만 보입니다.
+</span></span><span class=line><span class=cl>기대값은 10개이고, 마지막 페이지는 정상입니다.
+</span></span></code></pre></td></tr></table></div></div><p>수정을 승인제로 만들고 싶으면 호출할 때 적어 둡니다.
+스킬 자체에는 수정 전 승인 게이트가 없습니다.</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>/diagnosing-bugs ... 가설 목록을 보여주고, 내가 승인하기 전에는 수정하지 마.
+</span></span></code></pre></td></tr></table></div></div><h2 id=실행-결과>실행 결과</h2><p>페이지마다 마지막 항목을 떨어뜨리는 페이지네이션 버그로 1단계 루프를 돌린 결과입니다.
+스킬 자체는 지침이라 실행 대상이 아니고, 스킬이 처방하는 실패 테스트 루프를 실제로 실행한 것입니다.</p><p><img alt="피드백 루프 실행" loading=lazy src=/images/2027-01-01-diagnosing-bugs-2.jpg></p><p>첫 페이지 테스트는 9개와 10개가 다르다고 실패했고, 마지막 부분 페이지 테스트는 버그 상태에서도 통과했습니다.
+끝 인덱스에서 1을 빼도 리스트 길이를 여전히 넘기 때문입니다.
+그 테스트만으로는 빨갛게 만들 수 없었다는 뜻입니다.
+사용자의 정확한 증상을 assert하라는 기준이 왜 필요한지 그대로 보여줍니다.
+가설 세 개 중 끝 인덱스 off-by-one을 골라 고친 뒤 같은 명령이 전부 통과했습니다.</p><h2 id=평가>평가</h2><p>좋은 점은 추측을 구조적으로 막는다는 것입니다.
+코딩 에이전트의 기본 동작인 코드 읽고 그럴듯한 원인 제시를, 재현 명령이 생기기 전에는 금지합니다.
+이론이 먼저 나오면 스킬이 돌고 있지 않은 것이라는 판정 기준까지 있습니다.
+1단계 기준이 측정 가능한 형태라 에이전트가 스스로 속이기 어렵습니다.
+루프 제작법 10가지에 순서가 있어 재현이 안 된다는 말에서 멈추지 않습니다.
+얕은 회귀 테스트를 거부하고, 정리까지를 완료 조건에 넣은 점도 실무에 맞습니다.
+본체가 138줄이라 읽고 고치기 쉽습니다.</p><p>한계도 분명합니다.
+가벼운 질문에도 정식 진단 루프를 세우려 드는 과잉 발동이 가장 많이 보고된 문제입니다.
+단순한 설명 요청에는 답이 늦어집니다.
+수정 전 승인 게이트가 없어, 근본 원인에 동의하기 전에 에이전트가 코드를 고치기 시작할 수 있습니다.
+1단계에 노력을 많이 쏟는 설계라 오타 수준의 뻔한 버그에는 무겁습니다.
+운영 환경에서만 재현되고 접근도 캡처도 계측 허가도 없으면 진행을 거부합니다.
+설계상 옳지만 그 상황에서는 아무 답도 못 얻습니다.
+성능 분기는 기준 측정 후 이분 탐색이라는 방향까지만 있고, 증상 없는 성능 감사에는 맞지 않습니다.
+게이트 준수는 모델의 몫이라 강제 장치는 없습니다.</p><p>그래서 쓰는 자리가 갈립니다.
+증상을 말할 수 있는 특정 결함, 전후가 알려진 성능 회귀, 고객 이슈처럼 재현이 중요한 버그에는 맞습니다.
+한 메시지로 답을 원하는 가벼운 질문에는 맞지 않습니다.</p><h2 id=비교>비교</h2><p>같은 저장소의 이웃 스킬과 비교하면 자리가 분명해집니다.
+전부 MIT입니다.</p><table><thead><tr><th>스킬</th><th>하는 일</th><th>관계</th></tr></thead><tbody><tr><td>diagnosing-bugs</td><td>원인 모르는 결함을 루프부터 진단</td><td>이 글의 주제</td></tr><tr><td>tdd</td><td>red-green-refactor로 기능을 만들거나 test-first로 수정</td><td>계획된 동작은 tdd, 원인 모르는 결함은 diagnosing-bugs</td></tr><tr><td>code-review</td><td>diff를 Standards와 Spec 두 축으로 리뷰</td><td>수정이 끝난 뒤 검토하는 자리</td></tr><tr><td>triage</td><td>남이 보낸 버그 리포트를 분류하고 확인</td><td>미확인 리포트는 triage 먼저</td></tr></tbody></table><p>tdd와는 seam 개념을 공유합니다.
+tdd는 seam을 사용자와 먼저 합의하고, diagnosing-bugs는 버그에 닿는 seam을 스스로 찾습니다.</p><h2 id=라이선스>라이선스</h2><p>저장소 루트 LICENSE 원문은 MIT입니다.
+사용, 복사, 수정, 배포가 허용되고 조건은 저작권 고지와 허가 고지를 사본에 포함하는 것입니다.
+업무 사용에 문제가 없습니다.
+폴더를 복사해 고쳐 쓰는 방식도 라이선스 범위 안입니다.</p><h2 id=관찰-포인트>관찰 포인트</h2><p>과잉 발동을 줄이는 가벼운 접근 수정이 출시되는지 볼 만합니다.
+수정 전 승인 게이트가 들어오는지도 확인 대상입니다.
+스킬이 실제로 돌고 있는지는 산출물로 판정할 수 있습니다.
+이론보다 재현 명령과 빨간 출력이 먼저인지, 가설 3~5개가 테스트 전에 나오는지, 마지막에 디버그 태그 grep이 비는지를 보면 됩니다.</p><p>출처) <a href=https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md>https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md</a></p></div><footer class=post-foot><div class=tags><a href=/tags/diagnosing-bugs/>#diagnosing-bugs</a><a href=/tags/%EB%94%94%EB%B2%84%EA%B9%85/>#디버깅</a><a href=/tags/%EC%BD%94%EB%94%A9-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/>#코딩 에이전트</a><a href=/tags/%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4/>#오픈소스</a></div><section class=related><h2>관련 글</h2><ul><li><a href=/posts/opensource/2026-12-30-ui-ux-pro-max/><span class=t>UI UX Pro Max</span>
+<span class="d num">2026 · 12 · 30</span></a></li><li><a href=/posts/opensource/2026-12-29-pi/><span class=t>Pi</span>
+<span class="d num">2026 · 12 · 29</span></a></li><li><a href=/posts/opensource/2026-12-28-cinetic/><span class=t>Cinetic</span>
+<span class="d num">2026 · 12 · 28</span></a></li><li><a href=/posts/opensource/2027-01-02-future-agi/><span class=t>Future AGI</span>
+<span class="d num">2027 · 01 · 02</span></a></li></ul></section><nav class=post-nav><a class=prev href=/posts/opensource/2027-01-01-mineru/><span class=lbl>이전 글</span><span class=t>MinerU</span></a><a class=next href=/posts/opensource/2027-01-02-hatchet/><span class=lbl>다음 글</span><span class=t>Hatchet</span></a></nav></footer></article></main></div></div><script>(function(){var t,n,s,o,i,a,l,e=document.documentElement,d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5",u="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z";function r(){var t=e.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}function c(){var e=document.getElementById("theme-ic");e&&e.setAttribute("d",r()?d:u)}s=document.getElementById("theme"),s&&s.addEventListener("click",function(){var t=r()?"light":"dark";e.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}c()}),c(),t=document.getElementById("lang-toggle"),t&&t.addEventListener("click",function(){try{localStorage.setItem("lang",t.getAttribute("data-lang"))}catch{}}),o=document.getElementById("burger"),i=document.getElementById("scrim"),o&&o.addEventListener("click",function(){e.setAttribute("data-nav","open")}),i&&i.addEventListener("click",function(){e.removeAttribute("data-nav")}),n=document.getElementById("q"),n&&(l=[].slice.call(document.querySelectorAll(".row")),a=document.getElementById("empty"),n.addEventListener("input",function(){var t=n.value.trim().toLowerCase(),e=0;l.forEach(function(n){var s=n.textContent.toLowerCase().indexOf(t)!==-1;n.style.display=s?"":"none",s&&e++}),a&&(a.style.display=e?"none":"block")}))})()</script></body></html>
